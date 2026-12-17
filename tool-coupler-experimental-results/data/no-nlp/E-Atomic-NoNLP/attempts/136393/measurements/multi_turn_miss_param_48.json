@@ -1,0 +1,2799 @@
+{
+  "started_at": 1797355216.3995075,
+  "case_seconds": 9.8280159519054,
+  "execution_seconds": 0.0009180889464914799,
+  "case": "multi_turn_miss_param_48",
+  "category": "multi_turn_miss_param",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-e",
+  "attempt": "136393",
+  "turns": [
+    {
+      "turn": 0,
+      "extraction": null,
+      "input_filter": null,
+      "planner": {
+        "seconds": 0.38136792182922363,
+        "input_tokens": 331,
+        "output_tokens": 70,
+        "tasks": [
+          "List all files in the initial directory of the workspace, including hidden files.",
+          "Check if a directory named 'test' exists in the initial directory.",
+          "If the 'test' directory exists, navigate into it.",
+          "In the 'test' directory, list all files whose names contain the substring 'test'"
+        ]
+      },
+      "lookup": {
+        "seconds": 1.7426443421281874,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "8473b36e95d0d6621e94cd7338aa42a41f275a6bbba5885429a8d35269f58edd",
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "cat",
+          "cd",
+          "cp",
+          "diff",
+          "du",
+          "echo",
+          "find",
+          "grep",
+          "ls",
+          "mkdir",
+          "mv",
+          "pwd",
+          "rm",
+          "rmdir",
+          "sort",
+          "tail",
+          "touch",
+          "wc"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.close_ticket.sha256%3A755b1f1ca9b8a143c6ceaa36baeb06dcb68d93d857688b42025c6f25e30ba151",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.create_ticket.sha256%3A4233110a942a93a4f0cbbaf8405b95c8b4ecd9f4602fbab51f42c0ebbcf02286",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.edit_ticket.sha256%3A775402e1d533b1ea731896dc80d203901a2148428029fd9252baf3caca368f5b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_ticket.sha256%3A38715b1e98ab9249c0e6c1d3f618a615678e79efe2560cbda27c7298e689c801",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_user_tickets.sha256%3A709dbb588369f48551fe1bcc69035475b4928a8eec4b810729206db9c9602ce1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.logout.sha256%3A6644cf93213a9afe3d71a7e572eef38de9f170d93b39e75828e83a7279a73059",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.resolve_ticket.sha256%3A7155e7325c8d96ec748875b0dcf3b4f2eb0e87a9e46a01b184e91e9129e20e11",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_get_login_status.sha256%3Af49efcbc1514aa41e9873264a006e7f9ed60471314f6f456c57c6040b42d4803",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_login.sha256%3A71c2bafead266f7e83b9d7b7d92b2cd36aa04a22fe591732a0e9407d89584c1b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cat.sha256%3Acb25f3894d864fd99dbf8a4b672e097de40d504f077b5ca6ee9f5fc3c1e5940f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cd.sha256%3A44b8e32ce7f8590a9bee72fc46690163b6d131661119189e7a31889672c202e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cp.sha256%3A07ada60771a1dd17d2ca97a980a4fec8720915126124951c6ef0c671674917c3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.diff.sha256%3Ac777b7e29ea47a3925aaf8296bf5846384835dffd762062a04109a3f03a211f3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Comparison",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Comparison",
+            "label": "Comparison",
+            "definition": "Assessing similarities and differences between two things."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.du.sha256%3Ab0890d6343452494c44b1ffedcf51c76c2e84dd773fab066a88f79fa259e72de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.echo.sha256%3Ae3230e9ff5c485eac4a16b967e80c1009b957b222174c8fc212b7c3c57343e79",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.find.sha256%3Abc815df8e8c6d5299750800975697aebfd7fb23cf1751a57a728b56097b2e5bd",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.grep.sha256%3Aac706abe3a8739099a6ec166dc38b8b1f35542dcac00bf4521c2f0a2f6dea9d3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.ls.sha256%3A884c7cea8ba72c9df6a633bda2a9ff0e4b7ccc3b1b8bb4cfeff218d534d784e0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mkdir.sha256%3A15ee55e98a1bdd7883035b14dc107db3079f4bfa2148d805557d191f58d191b1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mv.sha256%3Aa61735eb438bf73534995723680d35af57f75d3cbb5f3e1e2a3d5bcd6a65b10f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.pwd.sha256%3A8439603b5507a90a534b67fe53dbbcf8c540b268336e8103e5cd90f58252c6ec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rm.sha256%3A792ce37173bbd11b0cccd439ad85867d0ef53209dddefb47817138b79b41158c",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rmdir.sha256%3A09e5fa629de1ddeef3fa9552104b7e45208efc622bdc02fdeda8e442d3e76ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.sort.sha256%3Ac62d343979e3292f086633d374fc19cc06643e19545a5f2152ad4340f93a118d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Sorting",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Sorting",
+            "label": "Sorting",
+            "definition": "Ordering elements by a chosen characteristic."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.tail.sha256%3Acb2bf1d665441b3c163d21daa2cfdfb87453c4804319c69215374f9dae7777f2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Filtering",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Filtering",
+            "label": "Filtering",
+            "definition": "Excluding elements from a result based on criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.touch.sha256%3A37e129dc39a5d1145d04e10977659e6648a61750da5c4b525e21996952bb16ae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.wc.sha256%3Ac02cf489cf230149dc53ddcccf4e1629b1cda94631042399945fbd71969550e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.3234679219312966,
+                "consumed_usd": "0.000317268",
+                "input_tokens": 3777,
+                "output_tokens": 399,
+                "request_key": "02948e833a59dc6a632032cc33d43020110d37f035c42a87b8c423ffee117330",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.00784772913902998,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_base_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 0,
+                  "batch": "t0",
+                  "retry": 0
+                },
+                "raw_scores": [
+                  0.01,
+                  0.01,
+                  0.01,
+                  0,
+                  0,
+                  0.01,
+                  0.01,
+                  0,
+                  0.02,
+                  0.14,
+                  0.29,
+                  0.04,
+                  0.01,
+                  0.25,
+                  0.18,
+                  1.12,
+                  0.12,
+                  1.73,
+                  0.03,
+                  0.05,
+                  0.42,
+                  0.01,
+                  0.01,
+                  0.03,
+                  0.03,
+                  0.04,
+                  0.02
+                ],
+                "event": "72a28dec7bab45fa8ef797438ddd3822",
+                "started_at": 1797355218.1693335
+              }
+            ],
+            "seconds": 0.014864660799503326,
+            "retained": 2
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.2133004032075405,
+                "consumed_usd": "0.000317184",
+                "input_tokens": 3776,
+                "output_tokens": 399,
+                "request_key": "75f1bfdc09f32dcff198fecd49f120b0894330c86caf5a9b40fa505eee74f838",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.00566058699041605,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_base_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 1,
+                  "batch": "t0",
+                  "retry": 0
+                },
+                "raw_scores": [
+                  0.03,
+                  0.01,
+                  0.01,
+                  0,
+                  0,
+                  0.02,
+                  0.01,
+                  0,
+                  0.11,
+                  0.27,
+                  0.7,
+                  0.07,
+                  0.02,
+                  0.56,
+                  0.22,
+                  1.72,
+                  0.18,
+                  1.77,
+                  0.19,
+                  0.16,
+                  0.52,
+                  0.07,
+                  0.1,
+                  0.02,
+                  0.06,
+                  0.16,
+                  0.07
+                ],
+                "event": "6a71b3e0351845898895981177d7b2e3",
+                "started_at": 1797355218.1819994
+              }
+            ],
+            "seconds": 0.010470987763255835,
+            "retained": 3
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.2538050804287195,
+                "consumed_usd": "0.000317016",
+                "input_tokens": 3774,
+                "output_tokens": 399,
+                "request_key": "6471bda11edabe79bd56be7f8106d6a6ce5e47918aab112b9ddd0b6176939e5f",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 2,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006205394864082336,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_base_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 2,
+                  "batch": "t0",
+                  "retry": 0
+                },
+                "raw_scores": [
+                  0.07,
+                  0.06,
+                  0.03,
+                  0.01,
+                  0.01,
+                  0.05,
+                  0.06,
+                  0.01,
+                  0.17,
+                  0.12,
+                  1.65,
+                  0.09,
+                  0.05,
+                  0.16,
+                  0.21,
+                  0.67,
+                  0.11,
+                  0.76,
+                  0.14,
+                  0.13,
+                  0.3,
+                  0.04,
+                  0.03,
+                  0.05,
+                  0.06,
+                  0.21,
+                  0.07
+                ],
+                "event": "b47f2db7679340ea8212f63a0b8e3208",
+                "started_at": 1797355218.1930187
+              }
+            ],
+            "seconds": 0.011113415937870741,
+            "retained": 3
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.19135910598561168,
+                "consumed_usd": "0.00031752",
+                "input_tokens": 3780,
+                "output_tokens": 399,
+                "request_key": "a3dadaeb2f7609e60e469f4b9b1a2533ca6dc5aa8f736e6b6166059e762db869",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 3,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.0068061319179832935,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_base_48",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 3,
+                  "batch": "t0",
+                  "retry": 0
+                },
+                "raw_scores": [
+                  0.03,
+                  0.01,
+                  0.01,
+                  0,
+                  0,
+                  0.01,
+                  0.01,
+                  0,
+                  0.13,
+                  0.08,
+                  0.81,
+                  0.04,
+                  0.02,
+                  0.08,
+                  0.11,
+                  1.93,
+                  0.49,
+                  1.16,
+                  0.02,
+                  0.06,
+                  0.13,
+                  0.02,
+                  0.01,
+                  0.04,
+                  0.09,
+                  0.04,
+                  0.02
+                ],
+                "event": "74af2e81c52a4476b74d47878a8f2e12",
+                "started_at": 1797355218.204729
+              }
+            ],
+            "seconds": 0.011405223980545998,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.01,
+            0.01,
+            0,
+            0,
+            0.01,
+            0.01,
+            0,
+            0.02,
+            0.14,
+            0.29,
+            0.04,
+            0.01,
+            0.25,
+            0.18,
+            1.12,
+            0.12,
+            1.73,
+            0.03,
+            0.05,
+            0.42,
+            0.01,
+            0.01,
+            0.03,
+            0.03,
+            0.04,
+            0.02
+          ],
+          [
+            0.03,
+            0.01,
+            0.01,
+            0,
+            0,
+            0.02,
+            0.01,
+            0,
+            0.11,
+            0.27,
+            0.7,
+            0.07,
+            0.02,
+            0.56,
+            0.22,
+            1.72,
+            0.18,
+            1.77,
+            0.19,
+            0.16,
+            0.52,
+            0.07,
+            0.1,
+            0.02,
+            0.06,
+            0.16,
+            0.07
+          ],
+          [
+            0.07,
+            0.06,
+            0.03,
+            0.01,
+            0.01,
+            0.05,
+            0.06,
+            0.01,
+            0.17,
+            0.12,
+            1.65,
+            0.09,
+            0.05,
+            0.16,
+            0.21,
+            0.67,
+            0.11,
+            0.76,
+            0.14,
+            0.13,
+            0.3,
+            0.04,
+            0.03,
+            0.05,
+            0.06,
+            0.21,
+            0.07
+          ],
+          [
+            0.03,
+            0.01,
+            0.01,
+            0,
+            0,
+            0.01,
+            0.01,
+            0,
+            0.13,
+            0.08,
+            0.81,
+            0.04,
+            0.02,
+            0.08,
+            0.11,
+            1.93,
+            0.49,
+            1.16,
+            0.02,
+            0.06,
+            0.13,
+            0.02,
+            0.01,
+            0.04,
+            0.09,
+            0.04,
+            0.02
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.0,
+            0.005,
+            0.005,
+            0.0,
+            0.01,
+            0.07,
+            0.145,
+            0.02,
+            0.005,
+            0.125,
+            0.09,
+            0.56,
+            0.06,
+            0.865,
+            0.015,
+            0.025,
+            0.21,
+            0.005,
+            0.005,
+            0.015,
+            0.015,
+            0.02,
+            0.01
+          ],
+          [
+            0.015,
+            0.005,
+            0.005,
+            0.0,
+            0.0,
+            0.01,
+            0.005,
+            0.0,
+            0.055,
+            0.135,
+            0.35,
+            0.035,
+            0.01,
+            0.28,
+            0.11,
+            0.86,
+            0.09,
+            0.885,
+            0.095,
+            0.08,
+            0.26,
+            0.035,
+            0.05,
+            0.01,
+            0.03,
+            0.08,
+            0.035
+          ],
+          [
+            0.035,
+            0.03,
+            0.015,
+            0.005,
+            0.005,
+            0.025,
+            0.03,
+            0.005,
+            0.085,
+            0.06,
+            0.825,
+            0.045,
+            0.025,
+            0.08,
+            0.105,
+            0.335,
+            0.055,
+            0.38,
+            0.07,
+            0.065,
+            0.15,
+            0.02,
+            0.015,
+            0.025,
+            0.03,
+            0.105,
+            0.035
+          ],
+          [
+            0.015,
+            0.005,
+            0.005,
+            0.0,
+            0.0,
+            0.005,
+            0.005,
+            0.0,
+            0.065,
+            0.04,
+            0.405,
+            0.02,
+            0.01,
+            0.04,
+            0.055,
+            0.965,
+            0.245,
+            0.58,
+            0.01,
+            0.03,
+            0.065,
+            0.01,
+            0.005,
+            0.02,
+            0.045,
+            0.02,
+            0.01
+          ]
+        ],
+        "task_indices": [
+          [
+            17,
+            15
+          ],
+          [
+            17,
+            15,
+            10
+          ],
+          [
+            10,
+            17,
+            15
+          ],
+          [
+            15,
+            17,
+            10
+          ]
+        ],
+        "indices": [
+          17,
+          15,
+          10
+        ],
+        "ranked_indices": [
+          [
+            17,
+            15
+          ],
+          [
+            17,
+            15,
+            10
+          ],
+          [
+            10,
+            17,
+            15
+          ],
+          [
+            15,
+            17,
+            10
+          ]
+        ],
+        "tasks": [
+          "List all files in the initial directory of the workspace, including hidden files.",
+          "Check if a directory named 'test' exists in the initial directory.",
+          "If the 'test' directory exists, navigate into it.",
+          "In the 'test' directory, list all files whose names contain the substring 'test'"
+        ]
+      },
+      "successful_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "offered": [
+        [
+          "ls",
+          "find"
+        ],
+        [
+          "ls",
+          "find",
+          "cd"
+        ],
+        [
+          "cd",
+          "ls",
+          "find"
+        ],
+        [
+          "find",
+          "ls",
+          "cd"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.09720301628112793,
+          "input_tokens": 659,
+          "output_tokens": 18
+        },
+        {
+          "seconds": 0.10381412506103516,
+          "input_tokens": 876,
+          "output_tokens": 19
+        },
+        {
+          "seconds": 0.09896588325500488,
+          "input_tokens": 913,
+          "output_tokens": 18
+        },
+        {
+          "seconds": 0.19929146766662598,
+          "input_tokens": 966,
+          "output_tokens": 37
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "extraction": null,
+      "input_filter": null,
+      "planner": {
+        "seconds": 0.2349562644958496,
+        "input_tokens": 628,
+        "output_tokens": 44,
+        "tasks": [
+          "Find all text files in the workspace folder that have 'test' in their names.",
+          "Count the characters in each text file identified in the previous task.",
+          "Sum the total character count from all files identified."
+        ]
+      },
+      "lookup": {
+        "seconds": 1.664112573955208,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "8473b36e95d0d6621e94cd7338aa42a41f275a6bbba5885429a8d35269f58edd",
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "cat",
+          "cd",
+          "cp",
+          "diff",
+          "du",
+          "echo",
+          "find",
+          "grep",
+          "ls",
+          "mkdir",
+          "mv",
+          "pwd",
+          "rm",
+          "rmdir",
+          "sort",
+          "tail",
+          "touch",
+          "wc"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.close_ticket.sha256%3A755b1f1ca9b8a143c6ceaa36baeb06dcb68d93d857688b42025c6f25e30ba151",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.create_ticket.sha256%3A4233110a942a93a4f0cbbaf8405b95c8b4ecd9f4602fbab51f42c0ebbcf02286",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.edit_ticket.sha256%3A775402e1d533b1ea731896dc80d203901a2148428029fd9252baf3caca368f5b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_ticket.sha256%3A38715b1e98ab9249c0e6c1d3f618a615678e79efe2560cbda27c7298e689c801",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_user_tickets.sha256%3A709dbb588369f48551fe1bcc69035475b4928a8eec4b810729206db9c9602ce1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.logout.sha256%3A6644cf93213a9afe3d71a7e572eef38de9f170d93b39e75828e83a7279a73059",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.resolve_ticket.sha256%3A7155e7325c8d96ec748875b0dcf3b4f2eb0e87a9e46a01b184e91e9129e20e11",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_get_login_status.sha256%3Af49efcbc1514aa41e9873264a006e7f9ed60471314f6f456c57c6040b42d4803",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_login.sha256%3A71c2bafead266f7e83b9d7b7d92b2cd36aa04a22fe591732a0e9407d89584c1b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cat.sha256%3Acb25f3894d864fd99dbf8a4b672e097de40d504f077b5ca6ee9f5fc3c1e5940f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cd.sha256%3A44b8e32ce7f8590a9bee72fc46690163b6d131661119189e7a31889672c202e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cp.sha256%3A07ada60771a1dd17d2ca97a980a4fec8720915126124951c6ef0c671674917c3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.diff.sha256%3Ac777b7e29ea47a3925aaf8296bf5846384835dffd762062a04109a3f03a211f3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Comparison",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Comparison",
+            "label": "Comparison",
+            "definition": "Assessing similarities and differences between two things."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.du.sha256%3Ab0890d6343452494c44b1ffedcf51c76c2e84dd773fab066a88f79fa259e72de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.echo.sha256%3Ae3230e9ff5c485eac4a16b967e80c1009b957b222174c8fc212b7c3c57343e79",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.find.sha256%3Abc815df8e8c6d5299750800975697aebfd7fb23cf1751a57a728b56097b2e5bd",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.grep.sha256%3Aac706abe3a8739099a6ec166dc38b8b1f35542dcac00bf4521c2f0a2f6dea9d3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.ls.sha256%3A884c7cea8ba72c9df6a633bda2a9ff0e4b7ccc3b1b8bb4cfeff218d534d784e0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mkdir.sha256%3A15ee55e98a1bdd7883035b14dc107db3079f4bfa2148d805557d191f58d191b1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mv.sha256%3Aa61735eb438bf73534995723680d35af57f75d3cbb5f3e1e2a3d5bcd6a65b10f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.pwd.sha256%3A8439603b5507a90a534b67fe53dbbcf8c540b268336e8103e5cd90f58252c6ec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rm.sha256%3A792ce37173bbd11b0cccd439ad85867d0ef53209dddefb47817138b79b41158c",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rmdir.sha256%3A09e5fa629de1ddeef3fa9552104b7e45208efc622bdc02fdeda8e442d3e76ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.sort.sha256%3Ac62d343979e3292f086633d374fc19cc06643e19545a5f2152ad4340f93a118d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Sorting",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Sorting",
+            "label": "Sorting",
+            "definition": "Ordering elements by a chosen characteristic."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.tail.sha256%3Acb2bf1d665441b3c163d21daa2cfdfb87453c4804319c69215374f9dae7777f2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Filtering",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Filtering",
+            "label": "Filtering",
+            "definition": "Excluding elements from a result based on criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.touch.sha256%3A37e129dc39a5d1145d04e10977659e6648a61750da5c4b525e21996952bb16ae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.wc.sha256%3Ac02cf489cf230149dc53ddcccf4e1629b1cda94631042399945fbd71969550e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.3681639372371137,
+                "consumed_usd": "0.000317436",
+                "input_tokens": 3779,
+                "output_tokens": 399,
+                "request_key": "470d6d54fdac93db1ad9d3e112774a3824e6fb575598c020c9d9cd471f0992d0",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006850041914731264,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_base_48",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 0,
+                  "batch": "t0",
+                  "retry": 0
+                },
+                "raw_scores": [
+                  0.01,
+                  0.01,
+                  0.01,
+                  0,
+                  0,
+                  0.01,
+                  0.01,
+                  0,
+                  0.01,
+                  0.21,
+                  0.72,
+                  0.05,
+                  0.03,
+                  0.06,
+                  0.18,
+                  1.65,
+                  0.72,
+                  1.04,
+                  0.03,
+                  0.09,
+                  0.49,
+                  0.02,
+                  0.01,
+                  0.02,
+                  0.16,
+                  0.11,
+                  0.05
+                ],
+                "event": "933429f89502480ba5c26b2e0c934939",
+                "started_at": 1797355220.4057817
+              }
+            ],
+            "seconds": 0.01437873300164938,
+            "retained": 4
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.23364745173603296,
+                "consumed_usd": "0.0003171",
+                "input_tokens": 3775,
+                "output_tokens": 399,
+                "request_key": "6f517738fd8576bdb1363f9e58947bdf5e1f21e4372558ff66cf3d0efb4fb6d7",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006425804924219847,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_base_48",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 1,
+                  "batch": "t0",
+                  "retry": 0
+                },
+                "raw_scores": [
+                  0.01,
+                  0.03,
+                  0.02,
+                  0.01,
+                  0.01,
+                  0.01,
+                  0.03,
+                  0,
+                  0.03,
+                  1.08,
+                  0.39,
+                  0.15,
+                  0.13,
+                  0.55,
+                  0.77,
+                  0.57,
+                  0.39,
+                  0.59,
+                  0.05,
+                  0.05,
+                  0.16,
+                  0.03,
+                  0.01,
+                  0.09,
+                  0.53,
+                  0.21,
+                  1.89
+                ],
+                "event": "6829a5c8c6f64caf88519bbb42fca8a5",
+                "started_at": 1797355220.4197273
+              }
+            ],
+            "seconds": 0.01153389411047101,
+            "retained": 3
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3772,
+                "output_tokens": 399,
+                "consumed_usd": "0.000316848",
+                "request_key": "b1809c448793a2975c9b5766f9ca3547c9e29be07689085875b9e4c82ebe06bd",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 2,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.0067247627303004265,
+                "throttle_seconds": 2.420041710138321e-06,
+                "cache": "miss",
+                "event": "d08a583713b3413ba822c1ea82e5bc0d",
+                "started_at": 1797355220.4339638,
+                "seconds": 0.3288416899740696,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.01,
+                  0.04,
+                  0.03,
+                  0.02,
+                  0.01,
+                  0.01,
+                  0.03,
+                  0,
+                  0.03,
+                  0.93,
+                  0.43,
+                  0.12,
+                  0.15,
+                  0.97,
+                  0.44,
+                  0.9,
+                  0.64,
+                  0.72,
+                  0.06,
+                  0.05,
+                  0.11,
+                  0.03,
+                  0.01,
+                  0.09,
+                  0.4,
+                  0.12,
+                  1.64
+                ]
+              }
+            ],
+            "seconds": 0.3627562150359154,
+            "retained": 6
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.01,
+            0.01,
+            0,
+            0,
+            0.01,
+            0.01,
+            0,
+            0.01,
+            0.21,
+            0.72,
+            0.05,
+            0.03,
+            0.06,
+            0.18,
+            1.65,
+            0.72,
+            1.04,
+            0.03,
+            0.09,
+            0.49,
+            0.02,
+            0.01,
+            0.02,
+            0.16,
+            0.11,
+            0.05
+          ],
+          [
+            0.01,
+            0.03,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0,
+            0.03,
+            1.08,
+            0.39,
+            0.15,
+            0.13,
+            0.55,
+            0.77,
+            0.57,
+            0.39,
+            0.59,
+            0.05,
+            0.05,
+            0.16,
+            0.03,
+            0.01,
+            0.09,
+            0.53,
+            0.21,
+            1.89
+          ],
+          [
+            0.01,
+            0.04,
+            0.03,
+            0.02,
+            0.01,
+            0.01,
+            0.03,
+            0,
+            0.03,
+            0.93,
+            0.43,
+            0.12,
+            0.15,
+            0.97,
+            0.44,
+            0.9,
+            0.64,
+            0.72,
+            0.06,
+            0.05,
+            0.11,
+            0.03,
+            0.01,
+            0.09,
+            0.4,
+            0.12,
+            1.64
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.0,
+            0.005,
+            0.005,
+            0.0,
+            0.005,
+            0.105,
+            0.36,
+            0.025,
+            0.015,
+            0.03,
+            0.09,
+            0.825,
+            0.36,
+            0.52,
+            0.015,
+            0.045,
+            0.245,
+            0.01,
+            0.005,
+            0.01,
+            0.08,
+            0.055,
+            0.025
+          ],
+          [
+            0.005,
+            0.015,
+            0.01,
+            0.005,
+            0.005,
+            0.005,
+            0.015,
+            0.0,
+            0.015,
+            0.54,
+            0.195,
+            0.075,
+            0.065,
+            0.275,
+            0.385,
+            0.285,
+            0.195,
+            0.295,
+            0.025,
+            0.025,
+            0.08,
+            0.015,
+            0.005,
+            0.045,
+            0.265,
+            0.105,
+            0.945
+          ],
+          [
+            0.005,
+            0.02,
+            0.015,
+            0.01,
+            0.005,
+            0.005,
+            0.015,
+            0.0,
+            0.015,
+            0.465,
+            0.215,
+            0.06,
+            0.075,
+            0.485,
+            0.22,
+            0.45,
+            0.32,
+            0.36,
+            0.03,
+            0.025,
+            0.055,
+            0.015,
+            0.005,
+            0.045,
+            0.2,
+            0.06,
+            0.82
+          ]
+        ],
+        "task_indices": [
+          [
+            15,
+            17,
+            10,
+            16
+          ],
+          [
+            26,
+            9,
+            14
+          ],
+          [
+            26,
+            13,
+            9,
+            15,
+            17,
+            16
+          ]
+        ],
+        "indices": [
+          15,
+          17,
+          10,
+          16,
+          26,
+          9,
+          14,
+          13
+        ],
+        "ranked_indices": [
+          [
+            15,
+            17,
+            10,
+            16
+          ],
+          [
+            26,
+            9,
+            14
+          ],
+          [
+            26,
+            13,
+            9,
+            15,
+            17,
+            16
+          ]
+        ],
+        "tasks": [
+          "Find all text files in the workspace folder that have 'test' in their names.",
+          "Count the characters in each text file identified in the previous task.",
+          "Sum the total character count from all files identified."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "find",
+          "ls",
+          "cd",
+          "grep"
+        ],
+        [
+          "wc",
+          "cat",
+          "echo"
+        ],
+        [
+          "wc",
+          "du",
+          "cat",
+          "find",
+          "ls",
+          "grep"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.12825226783752441,
+          "input_tokens": 1282,
+          "output_tokens": 23
+        },
+        {
+          "seconds": 0.31097960472106934,
+          "input_tokens": 1126,
+          "output_tokens": 58
+        },
+        {
+          "seconds": 0.3278536796569824,
+          "input_tokens": 1847,
+          "output_tokens": 58
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "extraction": null,
+      "input_filter": null,
+      "planner": {
+        "seconds": 0.353348970413208,
+        "input_tokens": 965,
+        "output_tokens": 66,
+        "tasks": [
+          "Check the character count of all text files with 'test' in their names.",
+          "Identify any file with a character count greater than 20.",
+          "If any file has a character count greater than 20, set the priority of the ticket to 3; otherwise, set the priority to 2."
+        ]
+      },
+      "lookup": {
+        "seconds": 1.5997449518181384,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "8473b36e95d0d6621e94cd7338aa42a41f275a6bbba5885429a8d35269f58edd",
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "cat",
+          "cd",
+          "cp",
+          "diff",
+          "du",
+          "echo",
+          "find",
+          "grep",
+          "ls",
+          "mkdir",
+          "mv",
+          "pwd",
+          "rm",
+          "rmdir",
+          "sort",
+          "tail",
+          "touch",
+          "wc"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.close_ticket.sha256%3A755b1f1ca9b8a143c6ceaa36baeb06dcb68d93d857688b42025c6f25e30ba151",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.create_ticket.sha256%3A4233110a942a93a4f0cbbaf8405b95c8b4ecd9f4602fbab51f42c0ebbcf02286",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.edit_ticket.sha256%3A775402e1d533b1ea731896dc80d203901a2148428029fd9252baf3caca368f5b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_ticket.sha256%3A38715b1e98ab9249c0e6c1d3f618a615678e79efe2560cbda27c7298e689c801",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_user_tickets.sha256%3A709dbb588369f48551fe1bcc69035475b4928a8eec4b810729206db9c9602ce1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.logout.sha256%3A6644cf93213a9afe3d71a7e572eef38de9f170d93b39e75828e83a7279a73059",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.resolve_ticket.sha256%3A7155e7325c8d96ec748875b0dcf3b4f2eb0e87a9e46a01b184e91e9129e20e11",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_get_login_status.sha256%3Af49efcbc1514aa41e9873264a006e7f9ed60471314f6f456c57c6040b42d4803",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_login.sha256%3A71c2bafead266f7e83b9d7b7d92b2cd36aa04a22fe591732a0e9407d89584c1b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cat.sha256%3Acb25f3894d864fd99dbf8a4b672e097de40d504f077b5ca6ee9f5fc3c1e5940f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cd.sha256%3A44b8e32ce7f8590a9bee72fc46690163b6d131661119189e7a31889672c202e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cp.sha256%3A07ada60771a1dd17d2ca97a980a4fec8720915126124951c6ef0c671674917c3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.diff.sha256%3Ac777b7e29ea47a3925aaf8296bf5846384835dffd762062a04109a3f03a211f3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Comparison",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Comparison",
+            "label": "Comparison",
+            "definition": "Assessing similarities and differences between two things."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.du.sha256%3Ab0890d6343452494c44b1ffedcf51c76c2e84dd773fab066a88f79fa259e72de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.echo.sha256%3Ae3230e9ff5c485eac4a16b967e80c1009b957b222174c8fc212b7c3c57343e79",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.find.sha256%3Abc815df8e8c6d5299750800975697aebfd7fb23cf1751a57a728b56097b2e5bd",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.grep.sha256%3Aac706abe3a8739099a6ec166dc38b8b1f35542dcac00bf4521c2f0a2f6dea9d3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.ls.sha256%3A884c7cea8ba72c9df6a633bda2a9ff0e4b7ccc3b1b8bb4cfeff218d534d784e0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mkdir.sha256%3A15ee55e98a1bdd7883035b14dc107db3079f4bfa2148d805557d191f58d191b1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mv.sha256%3Aa61735eb438bf73534995723680d35af57f75d3cbb5f3e1e2a3d5bcd6a65b10f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.pwd.sha256%3A8439603b5507a90a534b67fe53dbbcf8c540b268336e8103e5cd90f58252c6ec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rm.sha256%3A792ce37173bbd11b0cccd439ad85867d0ef53209dddefb47817138b79b41158c",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rmdir.sha256%3A09e5fa629de1ddeef3fa9552104b7e45208efc622bdc02fdeda8e442d3e76ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.sort.sha256%3Ac62d343979e3292f086633d374fc19cc06643e19545a5f2152ad4340f93a118d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Sorting",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Sorting",
+            "label": "Sorting",
+            "definition": "Ordering elements by a chosen characteristic."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.tail.sha256%3Acb2bf1d665441b3c163d21daa2cfdfb87453c4804319c69215374f9dae7777f2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Filtering",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Filtering",
+            "label": "Filtering",
+            "definition": "Excluding elements from a result based on criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.touch.sha256%3A37e129dc39a5d1145d04e10977659e6648a61750da5c4b525e21996952bb16ae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.wc.sha256%3Ac02cf489cf230149dc53ddcccf4e1629b1cda94631042399945fbd71969550e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.3116396330296993,
+                "consumed_usd": "0.000317352",
+                "input_tokens": 3778,
+                "output_tokens": 399,
+                "request_key": "c12b0e609577111491c2bfc918ff8bda24a02af7b29fe2f34bb5afba4f0b0d87",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 2,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.0067671830765903,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136257",
+                  "turn": 2,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.02,
+                  0.02,
+                  0.02,
+                  0,
+                  0,
+                  0.02,
+                  0.01,
+                  0,
+                  0.06,
+                  0.85,
+                  0.63,
+                  0.16,
+                  0.13,
+                  0.54,
+                  0.5,
+                  1.08,
+                  0.67,
+                  0.82,
+                  0.04,
+                  0.09,
+                  0.21,
+                  0.02,
+                  0,
+                  0.05,
+                  0.37,
+                  0.16,
+                  1.41
+                ],
+                "event": "b4d464759dca4f0fa6aec209545458e2",
+                "started_at": 1797355223.1907303
+              }
+            ],
+            "seconds": 0.014389422256499529,
+            "retained": 6
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.1589538468979299,
+                "consumed_usd": "0.000317268",
+                "input_tokens": 3777,
+                "output_tokens": 399,
+                "request_key": "124142ae1c37fd94f348f864fc37055b0969d5066e69c3a158d7d6b596280d1b",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 2,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006147205829620361,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136257",
+                  "turn": 2,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.01,
+                  0.03,
+                  0.02,
+                  0.01,
+                  0.01,
+                  0.01,
+                  0.03,
+                  0.01,
+                  0.02,
+                  0.86,
+                  0.28,
+                  0.11,
+                  0.15,
+                  0.29,
+                  0.38,
+                  0.55,
+                  0.47,
+                  0.88,
+                  0.05,
+                  0.07,
+                  0.12,
+                  0.03,
+                  0.01,
+                  0.14,
+                  0.37,
+                  0.15,
+                  1.77
+                ],
+                "event": "b7a509a59940486b8f82030a8bdc7a98",
+                "started_at": 1797355223.2044914
+              }
+            ],
+            "seconds": 0.010820117313414812,
+            "retained": 3
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.1433381107635796,
+                "consumed_usd": "0.000318696",
+                "input_tokens": 3794,
+                "output_tokens": 399,
+                "request_key": "02eebb5eff3407e8267e7fd71b15c790503f9de27f5b02b60380ec9ba13551bd",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 2,
+                  "task": 2,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006143845152109861,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136257",
+                  "turn": 2,
+                  "task": 2,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.06,
+                  0.86,
+                  1.38,
+                  0.28,
+                  0.38,
+                  0.02,
+                  0.72,
+                  0.02,
+                  0.11,
+                  0.73,
+                  0.16,
+                  0.05,
+                  0.13,
+                  0.33,
+                  0.24,
+                  0.42,
+                  0.32,
+                  0.48,
+                  0.05,
+                  0.09,
+                  0.1,
+                  0.01,
+                  0.01,
+                  0.07,
+                  0.29,
+                  0.16,
+                  1.56
+                ],
+                "event": "1f47542ab5de40f28cd0cae0777d7047",
+                "started_at": 1797355223.2153077
+              }
+            ],
+            "seconds": 0.010928776115179062,
+            "retained": 5
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.02,
+            0.02,
+            0.02,
+            0,
+            0,
+            0.02,
+            0.01,
+            0,
+            0.06,
+            0.85,
+            0.63,
+            0.16,
+            0.13,
+            0.54,
+            0.5,
+            1.08,
+            0.67,
+            0.82,
+            0.04,
+            0.09,
+            0.21,
+            0.02,
+            0,
+            0.05,
+            0.37,
+            0.16,
+            1.41
+          ],
+          [
+            0.01,
+            0.03,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0.01,
+            0.02,
+            0.86,
+            0.28,
+            0.11,
+            0.15,
+            0.29,
+            0.38,
+            0.55,
+            0.47,
+            0.88,
+            0.05,
+            0.07,
+            0.12,
+            0.03,
+            0.01,
+            0.14,
+            0.37,
+            0.15,
+            1.77
+          ],
+          [
+            0.06,
+            0.86,
+            1.38,
+            0.28,
+            0.38,
+            0.02,
+            0.72,
+            0.02,
+            0.11,
+            0.73,
+            0.16,
+            0.05,
+            0.13,
+            0.33,
+            0.24,
+            0.42,
+            0.32,
+            0.48,
+            0.05,
+            0.09,
+            0.1,
+            0.01,
+            0.01,
+            0.07,
+            0.29,
+            0.16,
+            1.56
+          ]
+        ],
+        "scores": [
+          [
+            0.01,
+            0.01,
+            0.01,
+            0.0,
+            0.0,
+            0.01,
+            0.005,
+            0.0,
+            0.03,
+            0.425,
+            0.315,
+            0.08,
+            0.065,
+            0.27,
+            0.25,
+            0.54,
+            0.335,
+            0.41,
+            0.02,
+            0.045,
+            0.105,
+            0.01,
+            0.0,
+            0.025,
+            0.185,
+            0.08,
+            0.705
+          ],
+          [
+            0.005,
+            0.015,
+            0.01,
+            0.005,
+            0.005,
+            0.005,
+            0.015,
+            0.005,
+            0.01,
+            0.43,
+            0.14,
+            0.055,
+            0.075,
+            0.145,
+            0.19,
+            0.275,
+            0.235,
+            0.44,
+            0.025,
+            0.035,
+            0.06,
+            0.015,
+            0.005,
+            0.07,
+            0.185,
+            0.075,
+            0.885
+          ],
+          [
+            0.03,
+            0.43,
+            0.69,
+            0.14,
+            0.19,
+            0.01,
+            0.36,
+            0.01,
+            0.055,
+            0.365,
+            0.08,
+            0.025,
+            0.065,
+            0.165,
+            0.12,
+            0.21,
+            0.16,
+            0.24,
+            0.025,
+            0.045,
+            0.05,
+            0.005,
+            0.005,
+            0.035,
+            0.145,
+            0.08,
+            0.78
+          ]
+        ],
+        "task_indices": [
+          [
+            26,
+            15,
+            9,
+            17,
+            16,
+            10
+          ],
+          [
+            26,
+            17,
+            9
+          ],
+          [
+            26,
+            2,
+            1,
+            9,
+            6
+          ]
+        ],
+        "indices": [
+          26,
+          15,
+          9,
+          17,
+          16,
+          10,
+          2,
+          1,
+          6
+        ],
+        "ranked_indices": [
+          [
+            26,
+            15,
+            9,
+            17,
+            16,
+            10
+          ],
+          [
+            26,
+            17,
+            9
+          ],
+          [
+            26,
+            2,
+            1,
+            9,
+            6
+          ]
+        ],
+        "tasks": [
+          "Check the character count of all text files with 'test' in their names.",
+          "Identify any file with a character count greater than 20.",
+          "If any file has a character count greater than 20, set the priority of the ticket to 3; otherwise, set the priority to 2."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        1
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "wc",
+          "find",
+          "cat",
+          "ls",
+          "grep",
+          "cd"
+        ],
+        [
+          "wc",
+          "ls",
+          "cat"
+        ],
+        [
+          "wc",
+          "edit_ticket",
+          "create_ticket",
+          "cat",
+          "resolve_ticket"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.14853477478027344,
+          "input_tokens": 1994,
+          "output_tokens": 23
+        },
+        {
+          "seconds": 0.32142138481140137,
+          "input_tokens": 1380,
+          "output_tokens": 58
+        },
+        {
+          "seconds": 0.2018580436706543,
+          "input_tokens": 2034,
+          "output_tokens": 33
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "extraction": null,
+      "input_filter": null,
+      "planner": {
+        "seconds": 0.12250757217407227,
+        "input_tokens": 1233,
+        "output_tokens": 22,
+        "tasks": [
+          "Update the ticket with ID 654321 by setting its priority to 3."
+        ]
+      },
+      "lookup": {
+        "seconds": 1.6698224619030952,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "8473b36e95d0d6621e94cd7338aa42a41f275a6bbba5885429a8d35269f58edd",
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "cat",
+          "cd",
+          "cp",
+          "diff",
+          "du",
+          "echo",
+          "find",
+          "grep",
+          "ls",
+          "mkdir",
+          "mv",
+          "pwd",
+          "rm",
+          "rmdir",
+          "sort",
+          "tail",
+          "touch",
+          "wc"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.close_ticket.sha256%3A755b1f1ca9b8a143c6ceaa36baeb06dcb68d93d857688b42025c6f25e30ba151",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.create_ticket.sha256%3A4233110a942a93a4f0cbbaf8405b95c8b4ecd9f4602fbab51f42c0ebbcf02286",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.edit_ticket.sha256%3A775402e1d533b1ea731896dc80d203901a2148428029fd9252baf3caca368f5b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_ticket.sha256%3A38715b1e98ab9249c0e6c1d3f618a615678e79efe2560cbda27c7298e689c801",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.get_user_tickets.sha256%3A709dbb588369f48551fe1bcc69035475b4928a8eec4b810729206db9c9602ce1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.logout.sha256%3A6644cf93213a9afe3d71a7e572eef38de9f170d93b39e75828e83a7279a73059",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.resolve_ticket.sha256%3A7155e7325c8d96ec748875b0dcf3b4f2eb0e87a9e46a01b184e91e9129e20e11",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_get_login_status.sha256%3Af49efcbc1514aa41e9873264a006e7f9ed60471314f6f456c57c6040b42d4803",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fticket_api.ticket_login.sha256%3A71c2bafead266f7e83b9d7b7d92b2cd36aa04a22fe591732a0e9407d89584c1b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cat.sha256%3Acb25f3894d864fd99dbf8a4b672e097de40d504f077b5ca6ee9f5fc3c1e5940f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cd.sha256%3A44b8e32ce7f8590a9bee72fc46690163b6d131661119189e7a31889672c202e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.cp.sha256%3A07ada60771a1dd17d2ca97a980a4fec8720915126124951c6ef0c671674917c3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.diff.sha256%3Ac777b7e29ea47a3925aaf8296bf5846384835dffd762062a04109a3f03a211f3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Comparison",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Comparison",
+            "label": "Comparison",
+            "definition": "Assessing similarities and differences between two things."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.du.sha256%3Ab0890d6343452494c44b1ffedcf51c76c2e84dd773fab066a88f79fa259e72de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.echo.sha256%3Ae3230e9ff5c485eac4a16b967e80c1009b957b222174c8fc212b7c3c57343e79",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.find.sha256%3Abc815df8e8c6d5299750800975697aebfd7fb23cf1751a57a728b56097b2e5bd",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.grep.sha256%3Aac706abe3a8739099a6ec166dc38b8b1f35542dcac00bf4521c2f0a2f6dea9d3",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.ls.sha256%3A884c7cea8ba72c9df6a633bda2a9ff0e4b7ccc3b1b8bb4cfeff218d534d784e0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mkdir.sha256%3A15ee55e98a1bdd7883035b14dc107db3079f4bfa2148d805557d191f58d191b1",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.mv.sha256%3Aa61735eb438bf73534995723680d35af57f75d3cbb5f3e1e2a3d5bcd6a65b10f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.pwd.sha256%3A8439603b5507a90a534b67fe53dbbcf8c540b268336e8103e5cd90f58252c6ec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rm.sha256%3A792ce37173bbd11b0cccd439ad85867d0ef53209dddefb47817138b79b41158c",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.rmdir.sha256%3A09e5fa629de1ddeef3fa9552104b7e45208efc622bdc02fdeda8e442d3e76ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Deletion",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Deletion",
+            "label": "Deletion",
+            "definition": "Removing a single item."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.sort.sha256%3Ac62d343979e3292f086633d374fc19cc06643e19545a5f2152ad4340f93a118d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Sorting",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Sorting",
+            "label": "Sorting",
+            "definition": "Ordering elements by a chosen characteristic."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.tail.sha256%3Acb2bf1d665441b3c163d21daa2cfdfb87453c4804319c69215374f9dae7777f2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Filtering",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Filtering",
+            "label": "Filtering",
+            "definition": "Excluding elements from a result based on criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.touch.sha256%3A37e129dc39a5d1145d04e10977659e6648a61750da5c4b525e21996952bb16ae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Generation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Generation",
+            "label": "Generation",
+            "definition": "Creating content that has never existed in any format."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fgorilla_file_system.wc.sha256%3Ac02cf489cf230149dc53ddcccf4e1629b1cda94631042399945fbd71969550e8",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3782,
+                "output_tokens": 399,
+                "consumed_usd": "0.000317688",
+                "request_key": "6867919b5a511ab82ecbfceae9c140fd7ce28940981b6f827f42d136fe7f44a0",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_param_48",
+                  "attempt": "136393",
+                  "turn": 3,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007940277922898531,
+                "throttle_seconds": 2.9597431421279907e-06,
+                "cache": "miss",
+                "event": "ff4339710be946418388b9d298881a19",
+                "started_at": 1797355225.6045604,
+                "seconds": 0.3842460783198476,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.03,
+                  0.08,
+                  1.95,
+                  0.47,
+                  0.14,
+                  0.01,
+                  0.24,
+                  0.01,
+                  0.34,
+                  0.03,
+                  0.07,
+                  0.01,
+                  0.01,
+                  0.01,
+                  0.02,
+                  0.01,
+                  0.02,
+                  0.03,
+                  0.01,
+                  0.01,
+                  0.04,
+                  0,
+                  0,
+                  0.01,
+                  0.01,
+                  0.01,
+                  0
+                ]
+              }
+            ],
+            "seconds": 0.4221322168596089,
+            "retained": 1
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.03,
+            0.08,
+            1.95,
+            0.47,
+            0.14,
+            0.01,
+            0.24,
+            0.01,
+            0.34,
+            0.03,
+            0.07,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.03,
+            0.01,
+            0.01,
+            0.04,
+            0,
+            0,
+            0.01,
+            0.01,
+            0.01,
+            0
+          ]
+        ],
+        "scores": [
+          [
+            0.015,
+            0.04,
+            0.975,
+            0.235,
+            0.07,
+            0.005,
+            0.12,
+            0.005,
+            0.17,
+            0.015,
+            0.035,
+            0.005,
+            0.005,
+            0.005,
+            0.01,
+            0.005,
+            0.01,
+            0.015,
+            0.005,
+            0.005,
+            0.02,
+            0.0,
+            0.0,
+            0.005,
+            0.005,
+            0.005,
+            0.0
+          ]
+        ],
+        "task_indices": [
+          [
+            2
+          ]
+        ],
+        "indices": [
+          2
+        ],
+        "ranked_indices": [
+          [
+            2
+          ]
+        ],
+        "tasks": [
+          "Update the ticket with ID 654321 by setting its priority to 3."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "edit_ticket"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.2037351131439209,
+          "input_tokens": 1227,
+          "output_tokens": 36
+        }
+      ]
+    }
+  ],
+  "workflow": "E-Atomic-NoNLP",
+  "filter_inputs": false,
+  "extract": false,
+  "jev_cache": true
+}

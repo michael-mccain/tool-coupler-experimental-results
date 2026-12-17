@@ -1,0 +1,981 @@
+{
+  "started_at": 1797194855.9131186,
+  "case_seconds": 4.504368455149233,
+  "execution_seconds": 0.0004273178055882454,
+  "case": "multi_turn_miss_param_56",
+  "category": "multi_turn_miss_param",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d-original",
+  "attempt": "136256",
+  "turns": [
+    {
+      "turn": 0,
+      "extraction": {
+        "nouns": [
+          {
+            "text": "road",
+            "type": "string"
+          },
+          {
+            "text": "trip",
+            "type": "string"
+          },
+          {
+            "text": "departure",
+            "type": "string"
+          },
+          {
+            "text": "point",
+            "type": "string"
+          },
+          {
+            "text": "San",
+            "type": "string"
+          },
+          {
+            "text": "Francisco",
+            "type": "string"
+          },
+          {
+            "text": "distance",
+            "type": "string"
+          },
+          {
+            "text": "fuel",
+            "type": "string"
+          },
+          {
+            "text": "stops",
+            "type": "string"
+          },
+          {
+            "text": "way",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "'m",
+          "setting",
+          "is",
+          "determine",
+          "help",
+          "plan"
+        ],
+        "seconds": 0.0006915167905390263,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "5": {
+            "cityA": "string",
+            "cityB": "string"
+          },
+          "6": {
+            "distance": "float"
+          },
+          "13": {
+            "city": "string"
+          },
+          "20": {
+            "destination": "string"
+          }
+        },
+        "rejected_types": {
+          "6": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "4b32dd32d6ed3630e2c1b746ea8d18a76412903b66872440989c2db0d178ffc4",
+        "graph_error": null,
+        "lookup_seconds": 0.011441004928201437,
+        "filter_seconds": 1.019984483718872e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2750,
+                "output_tokens": 324,
+                "consumed_usd": "0.000231",
+                "seconds": 0.2446548598818481,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.24474270967766643,
+            "retained": 4
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.01,
+            0.05,
+            0.1,
+            0.02,
+            1.66,
+            1,
+            0.08,
+            0.04,
+            0.18,
+            0.03,
+            0.03,
+            0.04,
+            0.65,
+            0.26,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0,
+            0.61,
+            0.01
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.005,
+            0.025,
+            0.05,
+            0.01,
+            0.83,
+            0.5,
+            0.04,
+            0.02,
+            0.09,
+            0.015,
+            0.015,
+            0.02,
+            0.325,
+            0.13,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.305,
+            0.005
+          ]
+        ],
+        "task_indices": [
+          [
+            5,
+            13,
+            20
+          ]
+        ],
+        "indices": [
+          5,
+          13,
+          20
+        ],
+        "ranked_indices": [
+          [
+            5,
+            6,
+            13,
+            20
+          ]
+        ],
+        "tasks": [
+          "I'm setting off on a road trip and my departure point is sunny San Francisco. Could you determine the distance to help me plan my fuel stops on the way?"
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "estimate_distance",
+          "get_zipcode_based_on_city",
+          "set_navigation"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.38259434700012207,
+          "input_tokens": 620,
+          "output_tokens": 72
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "extraction": {
+        "nouns": [
+          {
+            "text": "destination",
+            "type": "string"
+          },
+          {
+            "text": "Rivermist",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "is"
+        ],
+        "seconds": 0.0003075292333960533,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "20": {
+            "destination": "string"
+          },
+          "13": {
+            "city": "string"
+          },
+          "5": {
+            "cityA": "string",
+            "cityB": "string"
+          },
+          "6": {
+            "distance": "float"
+          }
+        },
+        "rejected_types": {
+          "6": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "4b32dd32d6ed3630e2c1b746ea8d18a76412903b66872440989c2db0d178ffc4",
+        "graph_error": null,
+        "lookup_seconds": 0.010781367309391499,
+        "filter_seconds": 1.0179821401834488e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2725,
+                "output_tokens": 324,
+                "consumed_usd": "0.0002289",
+                "seconds": 0.24700558139011264,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.247108640614897,
+            "retained": 4
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.04,
+            0.04,
+            0.05,
+            0.04,
+            0.11,
+            0.79,
+            0.64,
+            0.07,
+            0.26,
+            0.01,
+            0.07,
+            0.21,
+            0.21,
+            1.24,
+            0.02,
+            0.05,
+            0.07,
+            0.08,
+            0.08,
+            0.05,
+            1.79,
+            0.16
+          ]
+        ],
+        "scores": [
+          [
+            0.02,
+            0.02,
+            0.025,
+            0.02,
+            0.055,
+            0.395,
+            0.32,
+            0.035,
+            0.13,
+            0.005,
+            0.035,
+            0.105,
+            0.105,
+            0.62,
+            0.01,
+            0.025,
+            0.035,
+            0.04,
+            0.04,
+            0.025,
+            0.895,
+            0.08
+          ]
+        ],
+        "task_indices": [
+          [
+            20,
+            13,
+            5
+          ]
+        ],
+        "indices": [
+          20,
+          13,
+          5
+        ],
+        "ranked_indices": [
+          [
+            20,
+            13,
+            5,
+            6
+          ]
+        ],
+        "tasks": [
+          "My destination is Rivermist."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0,
+        0,
+        0
+      ],
+      "offered": [
+        [
+          "set_navigation",
+          "get_zipcode_based_on_city",
+          "estimate_distance"
+        ],
+        [
+          "set_navigation",
+          "get_zipcode_based_on_city",
+          "estimate_distance"
+        ],
+        [
+          "set_navigation",
+          "get_zipcode_based_on_city",
+          "estimate_distance"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.2698075771331787,
+          "input_tokens": 707,
+          "output_tokens": 50
+        },
+        {
+          "seconds": 0.19179415702819824,
+          "input_tokens": 793,
+          "output_tokens": 36
+        },
+        {
+          "seconds": 0.3372626304626465,
+          "input_tokens": 851,
+          "output_tokens": 64
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "extraction": {
+        "nouns": [
+          {
+            "text": "journey",
+            "type": "string"
+          },
+          {
+            "text": "vehicle",
+            "type": "string"
+          },
+          {
+            "text": "gallons",
+            "type": "string"
+          },
+          {
+            "text": "fuel",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "embarking",
+          "please",
+          "top",
+          "end"
+        ],
+        "seconds": 0.000544027891010046,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "7": {
+            "fuelAmount": "float"
+          },
+          "14": {
+            "liter": "float"
+          }
+        },
+        "rejected_types": {
+          "7": [
+            "float"
+          ],
+          "14": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "6b9c535544d1d6723f68ce5f114954529217111391fce7feca9ebf1f3f01d488",
+        "graph_error": null,
+        "lookup_seconds": 0.013294907752424479,
+        "filter_seconds": 9.189825505018234e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2740,
+                "output_tokens": 324,
+                "consumed_usd": "0.00023016",
+                "seconds": 0.2495902800001204,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.24969018017873168,
+            "retained": 2
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.02,
+            0.02,
+            0.01,
+            0.37,
+            0.09,
+            0.09,
+            0.28,
+            1.91,
+            0.02,
+            0.55,
+            0.01,
+            0.02,
+            0.02,
+            0.02,
+            0.62,
+            0.01,
+            0.01,
+            0.02,
+            0.02,
+            0.01,
+            0.05,
+            0.03
+          ]
+        ],
+        "scores": [
+          [
+            0.01,
+            0.01,
+            0.005,
+            0.185,
+            0.045,
+            0.045,
+            0.14,
+            0.955,
+            0.01,
+            0.275,
+            0.005,
+            0.01,
+            0.01,
+            0.01,
+            0.31,
+            0.005,
+            0.005,
+            0.01,
+            0.01,
+            0.005,
+            0.025,
+            0.015
+          ]
+        ],
+        "task_indices": [
+          []
+        ],
+        "indices": [],
+        "ranked_indices": [
+          [
+            7,
+            14
+          ]
+        ],
+        "tasks": [
+          "Before embarking on this journey, please top up my vehicle to end with 50 gallons of fuel."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        []
+      ],
+      "evaluated": [
+        {
+          "seconds": 1.188141107559204,
+          "input_tokens": 367,
+          "output_tokens": 221
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "extraction": {
+        "nouns": [
+          {
+            "text": "Please",
+            "type": "string"
+          },
+          {
+            "text": "engine",
+            "type": "string"
+          },
+          {
+            "text": "travel",
+            "type": "string"
+          },
+          {
+            "text": "Ensure",
+            "type": "string"
+          },
+          {
+            "text": "car",
+            "type": "string"
+          },
+          {
+            "text": "everything",
+            "type": "string"
+          },
+          {
+            "text": "start",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "start",
+          "prepare",
+          "is",
+          "locked",
+          "is"
+        ],
+        "seconds": 0.0006477469578385353,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "21": {
+            "ignitionMode": "string"
+          },
+          "15": {
+            "door": "array",
+            "unlock": "boolean"
+          },
+          "3": {
+            "option": "string"
+          }
+        },
+        "rejected_types": {
+          "15": [
+            "array",
+            "boolean"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "7635d4cd2fa9b5207c20b32e86c333f47d8b1f05ff4bc45fe4be575a9c92ed4f",
+        "graph_error": null,
+        "lookup_seconds": 0.010087329894304276,
+        "filter_seconds": 9.350012987852097e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2742,
+                "output_tokens": 324,
+                "consumed_usd": "0.000230328",
+                "seconds": 0.2657118970528245,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.26582012698054314,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.3,
+            0.23,
+            0.35,
+            0.77,
+            0.2,
+            0.09,
+            0.2,
+            0.16,
+            0.13,
+            0.09,
+            0.21,
+            0.11,
+            0.16,
+            0.05,
+            0.13,
+            1.71,
+            0.38,
+            0.44,
+            0.21,
+            0.15,
+            0.34,
+            1.75
+          ]
+        ],
+        "scores": [
+          [
+            0.15,
+            0.115,
+            0.175,
+            0.385,
+            0.1,
+            0.045,
+            0.1,
+            0.08,
+            0.065,
+            0.045,
+            0.105,
+            0.055,
+            0.08,
+            0.025,
+            0.065,
+            0.855,
+            0.19,
+            0.22,
+            0.105,
+            0.075,
+            0.17,
+            0.875
+          ]
+        ],
+        "task_indices": [
+          [
+            21,
+            3
+          ]
+        ],
+        "indices": [
+          21,
+          3
+        ],
+        "ranked_indices": [
+          [
+            21,
+            15,
+            3
+          ]
+        ],
+        "tasks": [
+          "Please start the engine to prepare for our travel. Ensure that the car is locked and everything is secure for a seamless start."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0,
+        0
+      ],
+      "offered": [
+        [
+          "startEngine",
+          "displayCarStatus"
+        ],
+        [
+          "startEngine",
+          "displayCarStatus"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.239210844039917,
+          "input_tokens": 1680,
+          "output_tokens": 43
+        },
+        {
+          "seconds": 0.7377097606658936,
+          "input_tokens": 1804,
+          "output_tokens": 140
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Original"
+}

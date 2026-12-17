@@ -1,0 +1,1815 @@
+{
+  "started_at": 1797193890.6160896,
+  "case_seconds": 7.471462053246796,
+  "execution_seconds": 0.0007906979881227016,
+  "case": "multi_turn_miss_func_163",
+  "category": "multi_turn_miss_func",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d",
+  "attempt": "136255",
+  "turns": [
+    {
+      "turn": 0,
+      "planner": {
+        "seconds": 1.072448492050171,
+        "input_tokens": 386,
+        "output_tokens": 197,
+        "tasks": [
+          "Parse the travel date for a flight from San Francisco to Los Angeles as two days after the close of the 14th day in 2026.",
+          "Determine the exact departure date for the flight from San Francisco to Los Angeles based on the parsed date.",
+          "Check the availability of business class flights from San Francisco to Los Angeles on the determined departure date in 2026.",
+          "Calculate the cost of the business class flight from San Francisco to Los Angeles on the determined date.",
+          "Verify that the user has sufficient funds for the flight cost, given their available balance of $8,000.",
+          "Initiate a flight reservation from San Francisco to Los Angeles in business class on the determined date using access token 'abc123xyz'.",
+          "Settle the payment for the flight reservation using the American Express card with ID 'AMEX123456789'."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "flight",
+            "type": "string"
+          },
+          {
+            "text": "San",
+            "type": "string"
+          },
+          {
+            "text": "Francisco",
+            "type": "string"
+          },
+          {
+            "text": "Los",
+            "type": "string"
+          },
+          {
+            "text": "Angeles",
+            "type": "string"
+          },
+          {
+            "text": "journey",
+            "type": "string"
+          },
+          {
+            "text": "month",
+            "type": "string"
+          },
+          {
+            "text": "November",
+            "type": "string"
+          },
+          {
+            "text": "days",
+            "type": "string"
+          },
+          {
+            "text": "close",
+            "type": "string"
+          },
+          {
+            "text": "day",
+            "type": "string"
+          },
+          {
+            "text": "year",
+            "type": "string"
+          },
+          {
+            "text": "business",
+            "type": "string"
+          },
+          {
+            "text": "class",
+            "type": "string"
+          },
+          {
+            "text": "payment",
+            "type": "string"
+          },
+          {
+            "text": "Express",
+            "type": "string"
+          },
+          {
+            "text": "card",
+            "type": "string"
+          },
+          {
+            "text": "id",
+            "type": "string"
+          },
+          {
+            "text": "AMEX123456789",
+            "type": "string"
+          },
+          {
+            "text": "care",
+            "type": "string"
+          },
+          {
+            "text": "reservation",
+            "type": "string"
+          },
+          {
+            "text": "access",
+            "type": "string"
+          },
+          {
+            "text": "token",
+            "type": "string"
+          },
+          {
+            "text": "abc123xyz",
+            "type": "string"
+          },
+          {
+            "text": "money",
+            "type": "string"
+          },
+          {
+            "text": "cost",
+            "type": "number"
+          },
+          {
+            "text": "flight",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "have",
+          "arrange",
+          "be",
+          "flying",
+          "be",
+          "settling",
+          "using",
+          "be",
+          "take",
+          "using",
+          "make",
+          "have",
+          "have"
+        ],
+        "seconds": 0.0019142520613968372,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "authenticate_travel",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "5": {
+            "access_token": "string"
+          },
+          "8": {
+            "travel_class": "string",
+            "travel_date": "string",
+            "travel_from": "string",
+            "travel_to": "string"
+          },
+          "13": {
+            "access_token": "string"
+          },
+          "9": {
+            "location": "string"
+          },
+          "7": {
+            "access_token": "string",
+            "card_id": "string"
+          },
+          "16": {
+            "date_of_birth": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "passport_number": "string"
+          },
+          "4": {},
+          "0": {
+            "client_id": "string",
+            "client_secret": "string",
+            "grant_type": "string",
+            "refresh_token": "string",
+            "user_first_name": "string",
+            "user_last_name": "string"
+          },
+          "12": {
+            "access_token": "string",
+            "card_number": "string",
+            "card_verification_number": "integer",
+            "cardholder_name": "string",
+            "expiration_date": "string"
+          }
+        },
+        "rejected_types": {
+          "12": [
+            "integer"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "b5d20ae33c323229e7f46c8197e5cb3cb0e89c3586b26259e35ab3534f21abe3",
+        "graph_error": null,
+        "lookup_seconds": 0.02127296570688486,
+        "filter_seconds": 1.6100239008665085e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1988,
+                "output_tokens": 249,
+                "consumed_usd": "0.000166992",
+                "seconds": 0.23495181277394295,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.23502363171428442,
+            "retained": 0
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1977,
+                "output_tokens": 249,
+                "consumed_usd": "0.000166068",
+                "seconds": 0.12603497318923473,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1260913829319179,
+            "retained": 1
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1980,
+                "output_tokens": 249,
+                "consumed_usd": "0.00016632",
+                "seconds": 0.13283315487205982,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.13288734527304769,
+            "retained": 1
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1974,
+                "output_tokens": 249,
+                "consumed_usd": "0.000165816",
+                "seconds": 0.17931869300082326,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.17937273206189275,
+            "retained": 3
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1979,
+                "output_tokens": 249,
+                "consumed_usd": "0.000166236",
+                "seconds": 0.18130240496248007,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.18135538510978222,
+            "retained": 5
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1983,
+                "output_tokens": 249,
+                "consumed_usd": "0.000166572",
+                "seconds": 0.16616192506626248,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.16621489403769374,
+            "retained": 4
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 1983,
+                "output_tokens": 249,
+                "consumed_usd": "0.000166572",
+                "seconds": 0.13885724171996117,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.13891073083505034,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.04,
+            0.01,
+            0.01,
+            0.04,
+            0.01,
+            0.04,
+            0.04,
+            0.01,
+            0.23,
+            0.03,
+            0.03,
+            0.04,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.08
+          ],
+          [
+            0.17,
+            0.02,
+            0.01,
+            0.25,
+            0.01,
+            0.81,
+            0.01,
+            0.01,
+            0.2,
+            0.13,
+            0.09,
+            0.03,
+            0.02,
+            0.43,
+            0.01,
+            0.03,
+            0.18
+          ],
+          [
+            0.56,
+            0.01,
+            0.02,
+            0.26,
+            0.03,
+            0.04,
+            0.01,
+            0.02,
+            1.16,
+            0.59,
+            0.21,
+            0.03,
+            0.02,
+            0.03,
+            0.04,
+            0.16,
+            0.09
+          ],
+          [
+            0.58,
+            0.01,
+            0.1,
+            0.44,
+            0.13,
+            0.3,
+            0.04,
+            0.09,
+            1.94,
+            0.6,
+            0.3,
+            0.06,
+            0.11,
+            0.77,
+            0.1,
+            0.21,
+            0.22
+          ],
+          [
+            0.53,
+            0.04,
+            0.28,
+            0.18,
+            0.6,
+            0.47,
+            0.26,
+            1.28,
+            1.29,
+            0.02,
+            0.02,
+            0.16,
+            0.29,
+            0.81,
+            0.38,
+            0.21,
+            0.8
+          ],
+          [
+            0.91,
+            0.02,
+            0.01,
+            0.18,
+            0.32,
+            0.05,
+            0.02,
+            0.06,
+            0.89,
+            0.6,
+            0.34,
+            0.06,
+            0.21,
+            0.08,
+            0.1,
+            0.57,
+            0.65
+          ],
+          [
+            0.62,
+            0.02,
+            0.05,
+            0.24,
+            0.71,
+            0.19,
+            0.01,
+            0.5,
+            0.31,
+            0.01,
+            0.01,
+            0.07,
+            0.64,
+            0.42,
+            0.05,
+            0.17,
+            0.33
+          ]
+        ],
+        "scores": [
+          [
+            0.02,
+            0.005,
+            0.005,
+            0.02,
+            0.005,
+            0.02,
+            0.02,
+            0.005,
+            0.115,
+            0.015,
+            0.015,
+            0.02,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.04
+          ],
+          [
+            0.085,
+            0.01,
+            0.005,
+            0.125,
+            0.005,
+            0.405,
+            0.005,
+            0.005,
+            0.1,
+            0.065,
+            0.045,
+            0.015,
+            0.01,
+            0.215,
+            0.005,
+            0.015,
+            0.09
+          ],
+          [
+            0.28,
+            0.005,
+            0.01,
+            0.13,
+            0.015,
+            0.02,
+            0.005,
+            0.01,
+            0.58,
+            0.295,
+            0.105,
+            0.015,
+            0.01,
+            0.015,
+            0.02,
+            0.08,
+            0.045
+          ],
+          [
+            0.29,
+            0.005,
+            0.05,
+            0.22,
+            0.065,
+            0.15,
+            0.02,
+            0.045,
+            0.97,
+            0.3,
+            0.15,
+            0.03,
+            0.055,
+            0.385,
+            0.05,
+            0.105,
+            0.11
+          ],
+          [
+            0.265,
+            0.02,
+            0.14,
+            0.09,
+            0.3,
+            0.235,
+            0.13,
+            0.64,
+            0.645,
+            0.01,
+            0.01,
+            0.08,
+            0.145,
+            0.405,
+            0.19,
+            0.105,
+            0.4
+          ],
+          [
+            0.455,
+            0.01,
+            0.005,
+            0.09,
+            0.16,
+            0.025,
+            0.01,
+            0.03,
+            0.445,
+            0.3,
+            0.17,
+            0.03,
+            0.105,
+            0.04,
+            0.05,
+            0.285,
+            0.325
+          ],
+          [
+            0.31,
+            0.01,
+            0.025,
+            0.12,
+            0.355,
+            0.095,
+            0.005,
+            0.25,
+            0.155,
+            0.005,
+            0.005,
+            0.035,
+            0.32,
+            0.21,
+            0.025,
+            0.085,
+            0.165
+          ]
+        ],
+        "task_indices": [
+          [],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            8,
+            13,
+            9
+          ],
+          [
+            8,
+            7,
+            13,
+            16,
+            4
+          ],
+          [
+            0,
+            8,
+            16,
+            9
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "indices": [
+          5,
+          8,
+          13,
+          9,
+          7,
+          16,
+          4,
+          0
+        ],
+        "ranked_indices": [
+          [],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            8,
+            13,
+            9
+          ],
+          [
+            8,
+            7,
+            13,
+            16,
+            4
+          ],
+          [
+            0,
+            8,
+            16,
+            9
+          ],
+          [
+            4,
+            12,
+            0
+          ]
+        ],
+        "tasks": [
+          "Parse the travel date for a flight from San Francisco to Los Angeles as two days after the close of the 14th day in 2026.",
+          "Determine the exact departure date for the flight from San Francisco to Los Angeles based on the parsed date.",
+          "Check the availability of business class flights from San Francisco to Los Angeles on the determined departure date in 2026.",
+          "Calculate the cost of the business class flight from San Francisco to Los Angeles on the determined date.",
+          "Verify that the user has sufficient funds for the flight cost, given their available balance of $8,000.",
+          "Initiate a flight reservation from San Francisco to Los Angeles in business class on the determined date using access token 'abc123xyz'.",
+          "Settle the payment for the flight reservation using the American Express card with ID 'AMEX123456789'."
+        ]
+      },
+      "successful_tasks": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "offer_tasks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offered": [
+        [
+          "get_booking_history"
+        ],
+        [
+          "get_flight_cost"
+        ],
+        [
+          "get_flight_cost",
+          "retrieve_invoice",
+          "get_nearest_airport_by_city"
+        ],
+        [
+          "get_flight_cost",
+          "get_credit_card_balance",
+          "retrieve_invoice",
+          "verify_traveler_information",
+          "get_all_credit_cards"
+        ],
+        [
+          "authenticate_travel",
+          "get_flight_cost",
+          "verify_traveler_information",
+          "get_nearest_airport_by_city"
+        ],
+        [
+          "get_all_credit_cards",
+          "authenticate_travel"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.1435699462890625,
+          "input_tokens": 536,
+          "output_tokens": 26
+        },
+        {
+          "seconds": 0.28900980949401855,
+          "input_tokens": 567,
+          "output_tokens": 54
+        },
+        {
+          "seconds": 0.37215304374694824,
+          "input_tokens": 1173,
+          "output_tokens": 68
+        },
+        {
+          "seconds": 0.2558591365814209,
+          "input_tokens": 1680,
+          "output_tokens": 44
+        },
+        {
+          "seconds": 0.410381555557251,
+          "input_tokens": 1592,
+          "output_tokens": 74
+        },
+        {
+          "seconds": 0.447873592376709,
+          "input_tokens": 1239,
+          "output_tokens": 82
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "released": [
+        "book_flight"
+      ],
+      "lookup": {
+        "names": [
+          "authenticate_travel",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information",
+          "book_flight"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "17": {
+            "access_token": "string",
+            "card_id": "string",
+            "travel_class": "string",
+            "travel_date": "string",
+            "travel_from": "string",
+            "travel_to": "string"
+          },
+          "5": {
+            "access_token": "string"
+          },
+          "8": {
+            "travel_class": "string",
+            "travel_date": "string",
+            "travel_from": "string",
+            "travel_to": "string"
+          },
+          "9": {
+            "location": "string"
+          },
+          "13": {
+            "access_token": "string"
+          },
+          "7": {
+            "access_token": "string",
+            "card_id": "string"
+          },
+          "16": {
+            "date_of_birth": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "passport_number": "string"
+          },
+          "4": {},
+          "0": {
+            "client_id": "string",
+            "client_secret": "string",
+            "grant_type": "string",
+            "refresh_token": "string",
+            "user_first_name": "string",
+            "user_last_name": "string"
+          },
+          "12": {
+            "access_token": "string",
+            "card_number": "string",
+            "card_verification_number": "integer",
+            "cardholder_name": "string",
+            "expiration_date": "string"
+          }
+        },
+        "rejected_types": {
+          "12": [
+            "integer"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "0d8ed847a6a31ebcafa9424c8624b81972ff7a1de8eed1f0cf4157eb2b460bb4",
+        "graph_error": null,
+        "lookup_seconds": 0.02655349625274539,
+        "filter_seconds": 1.4789868146181107e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2090,
+                "output_tokens": 264,
+                "consumed_usd": "0.00017556",
+                "seconds": 0.2794916359707713,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.27955185575410724,
+            "retained": 1
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2079,
+                "output_tokens": 264,
+                "consumed_usd": "0.000174636",
+                "seconds": 0.1665146630257368,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1665702830068767,
+            "retained": 1
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2082,
+                "output_tokens": 264,
+                "consumed_usd": "0.000174888",
+                "seconds": 0.12931427033618093,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12936825910583138,
+            "retained": 3
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2076,
+                "output_tokens": 264,
+                "consumed_usd": "0.000174384",
+                "seconds": 0.1335875829681754,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1341303512454033,
+            "retained": 4
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2081,
+                "output_tokens": 264,
+                "consumed_usd": "0.000174804",
+                "seconds": 0.13761527696624398,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.13767132675275207,
+            "retained": 5
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2085,
+                "output_tokens": 264,
+                "consumed_usd": "0.00017514",
+                "seconds": 0.1371939778327942,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1372483279556036,
+            "retained": 4
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2085,
+                "output_tokens": 264,
+                "consumed_usd": "0.00017514",
+                "seconds": 0.1530625461600721,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.15311723574995995,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.04,
+            0.01,
+            0.01,
+            0.04,
+            0.01,
+            0.04,
+            0.04,
+            0.01,
+            0.25,
+            0.03,
+            0.02,
+            0.03,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.09,
+            0.63
+          ],
+          [
+            0.19,
+            0.02,
+            0.01,
+            0.2,
+            0.01,
+            0.8,
+            0.01,
+            0.01,
+            0.22,
+            0.13,
+            0.11,
+            0.03,
+            0.01,
+            0.58,
+            0.01,
+            0.02,
+            0.17,
+            0.46
+          ],
+          [
+            0.51,
+            0.01,
+            0.01,
+            0.26,
+            0.02,
+            0.03,
+            0.01,
+            0.01,
+            1.11,
+            0.64,
+            0.2,
+            0.04,
+            0.03,
+            0.03,
+            0.05,
+            0.18,
+            0.08,
+            0.77
+          ],
+          [
+            0.56,
+            0.01,
+            0.1,
+            0.36,
+            0.1,
+            0.31,
+            0.05,
+            0.11,
+            1.94,
+            0.62,
+            0.3,
+            0.07,
+            0.11,
+            0.76,
+            0.11,
+            0.21,
+            0.23,
+            0.92
+          ],
+          [
+            0.5,
+            0.04,
+            0.26,
+            0.2,
+            0.61,
+            0.46,
+            0.25,
+            1.3,
+            1.32,
+            0.03,
+            0.03,
+            0.16,
+            0.23,
+            0.75,
+            0.37,
+            0.2,
+            0.78,
+            0.54
+          ],
+          [
+            0.95,
+            0.03,
+            0.01,
+            0.21,
+            0.29,
+            0.06,
+            0.02,
+            0.07,
+            0.92,
+            0.57,
+            0.33,
+            0.05,
+            0.2,
+            0.08,
+            0.1,
+            0.52,
+            0.72,
+            1.83
+          ],
+          [
+            0.6,
+            0.01,
+            0.05,
+            0.23,
+            0.72,
+            0.21,
+            0.02,
+            0.44,
+            0.33,
+            0.01,
+            0.01,
+            0.06,
+            0.71,
+            0.46,
+            0.04,
+            0.14,
+            0.29,
+            0.39
+          ]
+        ],
+        "scores": [
+          [
+            0.02,
+            0.005,
+            0.005,
+            0.02,
+            0.005,
+            0.02,
+            0.02,
+            0.005,
+            0.125,
+            0.015,
+            0.01,
+            0.015,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.045,
+            0.315
+          ],
+          [
+            0.095,
+            0.01,
+            0.005,
+            0.1,
+            0.005,
+            0.4,
+            0.005,
+            0.005,
+            0.11,
+            0.065,
+            0.055,
+            0.015,
+            0.005,
+            0.29,
+            0.005,
+            0.01,
+            0.085,
+            0.23
+          ],
+          [
+            0.255,
+            0.005,
+            0.005,
+            0.13,
+            0.01,
+            0.015,
+            0.005,
+            0.005,
+            0.555,
+            0.32,
+            0.1,
+            0.02,
+            0.015,
+            0.015,
+            0.025,
+            0.09,
+            0.04,
+            0.385
+          ],
+          [
+            0.28,
+            0.005,
+            0.05,
+            0.18,
+            0.05,
+            0.155,
+            0.025,
+            0.055,
+            0.97,
+            0.31,
+            0.15,
+            0.035,
+            0.055,
+            0.38,
+            0.055,
+            0.105,
+            0.115,
+            0.46
+          ],
+          [
+            0.25,
+            0.02,
+            0.13,
+            0.1,
+            0.305,
+            0.23,
+            0.125,
+            0.65,
+            0.66,
+            0.015,
+            0.015,
+            0.08,
+            0.115,
+            0.375,
+            0.185,
+            0.1,
+            0.39,
+            0.27
+          ],
+          [
+            0.475,
+            0.015,
+            0.005,
+            0.105,
+            0.145,
+            0.03,
+            0.01,
+            0.035,
+            0.46,
+            0.285,
+            0.165,
+            0.025,
+            0.1,
+            0.04,
+            0.05,
+            0.26,
+            0.36,
+            0.915
+          ],
+          [
+            0.3,
+            0.005,
+            0.025,
+            0.115,
+            0.36,
+            0.105,
+            0.01,
+            0.22,
+            0.165,
+            0.005,
+            0.005,
+            0.03,
+            0.355,
+            0.23,
+            0.02,
+            0.07,
+            0.145,
+            0.195
+          ]
+        ],
+        "task_indices": [
+          [
+            17
+          ],
+          [
+            5
+          ],
+          [
+            8,
+            17,
+            9
+          ],
+          [
+            8,
+            17,
+            13,
+            9
+          ],
+          [
+            8,
+            7,
+            16,
+            13,
+            4
+          ],
+          [
+            17,
+            0,
+            8,
+            16
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "indices": [
+          17,
+          5,
+          8,
+          9,
+          13,
+          7,
+          16,
+          4,
+          0
+        ],
+        "ranked_indices": [
+          [
+            17
+          ],
+          [
+            5
+          ],
+          [
+            8,
+            17,
+            9
+          ],
+          [
+            8,
+            17,
+            13,
+            9
+          ],
+          [
+            8,
+            7,
+            16,
+            13,
+            4
+          ],
+          [
+            17,
+            0,
+            8,
+            16
+          ],
+          [
+            4,
+            12,
+            0
+          ]
+        ],
+        "tasks": [
+          "Parse the travel date for a flight from San Francisco to Los Angeles as two days after the close of the 14th day in 2026.",
+          "Determine the exact departure date for the flight from San Francisco to Los Angeles based on the parsed date.",
+          "Check the availability of business class flights from San Francisco to Los Angeles on the determined departure date in 2026.",
+          "Calculate the cost of the business class flight from San Francisco to Los Angeles on the determined date.",
+          "Verify that the user has sufficient funds for the flight cost, given their available balance of $8,000.",
+          "Initiate a flight reservation from San Francisco to Los Angeles in business class on the determined date using access token 'abc123xyz'.",
+          "Settle the payment for the flight reservation using the American Express card with ID 'AMEX123456789'."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0,
+        3,
+        6
+      ],
+      "offered": [
+        [
+          "book_flight"
+        ],
+        [
+          "get_flight_cost",
+          "book_flight",
+          "retrieve_invoice",
+          "get_nearest_airport_by_city"
+        ],
+        [
+          "get_all_credit_cards",
+          "authenticate_travel"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.30139780044555664,
+          "input_tokens": 1287,
+          "output_tokens": 54
+        },
+        {
+          "seconds": 0.3832986354827881,
+          "input_tokens": 2138,
+          "output_tokens": 68
+        },
+        {
+          "seconds": 0.24406909942626953,
+          "input_tokens": 1521,
+          "output_tokens": 44
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "planner": {
+        "seconds": 0.31465983390808105,
+        "input_tokens": 1240,
+        "output_tokens": 56,
+        "tasks": [
+          "Locate the previously booked flight from San Francisco (SFO) to Los Angeles (LAX) on November 16, 2026, in business class.",
+          "Cancel the identified flight booking using the access token 'abc123xyz'."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "situations",
+            "type": "string"
+          },
+          {
+            "text": "plans",
+            "type": "string"
+          },
+          {
+            "text": "flight",
+            "type": "string"
+          },
+          {
+            "text": "booking",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "have",
+          "come",
+          "'ve",
+          "had",
+          "alter",
+          "cancel",
+          "made"
+        ],
+        "seconds": 0.0008840570226311684,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "authenticate_travel",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information",
+          "book_flight"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "5": {
+            "access_token": "string"
+          },
+          "13": {
+            "access_token": "string"
+          },
+          "1": {
+            "access_token": "string",
+            "booking_id": "string"
+          },
+          "3": {
+            "booking_id": "string",
+            "message": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "707c5926fb68835f6da95fd75bce10b91c1026d3fb69f1e977fd8910202fc982",
+        "graph_error": null,
+        "lookup_seconds": 0.01860989723354578,
+        "filter_seconds": 7.199589163064957e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2093,
+                "output_tokens": 264,
+                "consumed_usd": "0.000175812",
+                "seconds": 0.2402566922828555,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.24033145140856504,
+            "retained": 2
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2073,
+                "output_tokens": 264,
+                "consumed_usd": "0.000174132",
+                "seconds": 0.14819374587386847,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1482522850856185,
+            "retained": 2
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.57,
+            0.04,
+            0,
+            0.59,
+            0.01,
+            1.33,
+            0.01,
+            0.01,
+            0.57,
+            0.13,
+            0.09,
+            0.01,
+            0.01,
+            0.84,
+            0.01,
+            0.45,
+            0.31,
+            0.27
+          ],
+          [
+            0.58,
+            1.95,
+            0.01,
+            0.65,
+            0.01,
+            0.4,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.08,
+            0.01,
+            0.18,
+            0.14,
+            0.1
+          ]
+        ],
+        "scores": [
+          [
+            0.285,
+            0.02,
+            0.0,
+            0.295,
+            0.005,
+            0.665,
+            0.005,
+            0.005,
+            0.285,
+            0.065,
+            0.045,
+            0.005,
+            0.005,
+            0.42,
+            0.005,
+            0.225,
+            0.155,
+            0.135
+          ],
+          [
+            0.29,
+            0.975,
+            0.005,
+            0.325,
+            0.005,
+            0.2,
+            0.005,
+            0.005,
+            0.01,
+            0.005,
+            0.005,
+            0.01,
+            0.005,
+            0.04,
+            0.005,
+            0.09,
+            0.07,
+            0.05
+          ]
+        ],
+        "task_indices": [
+          [
+            5,
+            13
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "indices": [
+          5,
+          13,
+          1,
+          3
+        ],
+        "ranked_indices": [
+          [
+            5,
+            13
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "tasks": [
+          "Locate the previously booked flight from San Francisco (SFO) to Los Angeles (LAX) on November 16, 2026, in business class.",
+          "Cancel the identified flight booking using the access token 'abc123xyz'."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0,
+        1
+      ],
+      "offered": [
+        [
+          "get_booking_history",
+          "retrieve_invoice"
+        ],
+        [
+          "cancel_booking",
+          "contact_customer_support"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.16072654724121094,
+          "input_tokens": 1645,
+          "output_tokens": 26
+        },
+        {
+          "seconds": 0.23672890663146973,
+          "input_tokens": 1399,
+          "output_tokens": 41
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Atomic"
+}

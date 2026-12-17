@@ -1,0 +1,894 @@
+{
+  "started_at": 1797191163.074576,
+  "case_seconds": 2.272818344645202,
+  "execution_seconds": 0.00036287959665060043,
+  "case": "multi_turn_base_84",
+  "category": "multi_turn_base",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d",
+  "attempt": "136255",
+  "turns": [
+    {
+      "turn": 0,
+      "planner": {
+        "seconds": 0.21585726737976074,
+        "input_tokens": 311,
+        "output_tokens": 39,
+        "tasks": [
+          "Refuel the vehicle with 30 gallons of fuel.",
+          "Ensure all doors are secured.",
+          "Set the parking brake.",
+          "Initiate the engine using ignition mode 'START'."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "vehicle",
+            "type": "string"
+          },
+          {
+            "text": "fuel",
+            "type": "string"
+          },
+          {
+            "text": "tank",
+            "type": "string"
+          },
+          {
+            "text": "please",
+            "type": "string"
+          },
+          {
+            "text": "gallons",
+            "type": "string"
+          },
+          {
+            "text": "engine",
+            "type": "string"
+          },
+          {
+            "text": "ignition",
+            "type": "string"
+          },
+          {
+            "text": "mode",
+            "type": "string"
+          },
+          {
+            "text": "START",
+            "type": "string"
+          },
+          {
+            "text": "doors",
+            "type": "string"
+          },
+          {
+            "text": "parking",
+            "type": "string"
+          },
+          {
+            "text": "brake",
+            "type": "string"
+          },
+          {
+            "text": "errors",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "is",
+          "refuel",
+          "Following",
+          "initiate",
+          "using",
+          "ensuring",
+          "are",
+          "secured",
+          "is",
+          "set",
+          "avoid"
+        ],
+        "seconds": 0.0014135940000414848,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "7": {
+            "fuelAmount": "float"
+          },
+          "15": {
+            "door": "array",
+            "unlock": "boolean"
+          },
+          "3": {
+            "option": "string"
+          },
+          "0": {
+            "mode": "string"
+          },
+          "21": {
+            "ignitionMode": "string"
+          }
+        },
+        "rejected_types": {
+          "7": [
+            "float"
+          ],
+          "15": [
+            "array",
+            "boolean"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "acffd8be93bcfd85d02f18f47f6d7eb4f27fe172d861ff4c7b9321301ffab6a3",
+        "graph_error": null,
+        "lookup_seconds": 0.017360332887619734,
+        "filter_seconds": 1.0789837688207626e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2729,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229236",
+                "seconds": 0.2785629811696708,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2786362497135997,
+            "retained": 1
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2723,
+                "output_tokens": 324,
+                "consumed_usd": "0.000228732",
+                "seconds": 0.16870794678106904,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1687805070541799,
+            "retained": 2
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2722,
+                "output_tokens": 324,
+                "consumed_usd": "0.000228648",
+                "seconds": 0.14438751013949513,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.14444837998598814,
+            "retained": 1
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2727,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229068",
+                "seconds": 0.12189590791240335,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12195593817159534,
+            "retained": 1
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.17,
+            0.01,
+            0.01,
+            0.15,
+            0.09,
+            0.02,
+            0.1,
+            1.98,
+            0.02,
+            0.46,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.35,
+            0.01,
+            0.02,
+            0.04,
+            0.02,
+            0.01,
+            0.02,
+            0.04
+          ],
+          [
+            0.23,
+            0.15,
+            0.08,
+            0.83,
+            0.19,
+            0.04,
+            0.08,
+            0.08,
+            0.11,
+            0.1,
+            0.05,
+            0.04,
+            0.04,
+            0.02,
+            0.08,
+            1.9,
+            0.08,
+            0.1,
+            0.22,
+            0.08,
+            0.2,
+            0.23
+          ],
+          [
+            1.98,
+            0.03,
+            0.04,
+            0.18,
+            0.14,
+            0.1,
+            0.05,
+            0.03,
+            0.17,
+            0.1,
+            0.07,
+            0.03,
+            0.04,
+            0.04,
+            0.13,
+            0.13,
+            0.59,
+            0.23,
+            0.05,
+            0.02,
+            0.12,
+            0.08
+          ],
+          [
+            0.04,
+            0.12,
+            0.04,
+            0.14,
+            0.14,
+            0.04,
+            0.07,
+            0.07,
+            0.13,
+            0.09,
+            0.05,
+            0.04,
+            0.05,
+            0.03,
+            0.09,
+            0.04,
+            0.37,
+            0.21,
+            0.09,
+            0.04,
+            0.13,
+            1.91
+          ]
+        ],
+        "scores": [
+          [
+            0.085,
+            0.005,
+            0.005,
+            0.075,
+            0.045,
+            0.01,
+            0.05,
+            0.99,
+            0.01,
+            0.23,
+            0.005,
+            0.005,
+            0.005,
+            0.01,
+            0.175,
+            0.005,
+            0.01,
+            0.02,
+            0.01,
+            0.005,
+            0.01,
+            0.02
+          ],
+          [
+            0.115,
+            0.075,
+            0.04,
+            0.415,
+            0.095,
+            0.02,
+            0.04,
+            0.04,
+            0.055,
+            0.05,
+            0.025,
+            0.02,
+            0.02,
+            0.01,
+            0.04,
+            0.95,
+            0.04,
+            0.05,
+            0.11,
+            0.04,
+            0.1,
+            0.115
+          ],
+          [
+            0.99,
+            0.015,
+            0.02,
+            0.09,
+            0.07,
+            0.05,
+            0.025,
+            0.015,
+            0.085,
+            0.05,
+            0.035,
+            0.015,
+            0.02,
+            0.02,
+            0.065,
+            0.065,
+            0.295,
+            0.115,
+            0.025,
+            0.01,
+            0.06,
+            0.04
+          ],
+          [
+            0.02,
+            0.06,
+            0.02,
+            0.07,
+            0.07,
+            0.02,
+            0.035,
+            0.035,
+            0.065,
+            0.045,
+            0.025,
+            0.02,
+            0.025,
+            0.015,
+            0.045,
+            0.02,
+            0.185,
+            0.105,
+            0.045,
+            0.02,
+            0.065,
+            0.955
+          ]
+        ],
+        "task_indices": [
+          [],
+          [
+            3
+          ],
+          [
+            0
+          ],
+          [
+            21
+          ]
+        ],
+        "indices": [
+          3,
+          0,
+          21
+        ],
+        "ranked_indices": [
+          [
+            7
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            0
+          ],
+          [
+            21
+          ]
+        ],
+        "tasks": [
+          "Refuel the vehicle with 30 gallons of fuel.",
+          "Ensure all doors are secured.",
+          "Set the parking brake.",
+          "Initiate the engine using ignition mode 'START'."
+        ]
+      },
+      "successful_tasks": [
+        1,
+        2
+      ],
+      "offer_tasks": [
+        1,
+        2,
+        3
+      ],
+      "offered": [
+        [
+          "displayCarStatus"
+        ],
+        [
+          "activateParkingBrake"
+        ],
+        [
+          "startEngine"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.11631202697753906,
+          "input_tokens": 939,
+          "output_tokens": 21
+        },
+        {
+          "seconds": 0.12551641464233398,
+          "input_tokens": 459,
+          "output_tokens": 22
+        },
+        {
+          "seconds": 0.12007665634155273,
+          "input_tokens": 530,
+          "output_tokens": 22
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "planner": {
+        "seconds": 0.29550743103027344,
+        "input_tokens": 602,
+        "output_tokens": 55,
+        "tasks": [
+          "Verify the current tire pressure of the vehicle after engine start.",
+          "If the tire pressure is less than 30.0 psi, proceed to the nearest tire shop located at 456 Oakwood Avenue, Rivermist, 83214."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "start",
+            "type": "string"
+          },
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "pressure",
+            "type": "string"
+          },
+          {
+            "text": "psi",
+            "type": "string"
+          },
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "shop",
+            "type": "string"
+          },
+          {
+            "text": "Oakwood",
+            "type": "string"
+          },
+          {
+            "text": "Avenue",
+            "type": "string"
+          },
+          {
+            "text": "Rivermist",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "verify",
+          "'s",
+          "proceed"
+        ],
+        "seconds": 0.0008049672469496727,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "2": {},
+          "3": {
+            "option": "string"
+          },
+          "21": {
+            "ignitionMode": "string"
+          },
+          "20": {
+            "destination": "string"
+          },
+          "8": {}
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "1fa495498037d9b5db57238dc4ae18a6859f7f8a229afd33ff0e45d6793de667",
+        "graph_error": null,
+        "lookup_seconds": 0.011658515315502882,
+        "filter_seconds": 6.970018148422241e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2729,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229236",
+                "seconds": 0.25072561809793115,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2508055679500103,
+            "retained": 3
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2760,
+                "output_tokens": 324,
+                "consumed_usd": "0.00023184",
+                "seconds": 0.1235745009034872,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12363621080294251,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.02,
+            0.01,
+            1.97,
+            1.64,
+            0.5,
+            0.01,
+            0.02,
+            0.01,
+            0.11,
+            0.01,
+            0.01,
+            0.02,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.03,
+            0.01,
+            0,
+            0.03,
+            0.69
+          ],
+          [
+            0.03,
+            0.03,
+            1.23,
+            0.45,
+            0.39,
+            0.28,
+            0.13,
+            0.03,
+            1.38,
+            0.02,
+            0.02,
+            0.03,
+            0.05,
+            0.47,
+            0.02,
+            0.03,
+            0.02,
+            0.04,
+            0.03,
+            0.03,
+            1.44,
+            0.04
+          ]
+        ],
+        "scores": [
+          [
+            0.01,
+            0.005,
+            0.985,
+            0.82,
+            0.25,
+            0.005,
+            0.01,
+            0.005,
+            0.055,
+            0.005,
+            0.005,
+            0.01,
+            0.01,
+            0.005,
+            0.01,
+            0.005,
+            0.01,
+            0.015,
+            0.005,
+            0.0,
+            0.015,
+            0.345
+          ],
+          [
+            0.015,
+            0.015,
+            0.615,
+            0.225,
+            0.195,
+            0.14,
+            0.065,
+            0.015,
+            0.69,
+            0.01,
+            0.01,
+            0.015,
+            0.025,
+            0.235,
+            0.01,
+            0.015,
+            0.01,
+            0.02,
+            0.015,
+            0.015,
+            0.72,
+            0.02
+          ]
+        ],
+        "task_indices": [
+          [
+            2,
+            3,
+            21
+          ],
+          [
+            20,
+            8,
+            2
+          ]
+        ],
+        "indices": [
+          2,
+          3,
+          21,
+          20,
+          8
+        ],
+        "ranked_indices": [
+          [
+            2,
+            3,
+            21
+          ],
+          [
+            20,
+            8,
+            2
+          ]
+        ],
+        "tasks": [
+          "Verify the current tire pressure of the vehicle after engine start.",
+          "If the tire pressure is less than 30.0 psi, proceed to the nearest tire shop located at 456 Oakwood Avenue, Rivermist, 83214."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        1
+      ],
+      "offer_tasks": [
+        0,
+        1
+      ],
+      "offered": [
+        [
+          "check_tire_pressure",
+          "displayCarStatus",
+          "startEngine"
+        ],
+        [
+          "set_navigation",
+          "find_nearest_tire_shop",
+          "check_tire_pressure"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.1083376407623291,
+          "input_tokens": 1698,
+          "output_tokens": 18
+        },
+        {
+          "seconds": 0.12255549430847168,
+          "input_tokens": 1115,
+          "output_tokens": 20
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Atomic"
+}

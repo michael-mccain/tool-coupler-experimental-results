@@ -1,0 +1,850 @@
+{
+  "started_at": 1797194558.8329039,
+  "case_seconds": 2.6335300160571933,
+  "execution_seconds": 0.000335638877004385,
+  "case": "multi_turn_miss_param_105",
+  "category": "multi_turn_miss_param",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d",
+  "attempt": "136255",
+  "turns": [
+    {
+      "turn": 0,
+      "planner": {
+        "seconds": 0.06801772117614746,
+        "input_tokens": 279,
+        "output_tokens": 12,
+        "tasks": [
+          "Provide the latest trading details for Quasar Ltd."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "trading",
+            "type": "string"
+          },
+          {
+            "text": "details",
+            "type": "string"
+          },
+          {
+            "text": "Quasar",
+            "type": "string"
+          },
+          {
+            "text": "Ltd.",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "provide"
+        ],
+        "seconds": 0.00025574909523129463,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "add_to_watchlist",
+          "cancel_order",
+          "filter_stocks_by_price",
+          "fund_account",
+          "get_account_info",
+          "get_available_stocks",
+          "get_current_time",
+          "get_order_details",
+          "get_order_history",
+          "get_stock_info",
+          "get_symbol_by_name",
+          "get_transaction_history",
+          "get_watchlist",
+          "notify_price_change",
+          "place_order",
+          "remove_stock_from_watchlist",
+          "trading_get_login_status",
+          "trading_login",
+          "trading_logout",
+          "withdraw_funds"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "9": {
+            "symbol": "string"
+          },
+          "10": {
+            "name": "string"
+          },
+          "11": {},
+          "13": {
+            "stocks": "array",
+            "threshold": "float"
+          }
+        },
+        "rejected_types": {
+          "13": [
+            "array",
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "b32ba4673a03350f99a485c82da5ea466c8a40b852a611f8e5ab368791aa3ccb",
+        "graph_error": null,
+        "lookup_seconds": 0.013984758872538805,
+        "filter_seconds": 8.760020136833191e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 20,
+            "pairs": 20,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 20,
+                "retry": 0,
+                "input_tokens": 2262,
+                "output_tokens": 294,
+                "consumed_usd": "0.000190008",
+                "seconds": 0.23240547766909003,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.232476978097111,
+            "retained": 4
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.2,
+            0.07,
+            0.28,
+            0.11,
+            0.53,
+            0.42,
+            0.25,
+            0.32,
+            0.39,
+            1.88,
+            1.01,
+            0.67,
+            0.49,
+            0.62,
+            0.41,
+            0.03,
+            0.21,
+            0.39,
+            0.02,
+            0.03
+          ]
+        ],
+        "scores": [
+          [
+            0.1,
+            0.035,
+            0.14,
+            0.055,
+            0.265,
+            0.21,
+            0.125,
+            0.16,
+            0.195,
+            0.94,
+            0.505,
+            0.335,
+            0.245,
+            0.31,
+            0.205,
+            0.015,
+            0.105,
+            0.195,
+            0.01,
+            0.015
+          ]
+        ],
+        "task_indices": [
+          [
+            9,
+            10,
+            11
+          ]
+        ],
+        "indices": [
+          9,
+          10,
+          11
+        ],
+        "ranked_indices": [
+          [
+            9,
+            10,
+            11,
+            13
+          ]
+        ],
+        "tasks": [
+          "Provide the latest trading details for Quasar Ltd."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "get_stock_info",
+          "get_symbol_by_name",
+          "get_transaction_history"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.14135289192199707,
+          "input_tokens": 790,
+          "output_tokens": 25
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "planner": {
+        "seconds": 0.21812129020690918,
+        "input_tokens": 382,
+        "output_tokens": 39,
+        "tasks": [
+          "Determine the specific sector the user is interested in.",
+          "Compile a comprehensive list of stock symbols pertinent to the identified sector.",
+          "Add all the compiled stock symbols to the user's watchlist."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "sector",
+            "type": "string"
+          },
+          {
+            "text": "list",
+            "type": "string"
+          },
+          {
+            "text": "stock",
+            "type": "string"
+          },
+          {
+            "text": "symbols",
+            "type": "string"
+          },
+          {
+            "text": "pertinent",
+            "type": "string"
+          },
+          {
+            "text": "industry",
+            "type": "string"
+          },
+          {
+            "text": "watchlist",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "like",
+          "delve",
+          "be",
+          "compile",
+          "add"
+        ],
+        "seconds": 0.000774748157709837,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "add_to_watchlist",
+          "cancel_order",
+          "filter_stocks_by_price",
+          "fund_account",
+          "get_account_info",
+          "get_available_stocks",
+          "get_current_time",
+          "get_order_details",
+          "get_order_history",
+          "get_stock_info",
+          "get_symbol_by_name",
+          "get_transaction_history",
+          "get_watchlist",
+          "notify_price_change",
+          "place_order",
+          "remove_stock_from_watchlist",
+          "trading_get_login_status",
+          "trading_login",
+          "trading_logout",
+          "withdraw_funds"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "5": {
+            "sector": "string"
+          },
+          "10": {
+            "name": "string"
+          },
+          "9": {
+            "symbol": "string"
+          },
+          "0": {
+            "stock": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "ab9a7406ec90e659a91d1e88e21df56fee463c2ffffdafaef2368291faae54df",
+        "graph_error": null,
+        "lookup_seconds": 0.01006134320050478,
+        "filter_seconds": 6.6300854086875916e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 20,
+            "pairs": 20,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 20,
+                "retry": 0,
+                "input_tokens": 2264,
+                "output_tokens": 294,
+                "consumed_usd": "0.000190176",
+                "seconds": 0.27510957326740026,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.27517498284578323,
+            "retained": 1
+          },
+          {
+            "visible": 20,
+            "pairs": 20,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 20,
+                "retry": 0,
+                "input_tokens": 2265,
+                "output_tokens": 294,
+                "consumed_usd": "0.00019026",
+                "seconds": 0.12488866737112403,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12494877679273486,
+            "retained": 3
+          },
+          {
+            "visible": 20,
+            "pairs": 20,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 20,
+                "retry": 0,
+                "input_tokens": 2266,
+                "output_tokens": 294,
+                "consumed_usd": "0.000190344",
+                "seconds": 0.1310933050699532,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.13115215487778187,
+            "retained": 2
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.15,
+            0.13,
+            0.12,
+            0.06,
+            0.42,
+            0.85,
+            0.03,
+            0.18,
+            0.25,
+            0.31,
+            0.21,
+            0.22,
+            0.29,
+            0.18,
+            0.12,
+            0.1,
+            0.08,
+            0.07,
+            0.06,
+            0.06
+          ],
+          [
+            0.21,
+            0.01,
+            0.31,
+            0.03,
+            0.13,
+            1.96,
+            0.03,
+            0.06,
+            0.05,
+            0.75,
+            0.97,
+            0.05,
+            0.32,
+            0.16,
+            0.11,
+            0.02,
+            0.09,
+            0.1,
+            0,
+            0.01
+          ],
+          [
+            1.77,
+            0.01,
+            0.07,
+            0.01,
+            0.22,
+            0.54,
+            0.01,
+            0.02,
+            0.02,
+            0.36,
+            0.64,
+            0.07,
+            0.53,
+            0.21,
+            0.05,
+            0.12,
+            0.29,
+            0.22,
+            0.01,
+            0
+          ]
+        ],
+        "scores": [
+          [
+            0.075,
+            0.065,
+            0.06,
+            0.03,
+            0.21,
+            0.425,
+            0.015,
+            0.09,
+            0.125,
+            0.155,
+            0.105,
+            0.11,
+            0.145,
+            0.09,
+            0.06,
+            0.05,
+            0.04,
+            0.035,
+            0.03,
+            0.03
+          ],
+          [
+            0.105,
+            0.005,
+            0.155,
+            0.015,
+            0.065,
+            0.98,
+            0.015,
+            0.03,
+            0.025,
+            0.375,
+            0.485,
+            0.025,
+            0.16,
+            0.08,
+            0.055,
+            0.01,
+            0.045,
+            0.05,
+            0.0,
+            0.005
+          ],
+          [
+            0.885,
+            0.005,
+            0.035,
+            0.005,
+            0.11,
+            0.27,
+            0.005,
+            0.01,
+            0.01,
+            0.18,
+            0.32,
+            0.035,
+            0.265,
+            0.105,
+            0.025,
+            0.06,
+            0.145,
+            0.11,
+            0.005,
+            0.0
+          ]
+        ],
+        "task_indices": [
+          [
+            5
+          ],
+          [
+            5,
+            10,
+            9
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "indices": [
+          5,
+          10,
+          9,
+          0
+        ],
+        "ranked_indices": [
+          [
+            5
+          ],
+          [
+            5,
+            10,
+            9
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "tasks": [
+          "Determine the specific sector the user is interested in.",
+          "Compile a comprehensive list of stock symbols pertinent to the identified sector.",
+          "Add all the compiled stock symbols to the user's watchlist."
+        ]
+      },
+      "successful_tasks": [
+        1,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "get_available_stocks"
+        ],
+        [
+          "get_available_stocks",
+          "get_symbol_by_name",
+          "get_stock_info"
+        ],
+        [
+          "add_to_watchlist",
+          "get_symbol_by_name"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.18430066108703613,
+          "input_tokens": 389,
+          "output_tokens": 32
+        },
+        {
+          "seconds": 0.12731099128723145,
+          "input_tokens": 793,
+          "output_tokens": 22
+        },
+        {
+          "seconds": 0.48819780349731445,
+          "input_tokens": 613,
+          "output_tokens": 92
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "planner": {
+        "seconds": 0.09252381324768066,
+        "input_tokens": 713,
+        "output_tokens": 16,
+        "tasks": [
+          "Identify the sector specified by the user as 'Tech sector'."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "sector",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "Tech"
+        ],
+        "seconds": 0.00025485921651124954,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "add_to_watchlist",
+          "cancel_order",
+          "filter_stocks_by_price",
+          "fund_account",
+          "get_account_info",
+          "get_available_stocks",
+          "get_current_time",
+          "get_order_details",
+          "get_order_history",
+          "get_stock_info",
+          "get_symbol_by_name",
+          "get_transaction_history",
+          "get_watchlist",
+          "notify_price_change",
+          "place_order",
+          "remove_stock_from_watchlist",
+          "trading_get_login_status",
+          "trading_login",
+          "trading_logout",
+          "withdraw_funds"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "5": {
+            "sector": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "f0bb0d1997a0ead0e47215557df3ba5dd8efd5f460dbb5dc7c9b601f8102ace4",
+        "graph_error": null,
+        "lookup_seconds": 0.008100430015474558,
+        "filter_seconds": 4.730187356472015e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 20,
+            "pairs": 20,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 20,
+                "retry": 0,
+                "input_tokens": 2266,
+                "output_tokens": 294,
+                "consumed_usd": "0.000190344",
+                "seconds": 0.32271658116951585,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.3227808312512934,
+            "retained": 1
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.07,
+            0.05,
+            0.05,
+            0.06,
+            0.13,
+            1.42,
+            0.05,
+            0.05,
+            0.04,
+            0.16,
+            0.1,
+            0.04,
+            0.06,
+            0.09,
+            0.1,
+            0.04,
+            0.03,
+            0.09,
+            0.03,
+            0.05
+          ]
+        ],
+        "scores": [
+          [
+            0.035,
+            0.025,
+            0.025,
+            0.03,
+            0.065,
+            0.71,
+            0.025,
+            0.025,
+            0.02,
+            0.08,
+            0.05,
+            0.02,
+            0.03,
+            0.045,
+            0.05,
+            0.02,
+            0.015,
+            0.045,
+            0.015,
+            0.025
+          ]
+        ],
+        "task_indices": [
+          [
+            5
+          ]
+        ],
+        "indices": [
+          5
+        ],
+        "ranked_indices": [
+          [
+            5
+          ]
+        ],
+        "tasks": [
+          "Identify the sector specified by the user as 'Tech sector'."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "get_available_stocks"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.12438249588012695,
+          "input_tokens": 674,
+          "output_tokens": 22
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Atomic"
+}

@@ -1,0 +1,2409 @@
+{
+  "started_at": 1797191539.84424,
+  "case_seconds": 7.072612152900547,
+  "execution_seconds": 0.0008995765820145607,
+  "case": "multi_turn_base_178",
+  "category": "multi_turn_base",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d",
+  "attempt": "136255",
+  "turns": [
+    {
+      "turn": 0,
+      "planner": {
+        "seconds": 0.7135071754455566,
+        "input_tokens": 391,
+        "output_tokens": 129,
+        "tasks": [
+          "Verify the trip id flight_001 corresponds to a flight from Rome to New York.",
+          "Confirm that travel protection is not currently associated with trip id flight_001.",
+          "Register a new credit card with access token 'abc123xyz', card number 4012888888881881, expiration date December 2028, and CVV 465, under the name Michael Smith.",
+          "Use the registered credit card to purchase comprehensive travel insurance for $200 for the journey from Rome to New York."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "trip",
+            "type": "string"
+          },
+          {
+            "text": "id",
+            "type": "string"
+          },
+          {
+            "text": "flight_001",
+            "type": "string"
+          },
+          {
+            "text": "flight",
+            "type": "string"
+          },
+          {
+            "text": "Rome",
+            "type": "string"
+          },
+          {
+            "text": "New",
+            "type": "string"
+          },
+          {
+            "text": "York",
+            "type": "string"
+          },
+          {
+            "text": "travel",
+            "type": "string"
+          },
+          {
+            "text": "protection",
+            "type": "string"
+          },
+          {
+            "text": "uncertainties",
+            "type": "string"
+          },
+          {
+            "text": "winter",
+            "type": "string"
+          },
+          {
+            "text": "travel",
+            "type": "string"
+          },
+          {
+            "text": "credit",
+            "type": "string"
+          },
+          {
+            "text": "card",
+            "type": "string"
+          },
+          {
+            "text": "access",
+            "type": "string"
+          },
+          {
+            "text": "token",
+            "type": "string"
+          },
+          {
+            "text": "abc123xyz",
+            "type": "string"
+          },
+          {
+            "text": "number",
+            "type": "string"
+          },
+          {
+            "text": "December",
+            "type": "string"
+          },
+          {
+            "text": "CVV",
+            "type": "string"
+          },
+          {
+            "text": "purchase",
+            "type": "string"
+          },
+          {
+            "text": "travel",
+            "type": "string"
+          },
+          {
+            "text": "insurance",
+            "type": "string"
+          },
+          {
+            "text": "price",
+            "type": "number"
+          },
+          {
+            "text": "journey",
+            "type": "string"
+          },
+          {
+            "text": "name",
+            "type": "string"
+          },
+          {
+            "text": "Smith",
+            "type": "string"
+          },
+          {
+            "text": "name",
+            "type": "string"
+          },
+          {
+            "text": "Michael",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "seems",
+          "booked",
+          "considering",
+          "given",
+          "assist",
+          "registering",
+          "expiring",
+          "facilitate",
+          "is",
+          "is"
+        ],
+        "seconds": 0.0020661717280745506,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "authenticate_travel",
+          "book_flight",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "15": {
+            "access_token": "string"
+          },
+          "22": {
+            "access_token": "string",
+            "card_number": "string",
+            "card_verification_number": "integer",
+            "cardholder_name": "string",
+            "expiration_date": "string"
+          },
+          "21": {
+            "access_token": "string",
+            "booking_id": "string",
+            "card_id": "string",
+            "insurance_cost": "float",
+            "insurance_type": "string"
+          },
+          "14": {},
+          "17": {
+            "access_token": "string",
+            "card_id": "string"
+          }
+        },
+        "rejected_types": {
+          "22": [
+            "integer"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "1b2e304dbad11410b74fb690ffab1191efef0a9dff980faede0b57ba780d68be",
+        "graph_error": null,
+        "lookup_seconds": 0.021482612937688828,
+        "filter_seconds": 1.3700220733880997e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3038,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255192",
+                "seconds": 0.26711492612957954,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2672068849205971,
+            "retained": 1
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3036,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255024",
+                "seconds": 0.14689758513122797,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.14697064505890012,
+            "retained": 1
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3077,
+                "output_tokens": 399,
+                "consumed_usd": "0.000258468",
+                "seconds": 0.13620654307305813,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.13627766305580735,
+            "retained": 1
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3043,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255612",
+                "seconds": 0.15805049473419785,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1581271649338305,
+            "retained": 4
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.05,
+            0.08,
+            0.29,
+            0.06,
+            0,
+            0.06,
+            0.01,
+            0.04,
+            0.22,
+            0.13,
+            0.01,
+            0,
+            0.59,
+            0.01,
+            0.9,
+            0.01,
+            0,
+            0.14,
+            0.11,
+            0.23,
+            0.03,
+            0.01,
+            0.55,
+            0.01,
+            0.04,
+            0.29
+          ],
+          [
+            0.01,
+            0.07,
+            0.1,
+            0.09,
+            0.04,
+            0,
+            0.04,
+            0.01,
+            0.06,
+            0.18,
+            0.05,
+            0.05,
+            0,
+            0.26,
+            0.05,
+            0.79,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.18,
+            0.02,
+            0.49,
+            0.01,
+            0.07,
+            0.34
+          ],
+          [
+            0,
+            0.02,
+            0.01,
+            0,
+            0,
+            0,
+            0.01,
+            0.01,
+            0.01,
+            0.45,
+            0.33,
+            0.01,
+            0.01,
+            0.17,
+            0.06,
+            0.01,
+            0.01,
+            0.03,
+            0.03,
+            0.01,
+            0.01,
+            0.05,
+            1.9,
+            0.02,
+            0.03,
+            0.09,
+            0.26
+          ],
+          [
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.43,
+            0.3,
+            0.02,
+            0.14,
+            0.25,
+            1.02,
+            0.14,
+            0.04,
+            0.77,
+            0.12,
+            0.08,
+            0.06,
+            1.9,
+            0.94,
+            0.11,
+            0.17,
+            0.34,
+            0.4
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.025,
+            0.04,
+            0.145,
+            0.03,
+            0.0,
+            0.03,
+            0.005,
+            0.02,
+            0.11,
+            0.065,
+            0.005,
+            0.0,
+            0.295,
+            0.005,
+            0.45,
+            0.005,
+            0.0,
+            0.07,
+            0.055,
+            0.115,
+            0.015,
+            0.005,
+            0.275,
+            0.005,
+            0.02,
+            0.145
+          ],
+          [
+            0.005,
+            0.035,
+            0.05,
+            0.045,
+            0.02,
+            0.0,
+            0.02,
+            0.005,
+            0.03,
+            0.09,
+            0.025,
+            0.025,
+            0.0,
+            0.13,
+            0.025,
+            0.395,
+            0.005,
+            0.005,
+            0.01,
+            0.005,
+            0.005,
+            0.09,
+            0.01,
+            0.245,
+            0.005,
+            0.035,
+            0.17
+          ],
+          [
+            0.0,
+            0.01,
+            0.005,
+            0.0,
+            0.0,
+            0.0,
+            0.005,
+            0.005,
+            0.005,
+            0.225,
+            0.165,
+            0.005,
+            0.005,
+            0.085,
+            0.03,
+            0.005,
+            0.005,
+            0.015,
+            0.015,
+            0.005,
+            0.005,
+            0.025,
+            0.95,
+            0.01,
+            0.015,
+            0.045,
+            0.13
+          ],
+          [
+            0.005,
+            0.01,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.215,
+            0.15,
+            0.01,
+            0.07,
+            0.125,
+            0.51,
+            0.07,
+            0.02,
+            0.385,
+            0.06,
+            0.04,
+            0.03,
+            0.95,
+            0.47,
+            0.055,
+            0.085,
+            0.17,
+            0.2
+          ]
+        ],
+        "task_indices": [
+          [
+            15
+          ],
+          [
+            15
+          ],
+          [],
+          [
+            21,
+            14,
+            17
+          ]
+        ],
+        "indices": [
+          15,
+          21,
+          14,
+          17
+        ],
+        "ranked_indices": [
+          [
+            15
+          ],
+          [
+            15
+          ],
+          [
+            22
+          ],
+          [
+            21,
+            14,
+            22,
+            17
+          ]
+        ],
+        "tasks": [
+          "Verify the trip id flight_001 corresponds to a flight from Rome to New York.",
+          "Confirm that travel protection is not currently associated with trip id flight_001.",
+          "Register a new credit card with access token 'abc123xyz', card number 4012888888881881, expiration date December 2028, and CVV 465, under the name Michael Smith.",
+          "Use the registered credit card to purchase comprehensive travel insurance for $200 for the journey from Rome to New York."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        3
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        3
+      ],
+      "offered": [
+        [
+          "get_booking_history"
+        ],
+        [
+          "get_booking_history"
+        ],
+        [
+          "purchase_insurance",
+          "get_all_credit_cards",
+          "get_credit_card_balance"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.14220786094665527,
+          "input_tokens": 540,
+          "output_tokens": 26
+        },
+        {
+          "seconds": 0.2671236991882324,
+          "input_tokens": 667,
+          "output_tokens": 50
+        },
+        {
+          "seconds": 0.11313629150390625,
+          "input_tokens": 1107,
+          "output_tokens": 18
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "planner": {
+        "seconds": 0.3133881092071533,
+        "input_tokens": 758,
+        "output_tokens": 58,
+        "tasks": [
+          "Retrieve the booking history for trip id flight_001 to verify travel insurance details.",
+          "Identify the total cost of the travel insurance purchase associated with flight_001.",
+          "Locate and retrieve the invoice linked to the insurance purchase for flight_001."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "specifics",
+            "type": "string"
+          },
+          {
+            "text": "costs",
+            "type": "string"
+          },
+          {
+            "text": "travel",
+            "type": "string"
+          },
+          {
+            "text": "insurance",
+            "type": "string"
+          },
+          {
+            "text": "details",
+            "type": "string"
+          },
+          {
+            "text": "moment",
+            "type": "string"
+          },
+          {
+            "text": "invoice",
+            "type": "string"
+          },
+          {
+            "text": "insurance",
+            "type": "string"
+          },
+          {
+            "text": "purchase",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "need",
+          "verify",
+          "booking",
+          "arranged",
+          "escape",
+          "Is",
+          "provide",
+          "linked"
+        ],
+        "seconds": 0.0008475771173834801,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "authenticate_travel",
+          "book_flight",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "15": {
+            "access_token": "string"
+          },
+          "23": {
+            "access_token": "string"
+          },
+          "26": {
+            "date_of_birth": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "passport_number": "string"
+          },
+          "13": {
+            "booking_id": "string",
+            "message": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "1739513b55a5c80b0665fd5127582c1884dcb67ed07cc3a23ac33a1c7c838be0",
+        "graph_error": null,
+        "lookup_seconds": 0.01331676309928298,
+        "filter_seconds": 7.2801485657691956e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3037,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255108",
+                "seconds": 0.2609416269697249,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.261020096950233,
+            "retained": 4
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3038,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255192",
+                "seconds": 0.15073821134865284,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1508107311092317,
+            "retained": 3
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3037,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255108",
+                "seconds": 0.21723634377121925,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.21730836294591427,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.12,
+            0.05,
+            0.07,
+            0.05,
+            0,
+            0.04,
+            0.03,
+            0.15,
+            0.54,
+            0.12,
+            0.02,
+            0.01,
+            0.69,
+            0.06,
+            1.47,
+            0.01,
+            0.01,
+            0.11,
+            0.01,
+            0.01,
+            0.18,
+            0.02,
+            1.04,
+            0.01,
+            0.12,
+            0.75
+          ],
+          [
+            0.01,
+            0.05,
+            0.03,
+            0.1,
+            0.05,
+            0,
+            0.05,
+            0.02,
+            0.11,
+            0.38,
+            0.21,
+            0.02,
+            0.06,
+            0.63,
+            0.15,
+            1.06,
+            0.05,
+            0.12,
+            0.31,
+            0.01,
+            0.01,
+            0.58,
+            0.06,
+            1.72,
+            0.02,
+            0.14,
+            0.42
+          ],
+          [
+            0.01,
+            0.2,
+            0.05,
+            0.06,
+            0.09,
+            0,
+            0.07,
+            0.06,
+            0.19,
+            0.38,
+            0.08,
+            0.01,
+            0.01,
+            0.74,
+            0.04,
+            0.9,
+            0.02,
+            0.02,
+            0.2,
+            0.01,
+            0.01,
+            0.22,
+            0.02,
+            1.74,
+            0.01,
+            0.23,
+            0.24
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.06,
+            0.025,
+            0.035,
+            0.025,
+            0.0,
+            0.02,
+            0.015,
+            0.075,
+            0.27,
+            0.06,
+            0.01,
+            0.005,
+            0.345,
+            0.03,
+            0.735,
+            0.005,
+            0.005,
+            0.055,
+            0.005,
+            0.005,
+            0.09,
+            0.01,
+            0.52,
+            0.005,
+            0.06,
+            0.375
+          ],
+          [
+            0.005,
+            0.025,
+            0.015,
+            0.05,
+            0.025,
+            0.0,
+            0.025,
+            0.01,
+            0.055,
+            0.19,
+            0.105,
+            0.01,
+            0.03,
+            0.315,
+            0.075,
+            0.53,
+            0.025,
+            0.06,
+            0.155,
+            0.005,
+            0.005,
+            0.29,
+            0.03,
+            0.86,
+            0.01,
+            0.07,
+            0.21
+          ],
+          [
+            0.005,
+            0.1,
+            0.025,
+            0.03,
+            0.045,
+            0.0,
+            0.035,
+            0.03,
+            0.095,
+            0.19,
+            0.04,
+            0.005,
+            0.005,
+            0.37,
+            0.02,
+            0.45,
+            0.01,
+            0.01,
+            0.1,
+            0.005,
+            0.005,
+            0.11,
+            0.01,
+            0.87,
+            0.005,
+            0.115,
+            0.12
+          ]
+        ],
+        "task_indices": [
+          [
+            15,
+            23,
+            26,
+            13
+          ],
+          [
+            23,
+            15,
+            13
+          ],
+          [
+            23,
+            15,
+            13
+          ]
+        ],
+        "indices": [
+          15,
+          23,
+          26,
+          13
+        ],
+        "ranked_indices": [
+          [
+            15,
+            23,
+            26,
+            13
+          ],
+          [
+            23,
+            15,
+            13
+          ],
+          [
+            23,
+            15,
+            13
+          ]
+        ],
+        "tasks": [
+          "Retrieve the booking history for trip id flight_001 to verify travel insurance details.",
+          "Identify the total cost of the travel insurance purchase associated with flight_001.",
+          "Locate and retrieve the invoice linked to the insurance purchase for flight_001."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "get_booking_history",
+          "retrieve_invoice",
+          "verify_traveler_information",
+          "contact_customer_support"
+        ],
+        [
+          "retrieve_invoice",
+          "get_booking_history",
+          "contact_customer_support"
+        ],
+        [
+          "retrieve_invoice",
+          "get_booking_history",
+          "contact_customer_support"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.21071124076843262,
+          "input_tokens": 1612,
+          "output_tokens": 36
+        },
+        {
+          "seconds": 0.4273407459259033,
+          "input_tokens": 1491,
+          "output_tokens": 78
+        },
+        {
+          "seconds": 0.1976175308227539,
+          "input_tokens": 1573,
+          "output_tokens": 36
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "planner": {
+        "seconds": 0.12043142318725586,
+        "input_tokens": 1164,
+        "output_tokens": 21,
+        "tasks": [
+          "Facilitate fast contact with customer support for the trip to New York regarding unresolved insurance issues."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "ve",
+            "type": "string"
+          },
+          {
+            "text": "problems",
+            "type": "string"
+          },
+          {
+            "text": "help",
+            "type": "string"
+          },
+          {
+            "text": "trip",
+            "type": "string"
+          },
+          {
+            "text": "New",
+            "type": "string"
+          },
+          {
+            "text": "York",
+            "type": "string"
+          },
+          {
+            "text": "Could",
+            "type": "string"
+          },
+          {
+            "text": "contact",
+            "type": "string"
+          },
+          {
+            "text": "customer",
+            "type": "string"
+          },
+          {
+            "text": "support",
+            "type": "string"
+          },
+          {
+            "text": "issues",
+            "type": "string"
+          },
+          {
+            "text": "t",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "\u2019",
+          "encountered",
+          "requiring",
+          "regarding",
+          "facilitate",
+          "address",
+          "haven",
+          "been",
+          "resolved"
+        ],
+        "seconds": 0.0008926568552851677,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "authenticate_travel",
+          "book_flight",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "13": {
+            "booking_id": "string",
+            "message": "string"
+          },
+          "1": {
+            "title": "string"
+          },
+          "4": {},
+          "6": {
+            "resolution": "string",
+            "ticket_id": "integer"
+          },
+          "8": {
+            "password": "string",
+            "username": "string"
+          },
+          "2": {
+            "ticket_id": "integer",
+            "updates": "dict"
+          },
+          "3": {
+            "ticket_id": "integer"
+          }
+        },
+        "rejected_types": {
+          "6": [
+            "integer"
+          ],
+          "2": [
+            "dict",
+            "integer"
+          ],
+          "3": [
+            "integer"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "9ac59ee673f77d98aaafaf6d6a6fa1d586df6c75eecb71d5b2335b9c85c09546",
+        "graph_error": null,
+        "lookup_seconds": 0.018307175021618605,
+        "filter_seconds": 1.0800082236528397e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3038,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255192",
+                "seconds": 0.2607089071534574,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2615613038651645,
+            "retained": 7
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.21,
+            1.82,
+            0.95,
+            0.67,
+            1.13,
+            0.02,
+            1.01,
+            0.26,
+            0.96,
+            0.48,
+            0.04,
+            0.05,
+            0.01,
+            1.83,
+            0.04,
+            0.54,
+            0.01,
+            0.01,
+            0.02,
+            0.02,
+            0.02,
+            0.34,
+            0.03,
+            0.24,
+            0.01,
+            0.12,
+            0.38
+          ]
+        ],
+        "scores": [
+          [
+            0.105,
+            0.91,
+            0.475,
+            0.335,
+            0.565,
+            0.01,
+            0.505,
+            0.13,
+            0.48,
+            0.24,
+            0.02,
+            0.025,
+            0.005,
+            0.915,
+            0.02,
+            0.27,
+            0.005,
+            0.005,
+            0.01,
+            0.01,
+            0.01,
+            0.17,
+            0.015,
+            0.12,
+            0.005,
+            0.06,
+            0.19
+          ]
+        ],
+        "task_indices": [
+          [
+            13,
+            1,
+            4,
+            8
+          ]
+        ],
+        "indices": [
+          13,
+          1,
+          4,
+          8
+        ],
+        "ranked_indices": [
+          [
+            13,
+            1,
+            4,
+            6,
+            8,
+            2,
+            3
+          ]
+        ],
+        "tasks": [
+          "Facilitate fast contact with customer support for the trip to New York regarding unresolved insurance issues."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "contact_customer_support",
+          "create_ticket",
+          "get_user_tickets",
+          "ticket_login"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.2729377746582031,
+          "input_tokens": 1836,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "planner": {
+        "seconds": 0.2981429100036621,
+        "input_tokens": 1338,
+        "output_tokens": 55,
+        "tasks": [
+          "Draft a formal complaint titled 'Unsatisfactory Customer Support' outlining the shortcomings of their service.",
+          "Assign the complaint to the user with username 'msmith' and password 'SecurePass123'.",
+          "Leave the ticket description as an empty string."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "response",
+            "type": "string"
+          },
+          {
+            "text": "customer",
+            "type": "string"
+          },
+          {
+            "text": "support",
+            "type": "string"
+          },
+          {
+            "text": "issues",
+            "type": "string"
+          },
+          {
+            "text": "assistance",
+            "type": "string"
+          },
+          {
+            "text": "complaint",
+            "type": "string"
+          },
+          {
+            "text": "Customer",
+            "type": "string"
+          },
+          {
+            "text": "Support",
+            "type": "string"
+          },
+          {
+            "text": "shortcomings",
+            "type": "string"
+          },
+          {
+            "text": "service",
+            "type": "string"
+          },
+          {
+            "text": "ticket",
+            "type": "string"
+          },
+          {
+            "text": "username",
+            "type": "string"
+          },
+          {
+            "text": "password",
+            "type": "string"
+          },
+          {
+            "text": "SecurePass123",
+            "type": "string"
+          },
+          {
+            "text": "ticket",
+            "type": "string"
+          },
+          {
+            "text": "description",
+            "type": "string"
+          },
+          {
+            "text": "string",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "did",
+          "resolve",
+          "'m",
+          "frustrated",
+          "received",
+          "mind",
+          "drafting",
+          "titled",
+          "outlining",
+          "is",
+          "is",
+          "Left"
+        ],
+        "seconds": 0.0014191246591508389,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "authenticate_travel",
+          "book_flight",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "1": {
+            "title": "string"
+          },
+          "2": {
+            "ticket_id": "integer",
+            "updates": "dict"
+          },
+          "8": {
+            "password": "string",
+            "username": "string"
+          },
+          "9": {
+            "client_id": "string",
+            "client_secret": "string",
+            "grant_type": "string",
+            "refresh_token": "string",
+            "user_first_name": "string",
+            "user_last_name": "string"
+          },
+          "6": {
+            "resolution": "string",
+            "ticket_id": "integer"
+          },
+          "13": {
+            "booking_id": "string",
+            "message": "string"
+          },
+          "0": {
+            "ticket_id": "integer"
+          }
+        },
+        "rejected_types": {
+          "2": [
+            "dict",
+            "integer"
+          ],
+          "6": [
+            "integer"
+          ],
+          "0": [
+            "integer"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "e10c3e20d6a49f545edeaa7cb4a918480fdf8b6daaa762432ceb46e8689d6091",
+        "graph_error": null,
+        "lookup_seconds": 0.016496000811457634,
+        "filter_seconds": 1.1530239135026932e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3038,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255192",
+                "seconds": 0.3020793800242245,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.30215648002922535,
+            "retained": 1
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3041,
+                "output_tokens": 399,
+                "consumed_usd": "0.000255444",
+                "seconds": 0.14927875716239214,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.149350605905056,
+            "retained": 4
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3028,
+                "output_tokens": 399,
+                "consumed_usd": "0.000254352",
+                "seconds": 0.13418747996911407,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.13425744976848364,
+            "retained": 5
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.09,
+            1.23,
+            0.4,
+            0.11,
+            0.31,
+            0.03,
+            0.21,
+            0.08,
+            0.24,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.43,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          [
+            0.11,
+            0.85,
+            1.22,
+            0.08,
+            0.15,
+            0.01,
+            0.3,
+            0.08,
+            1.2,
+            0.66,
+            0.01,
+            0.02,
+            0,
+            0.25,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0,
+            0.03,
+            0.02,
+            0.01,
+            0.01,
+            0.06,
+            0.11
+          ],
+          [
+            0.68,
+            1.36,
+            1.67,
+            0.1,
+            0.12,
+            0.02,
+            1.13,
+            0.04,
+            0.1,
+            0.07,
+            0.49,
+            0.29,
+            0.02,
+            0.7,
+            0.03,
+            0.07,
+            0.03,
+            0.04,
+            0.07,
+            0.04,
+            0.03,
+            0.1,
+            0.11,
+            0.09,
+            0.02,
+            0.04,
+            0.11
+          ]
+        ],
+        "scores": [
+          [
+            0.045,
+            0.615,
+            0.2,
+            0.055,
+            0.155,
+            0.015,
+            0.105,
+            0.04,
+            0.12,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.215,
+            0.005,
+            0.01,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          [
+            0.055,
+            0.425,
+            0.61,
+            0.04,
+            0.075,
+            0.005,
+            0.15,
+            0.04,
+            0.6,
+            0.33,
+            0.005,
+            0.01,
+            0.0,
+            0.125,
+            0.005,
+            0.01,
+            0.005,
+            0.01,
+            0.005,
+            0.005,
+            0.0,
+            0.015,
+            0.01,
+            0.005,
+            0.005,
+            0.03,
+            0.055
+          ],
+          [
+            0.34,
+            0.68,
+            0.835,
+            0.05,
+            0.06,
+            0.01,
+            0.565,
+            0.02,
+            0.05,
+            0.035,
+            0.245,
+            0.145,
+            0.01,
+            0.35,
+            0.015,
+            0.035,
+            0.015,
+            0.02,
+            0.035,
+            0.02,
+            0.015,
+            0.05,
+            0.055,
+            0.045,
+            0.01,
+            0.02,
+            0.055
+          ]
+        ],
+        "task_indices": [
+          [
+            1
+          ],
+          [
+            8,
+            1,
+            9
+          ],
+          [
+            1,
+            13
+          ]
+        ],
+        "indices": [
+          1,
+          8,
+          9,
+          13
+        ],
+        "ranked_indices": [
+          [
+            1
+          ],
+          [
+            2,
+            8,
+            1,
+            9
+          ],
+          [
+            2,
+            1,
+            6,
+            13,
+            0
+          ]
+        ],
+        "tasks": [
+          "Draft a formal complaint titled 'Unsatisfactory Customer Support' outlining the shortcomings of their service.",
+          "Assign the complaint to the user with username 'msmith' and password 'SecurePass123'.",
+          "Leave the ticket description as an empty string."
+        ]
+      },
+      "successful_tasks": [
+        1,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "create_ticket"
+        ],
+        [
+          "ticket_login",
+          "create_ticket",
+          "authenticate_travel"
+        ],
+        [
+          "create_ticket",
+          "contact_customer_support"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.20550227165222168,
+          "input_tokens": 1419,
+          "output_tokens": 35
+        },
+        {
+          "seconds": 0.18904876708984375,
+          "input_tokens": 1998,
+          "output_tokens": 31
+        },
+        {
+          "seconds": 0.2057793140411377,
+          "input_tokens": 1687,
+          "output_tokens": 35
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "planner": {
+        "seconds": 0.14706206321716309,
+        "input_tokens": 1608,
+        "output_tokens": 26,
+        "tasks": [
+          "Initiate the cancellation process for trip id flight_001.",
+          "Confirm the cancellation status with the booking system."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "decision",
+            "type": "string"
+          },
+          {
+            "text": "New",
+            "type": "string"
+          },
+          {
+            "text": "York",
+            "type": "string"
+          },
+          {
+            "text": "trip",
+            "type": "string"
+          },
+          {
+            "text": "circumstances",
+            "type": "string"
+          },
+          {
+            "text": "Could",
+            "type": "string"
+          },
+          {
+            "text": "cancellation",
+            "type": "string"
+          },
+          {
+            "text": "process",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "\u2019",
+          "reached",
+          "cancel",
+          "proceed"
+        ],
+        "seconds": 0.000583297573029995,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "close_ticket",
+          "create_ticket",
+          "edit_ticket",
+          "get_ticket",
+          "get_user_tickets",
+          "logout",
+          "resolve_ticket",
+          "ticket_get_login_status",
+          "ticket_login",
+          "authenticate_travel",
+          "book_flight",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "11": {
+            "access_token": "string",
+            "booking_id": "string"
+          },
+          "13": {
+            "booking_id": "string",
+            "message": "string"
+          },
+          "9": {
+            "client_id": "string",
+            "client_secret": "string",
+            "grant_type": "string",
+            "refresh_token": "string",
+            "user_first_name": "string",
+            "user_last_name": "string"
+          },
+          "15": {
+            "access_token": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "ef28001699ca840d3474edb8da5982e6ce31fad4e973d15f6145f25bc93b984d",
+        "graph_error": null,
+        "lookup_seconds": 0.026039826683700085,
+        "filter_seconds": 6.869900971651077e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3033,
+                "output_tokens": 399,
+                "consumed_usd": "0.000254772",
+                "seconds": 0.27055674279108644,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2706363727338612,
+            "retained": 3
+          },
+          {
+            "visible": 27,
+            "pairs": 27,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 27,
+                "retry": 0,
+                "input_tokens": 3028,
+                "output_tokens": 399,
+                "consumed_usd": "0.000254352",
+                "seconds": 0.14388771494850516,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1439601145684719,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.07,
+            0.32,
+            0.19,
+            0.06,
+            0.06,
+            0,
+            0.08,
+            0.1,
+            0.13,
+            0.62,
+            0.06,
+            1.96,
+            0,
+            0.92,
+            0.02,
+            0.36,
+            0.01,
+            0.01,
+            0.03,
+            0,
+            0.01,
+            0.02,
+            0.01,
+            0.13,
+            0,
+            0.18,
+            0.36
+          ],
+          [
+            0.07,
+            0.17,
+            0.17,
+            0.07,
+            0.09,
+            0.01,
+            0.11,
+            0.02,
+            0.16,
+            0.44,
+            0.15,
+            0.65,
+            0,
+            0.99,
+            0.01,
+            1,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0.02,
+            0.4,
+            0.01,
+            0.1,
+            0.2
+          ]
+        ],
+        "scores": [
+          [
+            0.035,
+            0.16,
+            0.095,
+            0.03,
+            0.03,
+            0.0,
+            0.04,
+            0.05,
+            0.065,
+            0.31,
+            0.03,
+            0.98,
+            0.0,
+            0.46,
+            0.01,
+            0.18,
+            0.005,
+            0.005,
+            0.015,
+            0.0,
+            0.005,
+            0.01,
+            0.005,
+            0.065,
+            0.0,
+            0.09,
+            0.18
+          ],
+          [
+            0.035,
+            0.085,
+            0.085,
+            0.035,
+            0.045,
+            0.005,
+            0.055,
+            0.01,
+            0.08,
+            0.22,
+            0.075,
+            0.325,
+            0.0,
+            0.495,
+            0.005,
+            0.5,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.015,
+            0.01,
+            0.2,
+            0.005,
+            0.05,
+            0.1
+          ]
+        ],
+        "task_indices": [
+          [
+            11,
+            13,
+            9
+          ],
+          [
+            15,
+            13,
+            11
+          ]
+        ],
+        "indices": [
+          11,
+          13,
+          9,
+          15
+        ],
+        "ranked_indices": [
+          [
+            11,
+            13,
+            9
+          ],
+          [
+            15,
+            13,
+            11
+          ]
+        ],
+        "tasks": [
+          "Initiate the cancellation process for trip id flight_001.",
+          "Confirm the cancellation status with the booking system."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0,
+        1
+      ],
+      "offered": [
+        [
+          "cancel_booking",
+          "contact_customer_support",
+          "authenticate_travel"
+        ],
+        [
+          "get_booking_history",
+          "contact_customer_support",
+          "cancel_booking"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.22071290016174316,
+          "input_tokens": 2044,
+          "output_tokens": 36
+        },
+        {
+          "seconds": 0.1895122528076172,
+          "input_tokens": 2009,
+          "output_tokens": 30
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Atomic"
+}

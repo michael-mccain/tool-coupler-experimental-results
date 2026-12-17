@@ -1,0 +1,2288 @@
+{
+  "started_at": 1797202089.9053555,
+  "case_seconds": 11.245002458803356,
+  "execution_seconds": 0.0006403871811926365,
+  "case": "multi_turn_miss_func_73",
+  "category": "multi_turn_miss_func",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-e",
+  "attempt": "136257",
+  "turns": [
+    {
+      "turn": 0,
+      "planner": {
+        "seconds": 0.3516049385070801,
+        "input_tokens": 314,
+        "output_tokens": 64,
+        "tasks": [
+          "Check the current fuel level in the car.",
+          "Determine if the fuel level is below a safe threshold for a long drive.",
+          "Assess the need for refueling based on the current fuel level and the planned long drive.",
+          "Recommend refueling the car to ensure a full tank before the long drive."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "car",
+            "type": "string"
+          },
+          {
+            "text": "fuel",
+            "type": "string"
+          },
+          {
+            "text": "tank",
+            "type": "string"
+          },
+          {
+            "text": "drive",
+            "type": "string"
+          },
+          {
+            "text": "tank",
+            "type": "string"
+          },
+          {
+            "text": "road",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "'ve",
+          "noticed",
+          "is",
+          "nearing",
+          "use",
+          "'m",
+          "gearing",
+          "need",
+          "make",
+          "'m",
+          "set",
+          "hitting"
+        ],
+        "seconds": 0.0017233528196811676,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "seconds": 1.4010717612691224,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "958df2e2a3290eddd4be1f41303228794be9899e7fa35bbacdd666e3494abaab",
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.activateParkingBrake.sha256%3A3d4c71d9e699c98014947fec833786e8c89f8617e0533570067f40166bad8895",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.adjustClimateControl.sha256%3A59861669e9d05578b4e24a62eb10d2e9ebc522f8dd45648f3f4793decb59baa2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.check_tire_pressure.sha256%3A2cc5ee157e7a11bf94516074c098e5f51578bc026f89e0e940ce879cbd4a0757",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Examination",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Examination",
+            "label": "Examination",
+            "definition": "Inspecting or observing data."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.displayCarStatus.sha256%3Ab8cf685c76f4aed55b71ff754e7b93a992d5e94e8446f446494b917dfc3a32fb",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.display_log.sha256%3Af7a045451a4cbd142df3e8624f167958ca85df38016b4d82b24e844168d7135d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_distance.sha256%3Aac4ae0347afa19879aa22eff303917d0bf7d3a9faade6d148f3f81542eea6747",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_drive_feasibility_by_mileage.sha256%3A76cbccda4654c89990666bbd2700eefa18c46f99e40dcf632ba633e0ed2e7001",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.fillFuelTank.sha256%3A3969c30c069b91bfcc0200cafd6802ac7c8a3e03860eff2b8a1800040b73cf68",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.find_nearest_tire_shop.sha256%3A306c6b24baaad8946979b0f65b65edda4e1f03883537d298dba2526b7462c658",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.gallon_to_liter.sha256%3Ad6d84d4f7712a87c566e4475eb91890f6974dab8825fe890535f2a83d10edcb2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_current_speed.sha256%3A044e3ebae4acfe55042b0536d53c662129f4e4428bd82ea31d175a2b8aabe70d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_google.sha256%3A38abc7ccbafa86f737d6c0e52ecda156b3b9bb528e248dde91c811378588f981",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_weather_com.sha256%3Abd21d4a827d9f6718c3218a109bf2efbd7e6e4477abb728f96946f5ed031a715",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_zipcode_based_on_city.sha256%3A5f7a9271b78727593c0105ee629ef028a0945098ff869e083297508910adf6b9",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.liter_to_gallon.sha256%3Ad2cbdf26f0993295c3061694af7287ee2aa13e18d93b5b00e4ff9755735f17d0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.lockDoors.sha256%3Ac38ef739a869b6ec2b9238bed3e4c27ef2d18faebc8545e6f091af07f2c6ac01",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.pressBrakePedal.sha256%3A2a4cff818d3443ada7b1a14a4cc95f39c07f90156ddf41d2b53f883f61156c92",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.releaseBrakePedal.sha256%3A0a9241772701c0914b2bde87da02e13fe3ff9900f12e7e4ae11bc422e0217602",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setCruiseControl.sha256%3A834aa012081ce0cf4f303e97ede3e51272882533939b479eb25cb26582f7854b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setHeadlights.sha256%3A3103b25a0f25f2d9750bb8cce65c9cd1b206b95caf41afd720b3f885315684ca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.set_navigation.sha256%3A545d7a7eb6b19f0b9498feef24c57e8589950e06f8b5e8960ab2728ba87d6376",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          }
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "3": {
+            "option": "string"
+          },
+          "6": {
+            "distance": "float"
+          },
+          "14": {
+            "liter": "float"
+          },
+          "5": {
+            "cityA": "string",
+            "cityB": "string"
+          },
+          "7": {
+            "fuelAmount": "float"
+          },
+          "9": {
+            "gallon": "float"
+          }
+        },
+        "rejected_types": {
+          "6": [
+            "float"
+          ],
+          "14": [
+            "float"
+          ],
+          "7": [
+            "float"
+          ],
+          "9": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "782387767b4ce81d5770acf5c3cad395e9ef3f4adb27f2eb61a9a489faffc11b",
+        "graph_error": null,
+        "lookup_seconds": 0.011889400891959667,
+        "filter_seconds": 1.214025542140007e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2851,
+                "output_tokens": 309,
+                "consumed_usd": "0.000239484",
+                "seconds": 0.27048405399546027,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2705707438290119,
+            "retained": 1
+          },
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2859,
+                "output_tokens": 309,
+                "consumed_usd": "0.000240156",
+                "seconds": 0.1876825517974794,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.1877464521676302,
+            "retained": 3
+          },
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2862,
+                "output_tokens": 309,
+                "consumed_usd": "0.000240408",
+                "seconds": 0.5529832090251148,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.5530442479066551,
+            "retained": 6
+          },
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2858,
+                "output_tokens": 309,
+                "consumed_usd": "0.000240072",
+                "seconds": 0.2992604458704591,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2993203760124743,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.02,
+            0.05,
+            1.73,
+            0.15,
+            0.01,
+            0.46,
+            0.09,
+            0.03,
+            0.09,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.14,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.04
+          ],
+          [
+            0.01,
+            0.01,
+            0.04,
+            1.34,
+            0.27,
+            0.55,
+            0.95,
+            0.41,
+            0.03,
+            0.59,
+            0.03,
+            0.02,
+            0.02,
+            0.01,
+            0.67,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.09
+          ],
+          [
+            0.01,
+            0.01,
+            0.08,
+            1.1,
+            0.23,
+            1.03,
+            1.16,
+            0.97,
+            0.01,
+            0.75,
+            0.06,
+            0.16,
+            0.19,
+            0.05,
+            0.85,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.25
+          ],
+          [
+            0.03,
+            0.04,
+            0.12,
+            0.83,
+            0.1,
+            0.51,
+            0.82,
+            1.86,
+            0.03,
+            0.15,
+            0.03,
+            0.05,
+            0.05,
+            0.04,
+            0.19,
+            0.03,
+            0.02,
+            0.03,
+            0.03,
+            0.02,
+            0.13
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.01,
+            0.025,
+            0.865,
+            0.075,
+            0.005,
+            0.23,
+            0.045,
+            0.015,
+            0.045,
+            0.01,
+            0.005,
+            0.005,
+            0.005,
+            0.07,
+            0.005,
+            0.005,
+            0.005,
+            0.01,
+            0.005,
+            0.02
+          ],
+          [
+            0.005,
+            0.005,
+            0.02,
+            0.67,
+            0.135,
+            0.275,
+            0.475,
+            0.205,
+            0.015,
+            0.295,
+            0.015,
+            0.01,
+            0.01,
+            0.005,
+            0.335,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.045
+          ],
+          [
+            0.005,
+            0.005,
+            0.04,
+            0.55,
+            0.115,
+            0.515,
+            0.58,
+            0.485,
+            0.005,
+            0.375,
+            0.03,
+            0.08,
+            0.095,
+            0.025,
+            0.425,
+            0.005,
+            0.005,
+            0.005,
+            0.01,
+            0.005,
+            0.125
+          ],
+          [
+            0.015,
+            0.02,
+            0.06,
+            0.415,
+            0.05,
+            0.255,
+            0.41,
+            0.93,
+            0.015,
+            0.075,
+            0.015,
+            0.025,
+            0.025,
+            0.02,
+            0.095,
+            0.015,
+            0.01,
+            0.015,
+            0.015,
+            0.01,
+            0.065
+          ]
+        ],
+        "task_indices": [
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3
+          ]
+        ],
+        "indices": [
+          3,
+          5
+        ],
+        "ranked_indices": [
+          [
+            3
+          ],
+          [
+            3,
+            6,
+            14
+          ],
+          [
+            6,
+            3,
+            5,
+            7,
+            14,
+            9
+          ],
+          [
+            7,
+            3,
+            6
+          ]
+        ],
+        "tasks": [
+          "Check the current fuel level in the car.",
+          "Determine if the fuel level is below a safe threshold for a long drive.",
+          "Assess the need for refueling based on the current fuel level and the planned long drive.",
+          "Recommend refueling the car to ensure a full tank before the long drive."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "offered": [
+        [
+          "displayCarStatus"
+        ],
+        [
+          "displayCarStatus"
+        ],
+        [
+          "displayCarStatus",
+          "estimate_distance"
+        ],
+        [
+          "displayCarStatus"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.11639070510864258,
+          "input_tokens": 945,
+          "output_tokens": 21
+        },
+        {
+          "seconds": 0.3681950569152832,
+          "input_tokens": 993,
+          "output_tokens": 69
+        },
+        {
+          "seconds": 0.11723899841308594,
+          "input_tokens": 1277,
+          "output_tokens": 21
+        },
+        {
+          "seconds": 0.29622387886047363,
+          "input_tokens": 1108,
+          "output_tokens": 55
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "planner": {
+        "seconds": 0.2129378318786621,
+        "input_tokens": 616,
+        "output_tokens": 39,
+        "tasks": [
+          "Start the car's engine.",
+          "Check if all doors are locked.",
+          "Verify that the handbrake is engaged.",
+          "Confirm that all systems are good to go for the journey."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "car",
+            "type": "string"
+          },
+          {
+            "text": "ready",
+            "type": "string"
+          },
+          {
+            "text": "adventure",
+            "type": "string"
+          },
+          {
+            "text": "Start",
+            "type": "string"
+          },
+          {
+            "text": "engine",
+            "type": "string"
+          },
+          {
+            "text": "confirm",
+            "type": "string"
+          },
+          {
+            "text": "everything",
+            "type": "string"
+          },
+          {
+            "text": "doors",
+            "type": "string"
+          },
+          {
+            "text": "handbrake",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "'m",
+          "let",
+          "make",
+          "is",
+          "go",
+          "being",
+          "locked",
+          "engaged"
+        ],
+        "seconds": 0.0013448847457766533,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "seconds": 1.7178457854315639,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "958df2e2a3290eddd4be1f41303228794be9899e7fa35bbacdd666e3494abaab",
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.activateParkingBrake.sha256%3A3d4c71d9e699c98014947fec833786e8c89f8617e0533570067f40166bad8895",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.adjustClimateControl.sha256%3A59861669e9d05578b4e24a62eb10d2e9ebc522f8dd45648f3f4793decb59baa2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.check_tire_pressure.sha256%3A2cc5ee157e7a11bf94516074c098e5f51578bc026f89e0e940ce879cbd4a0757",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Examination",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Examination",
+            "label": "Examination",
+            "definition": "Inspecting or observing data."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.displayCarStatus.sha256%3Ab8cf685c76f4aed55b71ff754e7b93a992d5e94e8446f446494b917dfc3a32fb",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.display_log.sha256%3Af7a045451a4cbd142df3e8624f167958ca85df38016b4d82b24e844168d7135d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_distance.sha256%3Aac4ae0347afa19879aa22eff303917d0bf7d3a9faade6d148f3f81542eea6747",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_drive_feasibility_by_mileage.sha256%3A76cbccda4654c89990666bbd2700eefa18c46f99e40dcf632ba633e0ed2e7001",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.fillFuelTank.sha256%3A3969c30c069b91bfcc0200cafd6802ac7c8a3e03860eff2b8a1800040b73cf68",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.find_nearest_tire_shop.sha256%3A306c6b24baaad8946979b0f65b65edda4e1f03883537d298dba2526b7462c658",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.gallon_to_liter.sha256%3Ad6d84d4f7712a87c566e4475eb91890f6974dab8825fe890535f2a83d10edcb2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_current_speed.sha256%3A044e3ebae4acfe55042b0536d53c662129f4e4428bd82ea31d175a2b8aabe70d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_google.sha256%3A38abc7ccbafa86f737d6c0e52ecda156b3b9bb528e248dde91c811378588f981",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_weather_com.sha256%3Abd21d4a827d9f6718c3218a109bf2efbd7e6e4477abb728f96946f5ed031a715",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_zipcode_based_on_city.sha256%3A5f7a9271b78727593c0105ee629ef028a0945098ff869e083297508910adf6b9",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.liter_to_gallon.sha256%3Ad2cbdf26f0993295c3061694af7287ee2aa13e18d93b5b00e4ff9755735f17d0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.lockDoors.sha256%3Ac38ef739a869b6ec2b9238bed3e4c27ef2d18faebc8545e6f091af07f2c6ac01",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.pressBrakePedal.sha256%3A2a4cff818d3443ada7b1a14a4cc95f39c07f90156ddf41d2b53f883f61156c92",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.releaseBrakePedal.sha256%3A0a9241772701c0914b2bde87da02e13fe3ff9900f12e7e4ae11bc422e0217602",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setCruiseControl.sha256%3A834aa012081ce0cf4f303e97ede3e51272882533939b479eb25cb26582f7854b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setHeadlights.sha256%3A3103b25a0f25f2d9750bb8cce65c9cd1b206b95caf41afd720b3f885315684ca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.set_navigation.sha256%3A545d7a7eb6b19f0b9498feef24c57e8589950e06f8b5e8960ab2728ba87d6376",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          }
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "3": {
+            "option": "string"
+          },
+          "15": {
+            "door": "array",
+            "unlock": "boolean"
+          },
+          "0": {
+            "mode": "string"
+          },
+          "2": {},
+          "4": {
+            "messages": "array"
+          },
+          "6": {
+            "distance": "float"
+          }
+        },
+        "rejected_types": {
+          "15": [
+            "array",
+            "boolean"
+          ],
+          "4": [
+            "array"
+          ],
+          "6": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "8ab8df1000c62e8dd157262854061127083a88ca8bd0d499a6394411d6b45ef1",
+        "graph_error": null,
+        "lookup_seconds": 0.019049032125622034,
+        "filter_seconds": 1.3260170817375183e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2848,
+                "output_tokens": 309,
+                "consumed_usd": "0.000239232",
+                "seconds": 0.25568720512092113,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2557873739860952,
+            "retained": 0
+          },
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2849,
+                "output_tokens": 309,
+                "consumed_usd": "0.000239316",
+                "seconds": 0.18662254698574543,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.18670145701617002,
+            "retained": 2
+          },
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2851,
+                "output_tokens": 309,
+                "consumed_usd": "0.000239484",
+                "seconds": 0.1523651760071516,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.15243185590952635,
+            "retained": 2
+          },
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2854,
+                "output_tokens": 309,
+                "consumed_usd": "0.000239736",
+                "seconds": 0.14472661912441254,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.14479169808328152,
+            "retained": 4
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.08,
+            0.29,
+            0.05,
+            0.18,
+            0.05,
+            0.03,
+            0.11,
+            0.15,
+            0.09,
+            0.07,
+            0.07,
+            0.04,
+            0.05,
+            0.03,
+            0.08,
+            0.08,
+            0.2,
+            0.27,
+            0.31,
+            0.08,
+            0.32
+          ],
+          [
+            0.06,
+            0.13,
+            0.04,
+            1.54,
+            0.44,
+            0.03,
+            0.08,
+            0.05,
+            0.08,
+            0.02,
+            0.01,
+            0.02,
+            0.02,
+            0.01,
+            0.03,
+            0.74,
+            0.06,
+            0.03,
+            0.08,
+            0.05,
+            0.29
+          ],
+          [
+            0.68,
+            0.03,
+            0.02,
+            1.57,
+            0.39,
+            0.04,
+            0.04,
+            0.01,
+            0.1,
+            0.03,
+            0.15,
+            0.01,
+            0.02,
+            0.02,
+            0.03,
+            0.08,
+            0.22,
+            0.14,
+            0.04,
+            0.01,
+            0.16
+          ],
+          [
+            0.18,
+            0.25,
+            1.02,
+            1.65,
+            0.91,
+            0.16,
+            0.7,
+            0.46,
+            0.15,
+            0.07,
+            0.56,
+            0.55,
+            0.5,
+            0.12,
+            0.11,
+            0.45,
+            0.21,
+            0.4,
+            0.24,
+            0.28,
+            0.57
+          ]
+        ],
+        "scores": [
+          [
+            0.04,
+            0.145,
+            0.025,
+            0.09,
+            0.025,
+            0.015,
+            0.055,
+            0.075,
+            0.045,
+            0.035,
+            0.035,
+            0.02,
+            0.025,
+            0.015,
+            0.04,
+            0.04,
+            0.1,
+            0.135,
+            0.155,
+            0.04,
+            0.16
+          ],
+          [
+            0.03,
+            0.065,
+            0.02,
+            0.77,
+            0.22,
+            0.015,
+            0.04,
+            0.025,
+            0.04,
+            0.01,
+            0.005,
+            0.01,
+            0.01,
+            0.005,
+            0.015,
+            0.37,
+            0.03,
+            0.015,
+            0.04,
+            0.025,
+            0.145
+          ],
+          [
+            0.34,
+            0.015,
+            0.01,
+            0.785,
+            0.195,
+            0.02,
+            0.02,
+            0.005,
+            0.05,
+            0.015,
+            0.075,
+            0.005,
+            0.01,
+            0.01,
+            0.015,
+            0.04,
+            0.11,
+            0.07,
+            0.02,
+            0.005,
+            0.08
+          ],
+          [
+            0.09,
+            0.125,
+            0.51,
+            0.825,
+            0.455,
+            0.08,
+            0.35,
+            0.23,
+            0.075,
+            0.035,
+            0.28,
+            0.275,
+            0.25,
+            0.06,
+            0.055,
+            0.225,
+            0.105,
+            0.2,
+            0.12,
+            0.14,
+            0.285
+          ]
+        ],
+        "task_indices": [
+          [],
+          [
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "indices": [
+          3,
+          0,
+          2
+        ],
+        "ranked_indices": [
+          [],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2,
+            4,
+            6
+          ]
+        ],
+        "tasks": [
+          "Start the car's engine.",
+          "Check if all doors are locked.",
+          "Verify that the handbrake is engaged.",
+          "Confirm that all systems are good to go for the journey."
+        ]
+      },
+      "successful_tasks": [
+        1,
+        2,
+        3
+      ],
+      "offer_tasks": [
+        1,
+        2,
+        3
+      ],
+      "offered": [
+        [
+          "displayCarStatus"
+        ],
+        [
+          "displayCarStatus",
+          "activateParkingBrake"
+        ],
+        [
+          "displayCarStatus",
+          "check_tire_pressure"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.11749601364135742,
+          "input_tokens": 1209,
+          "output_tokens": 21
+        },
+        {
+          "seconds": 0.12944602966308594,
+          "input_tokens": 1495,
+          "output_tokens": 22
+        },
+        {
+          "seconds": 0.12294650077819824,
+          "input_tokens": 1638,
+          "output_tokens": 21
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "released": [
+        "startEngine"
+      ],
+      "lookup": {
+        "seconds": 1.6731465877965093,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "e6ea624cea325899e3abed8baddd510c7f6511bd056a133a2773f2cb542100cf",
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.activateParkingBrake.sha256%3A3d4c71d9e699c98014947fec833786e8c89f8617e0533570067f40166bad8895",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.adjustClimateControl.sha256%3A59861669e9d05578b4e24a62eb10d2e9ebc522f8dd45648f3f4793decb59baa2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.check_tire_pressure.sha256%3A2cc5ee157e7a11bf94516074c098e5f51578bc026f89e0e940ce879cbd4a0757",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Examination",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Examination",
+            "label": "Examination",
+            "definition": "Inspecting or observing data."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.displayCarStatus.sha256%3Ab8cf685c76f4aed55b71ff754e7b93a992d5e94e8446f446494b917dfc3a32fb",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.display_log.sha256%3Af7a045451a4cbd142df3e8624f167958ca85df38016b4d82b24e844168d7135d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_distance.sha256%3Aac4ae0347afa19879aa22eff303917d0bf7d3a9faade6d148f3f81542eea6747",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_drive_feasibility_by_mileage.sha256%3A76cbccda4654c89990666bbd2700eefa18c46f99e40dcf632ba633e0ed2e7001",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.fillFuelTank.sha256%3A3969c30c069b91bfcc0200cafd6802ac7c8a3e03860eff2b8a1800040b73cf68",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.find_nearest_tire_shop.sha256%3A306c6b24baaad8946979b0f65b65edda4e1f03883537d298dba2526b7462c658",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.gallon_to_liter.sha256%3Ad6d84d4f7712a87c566e4475eb91890f6974dab8825fe890535f2a83d10edcb2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_current_speed.sha256%3A044e3ebae4acfe55042b0536d53c662129f4e4428bd82ea31d175a2b8aabe70d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_google.sha256%3A38abc7ccbafa86f737d6c0e52ecda156b3b9bb528e248dde91c811378588f981",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_weather_com.sha256%3Abd21d4a827d9f6718c3218a109bf2efbd7e6e4477abb728f96946f5ed031a715",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_zipcode_based_on_city.sha256%3A5f7a9271b78727593c0105ee629ef028a0945098ff869e083297508910adf6b9",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.liter_to_gallon.sha256%3Ad2cbdf26f0993295c3061694af7287ee2aa13e18d93b5b00e4ff9755735f17d0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.lockDoors.sha256%3Ac38ef739a869b6ec2b9238bed3e4c27ef2d18faebc8545e6f091af07f2c6ac01",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.pressBrakePedal.sha256%3A2a4cff818d3443ada7b1a14a4cc95f39c07f90156ddf41d2b53f883f61156c92",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.releaseBrakePedal.sha256%3A0a9241772701c0914b2bde87da02e13fe3ff9900f12e7e4ae11bc422e0217602",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setCruiseControl.sha256%3A834aa012081ce0cf4f303e97ede3e51272882533939b479eb25cb26582f7854b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setHeadlights.sha256%3A3103b25a0f25f2d9750bb8cce65c9cd1b206b95caf41afd720b3f885315684ca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.set_navigation.sha256%3A545d7a7eb6b19f0b9498feef24c57e8589950e06f8b5e8960ab2728ba87d6376",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.startEngine.sha256%3Aeb127cca71df200161f34216e1b469fa6c6670542c2071da95641fa6cee7cc07",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          }
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "21": {
+            "ignitionMode": "string"
+          },
+          "3": {
+            "option": "string"
+          },
+          "15": {
+            "door": "array",
+            "unlock": "boolean"
+          },
+          "0": {
+            "mode": "string"
+          },
+          "2": {},
+          "4": {
+            "messages": "array"
+          },
+          "6": {
+            "distance": "float"
+          }
+        },
+        "rejected_types": {
+          "15": [
+            "array",
+            "boolean"
+          ],
+          "4": [
+            "array"
+          ],
+          "6": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "e6f4645fb2c2c0cf4ccaaef4b928568c9f0cf0e05c465cf1a42b462912a9ee1c",
+        "graph_error": null,
+        "lookup_seconds": 0.01802497636526823,
+        "filter_seconds": 1.2549571692943573e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2955,
+                "output_tokens": 324,
+                "consumed_usd": "0.00024822",
+                "seconds": 0.3056610282510519,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.3057427881285548,
+            "retained": 1
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2956,
+                "output_tokens": 324,
+                "consumed_usd": "0.000248304",
+                "seconds": 0.20208018273115158,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2021450330503285,
+            "retained": 2
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2958,
+                "output_tokens": 324,
+                "consumed_usd": "0.000248472",
+                "seconds": 0.20414106268435717,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2042051930911839,
+            "retained": 2
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2961,
+                "output_tokens": 324,
+                "consumed_usd": "0.000248724",
+                "seconds": 0.18780387984588742,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.18786757020279765,
+            "retained": 5
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.08,
+            0.27,
+            0.05,
+            0.18,
+            0.06,
+            0.05,
+            0.13,
+            0.1,
+            0.09,
+            0.08,
+            0.06,
+            0.05,
+            0.06,
+            0.04,
+            0.09,
+            0.07,
+            0.3,
+            0.27,
+            0.3,
+            0.09,
+            0.39,
+            2
+          ],
+          [
+            0.06,
+            0.1,
+            0.04,
+            1.5,
+            0.46,
+            0.03,
+            0.07,
+            0.08,
+            0.08,
+            0.03,
+            0.01,
+            0.02,
+            0.03,
+            0.01,
+            0.02,
+            0.69,
+            0.05,
+            0.03,
+            0.1,
+            0.04,
+            0.27,
+            0.13
+          ],
+          [
+            0.7,
+            0.04,
+            0.02,
+            1.58,
+            0.38,
+            0.03,
+            0.05,
+            0.02,
+            0.12,
+            0.03,
+            0.13,
+            0.02,
+            0.03,
+            0.02,
+            0.03,
+            0.08,
+            0.24,
+            0.12,
+            0.02,
+            0.02,
+            0.18,
+            0.09
+          ],
+          [
+            0.17,
+            0.23,
+            1.02,
+            1.65,
+            0.89,
+            0.18,
+            0.6,
+            0.4,
+            0.14,
+            0.07,
+            0.55,
+            0.54,
+            0.46,
+            0.1,
+            0.07,
+            0.39,
+            0.19,
+            0.3,
+            0.24,
+            0.28,
+            0.5,
+            0.62
+          ]
+        ],
+        "scores": [
+          [
+            0.04,
+            0.135,
+            0.025,
+            0.09,
+            0.03,
+            0.025,
+            0.065,
+            0.05,
+            0.045,
+            0.04,
+            0.03,
+            0.025,
+            0.03,
+            0.02,
+            0.045,
+            0.035,
+            0.15,
+            0.135,
+            0.15,
+            0.045,
+            0.195,
+            1.0
+          ],
+          [
+            0.03,
+            0.05,
+            0.02,
+            0.75,
+            0.23,
+            0.015,
+            0.035,
+            0.04,
+            0.04,
+            0.015,
+            0.005,
+            0.01,
+            0.015,
+            0.005,
+            0.01,
+            0.345,
+            0.025,
+            0.015,
+            0.05,
+            0.02,
+            0.135,
+            0.065
+          ],
+          [
+            0.35,
+            0.02,
+            0.01,
+            0.79,
+            0.19,
+            0.015,
+            0.025,
+            0.01,
+            0.06,
+            0.015,
+            0.065,
+            0.01,
+            0.015,
+            0.01,
+            0.015,
+            0.04,
+            0.12,
+            0.06,
+            0.01,
+            0.01,
+            0.09,
+            0.045
+          ],
+          [
+            0.085,
+            0.115,
+            0.51,
+            0.825,
+            0.445,
+            0.09,
+            0.3,
+            0.2,
+            0.07,
+            0.035,
+            0.275,
+            0.27,
+            0.23,
+            0.05,
+            0.035,
+            0.195,
+            0.095,
+            0.15,
+            0.12,
+            0.14,
+            0.25,
+            0.31
+          ]
+        ],
+        "task_indices": [
+          [
+            21
+          ],
+          [
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2,
+            21
+          ]
+        ],
+        "indices": [
+          21,
+          3,
+          0,
+          2
+        ],
+        "ranked_indices": [
+          [
+            21
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2,
+            4,
+            21,
+            6
+          ]
+        ],
+        "tasks": [
+          "Start the car's engine.",
+          "Check if all doors are locked.",
+          "Verify that the handbrake is engaged.",
+          "Confirm that all systems are good to go for the journey."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "startEngine"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.12816572189331055,
+          "input_tokens": 843,
+          "output_tokens": 22
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "planner": {
+        "seconds": 0.14113759994506836,
+        "input_tokens": 987,
+        "output_tokens": 25,
+        "tasks": [
+          "Set the GPS destination to 123 Pine St, San Francisco, CA 94016."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "trip",
+            "type": "string"
+          },
+          {
+            "text": "San",
+            "type": "string"
+          },
+          {
+            "text": "Francisco",
+            "type": "string"
+          },
+          {
+            "text": "Pine",
+            "type": "string"
+          },
+          {
+            "text": "St",
+            "type": "string"
+          },
+          {
+            "text": "San",
+            "type": "string"
+          },
+          {
+            "text": "Francisco",
+            "type": "string"
+          },
+          {
+            "text": "CA",
+            "type": "string"
+          },
+          {
+            "text": "GPS",
+            "type": "string"
+          },
+          {
+            "text": "seamless",
+            "type": "string"
+          },
+          {
+            "text": "ride",
+            "type": "string"
+          },
+          {
+            "text": "location",
+            "type": "string"
+          },
+          {
+            "text": "drive",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "'m",
+          "plotting",
+          "aiming",
+          "Set",
+          "Anticipating"
+        ],
+        "seconds": 0.002468399703502655,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "seconds": 1.4421219727955759,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "e6ea624cea325899e3abed8baddd510c7f6511bd056a133a2773f2cb542100cf",
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.activateParkingBrake.sha256%3A3d4c71d9e699c98014947fec833786e8c89f8617e0533570067f40166bad8895",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.adjustClimateControl.sha256%3A59861669e9d05578b4e24a62eb10d2e9ebc522f8dd45648f3f4793decb59baa2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.check_tire_pressure.sha256%3A2cc5ee157e7a11bf94516074c098e5f51578bc026f89e0e940ce879cbd4a0757",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Examination",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Examination",
+            "label": "Examination",
+            "definition": "Inspecting or observing data."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.displayCarStatus.sha256%3Ab8cf685c76f4aed55b71ff754e7b93a992d5e94e8446f446494b917dfc3a32fb",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.display_log.sha256%3Af7a045451a4cbd142df3e8624f167958ca85df38016b4d82b24e844168d7135d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_distance.sha256%3Aac4ae0347afa19879aa22eff303917d0bf7d3a9faade6d148f3f81542eea6747",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.estimate_drive_feasibility_by_mileage.sha256%3A76cbccda4654c89990666bbd2700eefa18c46f99e40dcf632ba633e0ed2e7001",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.fillFuelTank.sha256%3A3969c30c069b91bfcc0200cafd6802ac7c8a3e03860eff2b8a1800040b73cf68",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.find_nearest_tire_shop.sha256%3A306c6b24baaad8946979b0f65b65edda4e1f03883537d298dba2526b7462c658",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Search",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Search",
+            "label": "Search",
+            "definition": "Looking for existing data that matches a query or criteria."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.gallon_to_liter.sha256%3Ad6d84d4f7712a87c566e4475eb91890f6974dab8825fe890535f2a83d10edcb2",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_current_speed.sha256%3A044e3ebae4acfe55042b0536d53c662129f4e4428bd82ea31d175a2b8aabe70d",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_google.sha256%3A38abc7ccbafa86f737d6c0e52ecda156b3b9bb528e248dde91c811378588f981",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_outside_temperature_from_weather_com.sha256%3Abd21d4a827d9f6718c3218a109bf2efbd7e6e4477abb728f96946f5ed031a715",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.get_zipcode_based_on_city.sha256%3A5f7a9271b78727593c0105ee629ef028a0945098ff869e083297508910adf6b9",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.liter_to_gallon.sha256%3Ad2cbdf26f0993295c3061694af7287ee2aa13e18d93b5b00e4ff9755735f17d0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Value",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Value",
+            "label": "Value",
+            "definition": "Converting the value held by a variable."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.lockDoors.sha256%3Ac38ef739a869b6ec2b9238bed3e4c27ef2d18faebc8545e6f091af07f2c6ac01",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.pressBrakePedal.sha256%3A2a4cff818d3443ada7b1a14a4cc95f39c07f90156ddf41d2b53f883f61156c92",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.releaseBrakePedal.sha256%3A0a9241772701c0914b2bde87da02e13fe3ff9900f12e7e4ae11bc422e0217602",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setCruiseControl.sha256%3A834aa012081ce0cf4f303e97ede3e51272882533939b479eb25cb26582f7854b",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.setHeadlights.sha256%3A3103b25a0f25f2d9750bb8cce65c9cd1b206b95caf41afd720b3f885315684ca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.set_navigation.sha256%3A545d7a7eb6b19f0b9498feef24c57e8589950e06f8b5e8960ab2728ba87d6376",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Fvehicle_control.startEngine.sha256%3Aeb127cca71df200161f34216e1b469fa6c6670542c2071da95641fa6cee7cc07",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          }
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "20": {
+            "destination": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "760786763ebfac5f354f29593bbadadf84ff296579a4100a26048c4b2c6615cf",
+        "graph_error": null,
+        "lookup_seconds": 0.014775768853724003,
+        "filter_seconds": 7.939990609884262e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2972,
+                "output_tokens": 324,
+                "consumed_usd": "0.000249648",
+                "seconds": 0.2969384239986539,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.297062243334949,
+            "retained": 1
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0.08,
+            0.17,
+            0,
+            0.03,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.28,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0,
+            1.9,
+            0.02
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.015,
+            0.04,
+            0.085,
+            0.0,
+            0.015,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.14,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.95,
+            0.01
+          ]
+        ],
+        "task_indices": [
+          [
+            20
+          ]
+        ],
+        "indices": [
+          20
+        ],
+        "ranked_indices": [
+          [
+            20
+          ]
+        ],
+        "tasks": [
+          "Set the GPS destination to 123 Pine St, San Francisco, CA 94016."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "set_navigation"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.19792675971984863,
+          "input_tokens": 925,
+          "output_tokens": 35
+        }
+      ]
+    }
+  ],
+  "workflow": "E-Atomic"
+}

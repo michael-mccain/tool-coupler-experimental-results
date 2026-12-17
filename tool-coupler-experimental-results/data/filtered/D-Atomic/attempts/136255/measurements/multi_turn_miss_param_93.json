@@ -1,0 +1,1376 @@
+{
+  "started_at": 1797194501.2827165,
+  "case_seconds": 3.3522514100186527,
+  "execution_seconds": 0.000581938773393631,
+  "case": "multi_turn_miss_param_93",
+  "category": "multi_turn_miss_param",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d",
+  "attempt": "136255",
+  "turns": [
+    {
+      "turn": 0,
+      "planner": {
+        "seconds": 0.06304264068603516,
+        "input_tokens": 274,
+        "output_tokens": 11,
+        "tasks": [
+          "Check the current fuel level in the vehicle."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "fuel",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "have"
+        ],
+        "seconds": 0.00029192911460995674,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "3": {
+            "option": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "e049df466950e7c320911808f98e24fa47d050b06e0f25016f2471832eb8459a",
+        "graph_error": null,
+        "lookup_seconds": 0.009135478641837835,
+        "filter_seconds": 5.230307579040527e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2726,
+                "output_tokens": 324,
+                "consumed_usd": "0.000228984",
+                "seconds": 0.2607228560373187,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2608000859618187,
+            "retained": 1
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.01,
+            0.03,
+            1.7,
+            0.13,
+            0.02,
+            0.48,
+            0.14,
+            0.01,
+            0.07,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.15,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0,
+            0.02,
+            0.17
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.005,
+            0.015,
+            0.85,
+            0.065,
+            0.01,
+            0.24,
+            0.07,
+            0.005,
+            0.035,
+            0.01,
+            0.005,
+            0.005,
+            0.005,
+            0.075,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.01,
+            0.085
+          ]
+        ],
+        "task_indices": [
+          [
+            3
+          ]
+        ],
+        "indices": [
+          3
+        ],
+        "ranked_indices": [
+          [
+            3
+          ]
+        ],
+        "tasks": [
+          "Check the current fuel level in the vehicle."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "displayCarStatus"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.1162116527557373,
+          "input_tokens": 905,
+          "output_tokens": 21
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "planner": {
+        "seconds": 0.1734604835510254,
+        "input_tokens": 374,
+        "output_tokens": 31,
+        "tasks": [
+          "Add fuel to full.",
+          "Activate the engine using the 'START' function.",
+          "Verify the tire pressure to ensure it is in optimal condition."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "fuel",
+            "type": "string"
+          },
+          {
+            "text": "level",
+            "type": "string"
+          },
+          {
+            "text": "engine",
+            "type": "string"
+          },
+          {
+            "text": "START",
+            "type": "string"
+          },
+          {
+            "text": "function",
+            "type": "string"
+          },
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "pressure",
+            "type": "string"
+          },
+          {
+            "text": "condition",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "is",
+          "add",
+          "proceed",
+          "activate",
+          "using",
+          "verify",
+          "ensure",
+          "is"
+        ],
+        "seconds": 0.0007537868805229664,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "7": {
+            "fuelAmount": "float"
+          },
+          "21": {
+            "ignitionMode": "string"
+          },
+          "2": {},
+          "3": {
+            "option": "string"
+          }
+        },
+        "rejected_types": {
+          "7": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "1d91f68e716e702321b245d9a6336060845bedd3ca05f1dde0294c34d07e97a0",
+        "graph_error": null,
+        "lookup_seconds": 0.010184044949710369,
+        "filter_seconds": 8.849892765283585e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2722,
+                "output_tokens": 324,
+                "consumed_usd": "0.000228648",
+                "seconds": 0.24511166010051966,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.24518213979899883,
+            "retained": 1
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2727,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229068",
+                "seconds": 0.12394866487011313,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12401017500087619,
+            "retained": 1
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2729,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229236",
+                "seconds": 0.1476806728169322,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.14774445304647088,
+            "retained": 2
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.04,
+            0.06,
+            0.05,
+            0.27,
+            0.23,
+            0.15,
+            0.18,
+            1.92,
+            0.09,
+            0.2,
+            0.03,
+            0.04,
+            0.1,
+            0.09,
+            0.3,
+            0.06,
+            0.05,
+            0.07,
+            0.08,
+            0.05,
+            0.15,
+            0.11
+          ],
+          [
+            0.07,
+            0.19,
+            0.08,
+            0.19,
+            0.14,
+            0.06,
+            0.07,
+            0.11,
+            0.15,
+            0.09,
+            0.08,
+            0.07,
+            0.05,
+            0.03,
+            0.12,
+            0.06,
+            0.18,
+            0.19,
+            0.19,
+            0.07,
+            0.17,
+            1.95
+          ],
+          [
+            0.02,
+            0.01,
+            1.98,
+            1.31,
+            0.21,
+            0.01,
+            0.07,
+            0.01,
+            0.59,
+            0.03,
+            0.01,
+            0.12,
+            0.13,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0,
+            0.05,
+            0.08
+          ]
+        ],
+        "scores": [
+          [
+            0.02,
+            0.03,
+            0.025,
+            0.135,
+            0.115,
+            0.075,
+            0.09,
+            0.96,
+            0.045,
+            0.1,
+            0.015,
+            0.02,
+            0.05,
+            0.045,
+            0.15,
+            0.03,
+            0.025,
+            0.035,
+            0.04,
+            0.025,
+            0.075,
+            0.055
+          ],
+          [
+            0.035,
+            0.095,
+            0.04,
+            0.095,
+            0.07,
+            0.03,
+            0.035,
+            0.055,
+            0.075,
+            0.045,
+            0.04,
+            0.035,
+            0.025,
+            0.015,
+            0.06,
+            0.03,
+            0.09,
+            0.095,
+            0.095,
+            0.035,
+            0.085,
+            0.975
+          ],
+          [
+            0.01,
+            0.005,
+            0.99,
+            0.655,
+            0.105,
+            0.005,
+            0.035,
+            0.005,
+            0.295,
+            0.015,
+            0.005,
+            0.06,
+            0.065,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.025,
+            0.04
+          ]
+        ],
+        "task_indices": [
+          [],
+          [
+            21
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "indices": [
+          21,
+          2,
+          3
+        ],
+        "ranked_indices": [
+          [
+            7
+          ],
+          [
+            21
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "tasks": [
+          "Add fuel to full.",
+          "Activate the engine using the 'START' function.",
+          "Verify the tire pressure to ensure it is in optimal condition."
+        ]
+      },
+      "successful_tasks": [
+        2
+      ],
+      "offer_tasks": [
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "startEngine"
+        ],
+        [
+          "check_tire_pressure",
+          "displayCarStatus"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.12555718421936035,
+          "input_tokens": 441,
+          "output_tokens": 22
+        },
+        {
+          "seconds": 0.10174727439880371,
+          "input_tokens": 1344,
+          "output_tokens": 18
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "planner": {
+        "seconds": 0.22682404518127441,
+        "input_tokens": 592,
+        "output_tokens": 42,
+        "tasks": [
+          "Monitor tire pressure for values below the recommended psi threshold.",
+          "When tire pressure falls below the threshold, identify the nearest tire service center.",
+          "Provide directions to the nearest tire service center for prompt resolution."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "pressure",
+            "type": "string"
+          },
+          {
+            "text": "psi",
+            "type": "string"
+          },
+          {
+            "text": "directions",
+            "type": "string"
+          },
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "service",
+            "type": "string"
+          },
+          {
+            "text": "center",
+            "type": "string"
+          },
+          {
+            "text": "resolution",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "notice",
+          "falls",
+          "provide"
+        ],
+        "seconds": 0.0006839376874268055,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "2": {},
+          "3": {
+            "option": "string"
+          },
+          "8": {},
+          "20": {
+            "destination": "string"
+          },
+          "13": {
+            "city": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "68f4ea9035b70f4928acca2341d6b4d3ca0b7c96c2afa4ae604b8525b92ffa09",
+        "graph_error": null,
+        "lookup_seconds": 0.010761233046650887,
+        "filter_seconds": 7.379800081253052e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2728,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229152",
+                "seconds": 0.25910862209275365,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2591771213337779,
+            "retained": 2
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2732,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229488",
+                "seconds": 0.12390428502112627,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12396643497049809,
+            "retained": 4
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2729,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229236",
+                "seconds": 0.15308161498978734,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.15314351534470916,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.01,
+            0.01,
+            1.85,
+            1.19,
+            0.52,
+            0.02,
+            0.13,
+            0.01,
+            0.4,
+            0.02,
+            0.01,
+            0.09,
+            0.07,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.06,
+            0.02
+          ],
+          [
+            0.03,
+            0.01,
+            0.95,
+            0.43,
+            0.16,
+            0.47,
+            0.22,
+            0.01,
+            1.94,
+            0.01,
+            0.04,
+            0.02,
+            0.03,
+            0.69,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0,
+            1.06,
+            0.03
+          ],
+          [
+            0.01,
+            0.01,
+            0.21,
+            0.06,
+            0.03,
+            0.39,
+            0.27,
+            0.01,
+            1.85,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.67,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0,
+            1.49,
+            0.02
+          ]
+        ],
+        "scores": [
+          [
+            0.005,
+            0.005,
+            0.925,
+            0.595,
+            0.26,
+            0.01,
+            0.065,
+            0.005,
+            0.2,
+            0.01,
+            0.005,
+            0.045,
+            0.035,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.03,
+            0.01
+          ],
+          [
+            0.015,
+            0.005,
+            0.475,
+            0.215,
+            0.08,
+            0.235,
+            0.11,
+            0.005,
+            0.97,
+            0.005,
+            0.02,
+            0.01,
+            0.015,
+            0.345,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.53,
+            0.015
+          ],
+          [
+            0.005,
+            0.005,
+            0.105,
+            0.03,
+            0.015,
+            0.195,
+            0.135,
+            0.005,
+            0.925,
+            0.005,
+            0.005,
+            0.005,
+            0.01,
+            0.335,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.0,
+            0.745,
+            0.01
+          ]
+        ],
+        "task_indices": [
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            20,
+            2,
+            13
+          ],
+          [
+            8,
+            20,
+            13
+          ]
+        ],
+        "indices": [
+          2,
+          3,
+          8,
+          20,
+          13
+        ],
+        "ranked_indices": [
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            20,
+            2,
+            13
+          ],
+          [
+            8,
+            20,
+            13
+          ]
+        ],
+        "tasks": [
+          "Monitor tire pressure for values below the recommended psi threshold.",
+          "When tire pressure falls below the threshold, identify the nearest tire service center.",
+          "Provide directions to the nearest tire service center for prompt resolution."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offer_tasks": [
+        0,
+        1,
+        2
+      ],
+      "offered": [
+        [
+          "check_tire_pressure",
+          "displayCarStatus"
+        ],
+        [
+          "find_nearest_tire_shop",
+          "set_navigation",
+          "check_tire_pressure",
+          "get_zipcode_based_on_city"
+        ],
+        [
+          "find_nearest_tire_shop",
+          "set_navigation",
+          "get_zipcode_based_on_city"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.10341644287109375,
+          "input_tokens": 1472,
+          "output_tokens": 18
+        },
+        {
+          "seconds": 0.11741423606872559,
+          "input_tokens": 1221,
+          "output_tokens": 20
+        },
+        {
+          "seconds": 0.11490654945373535,
+          "input_tokens": 985,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "planner": {
+        "seconds": 0.166672945022583,
+        "input_tokens": 854,
+        "output_tokens": 30,
+        "tasks": [
+          "Use 40 PSI as the threshold for tire pressure monitoring.",
+          "Flag any tire pressure reading below 40 PSI as not good."
+        ]
+      },
+      "extraction": {
+        "nouns": [
+          {
+            "text": "PSI",
+            "type": "string"
+          },
+          {
+            "text": "threshold",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "Let",
+          "use",
+          "Anything",
+          "is"
+        ],
+        "seconds": 0.0005311779677867889,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "fillFuelTank",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "2": {},
+          "3": {
+            "option": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "7b213326b4d7fd1b517283094bca9c4c9c6e5735a5f091a059ac4e2eeadb087b",
+        "graph_error": null,
+        "lookup_seconds": 0.015061936806887388,
+        "filter_seconds": 6.0498714447021484e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2730,
+                "output_tokens": 324,
+                "consumed_usd": "0.00022932",
+                "seconds": 0.2469456228427589,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.24701526295393705,
+            "retained": 2
+          },
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2731,
+                "output_tokens": 324,
+                "consumed_usd": "0.000229404",
+                "seconds": 0.12982084602117538,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.12988537596538663,
+            "retained": 2
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.02,
+            0.02,
+            1.46,
+            0.77,
+            0.37,
+            0.04,
+            0.09,
+            0.02,
+            0.55,
+            0.02,
+            0.02,
+            0.12,
+            0.07,
+            0.02,
+            0.06,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.08,
+            0.03
+          ],
+          [
+            0.01,
+            0.02,
+            1.54,
+            0.84,
+            0.5,
+            0.04,
+            0.04,
+            0.01,
+            0.33,
+            0.02,
+            0.01,
+            0.02,
+            0.03,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.07,
+            0.02
+          ]
+        ],
+        "scores": [
+          [
+            0.01,
+            0.01,
+            0.73,
+            0.385,
+            0.185,
+            0.02,
+            0.045,
+            0.01,
+            0.275,
+            0.01,
+            0.01,
+            0.06,
+            0.035,
+            0.01,
+            0.03,
+            0.01,
+            0.005,
+            0.01,
+            0.005,
+            0.005,
+            0.04,
+            0.015
+          ],
+          [
+            0.005,
+            0.01,
+            0.77,
+            0.42,
+            0.25,
+            0.02,
+            0.02,
+            0.005,
+            0.165,
+            0.01,
+            0.005,
+            0.01,
+            0.015,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.005,
+            0.035,
+            0.01
+          ]
+        ],
+        "task_indices": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "indices": [
+          2,
+          3
+        ],
+        "ranked_indices": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "tasks": [
+          "Use 40 PSI as the threshold for tire pressure monitoring.",
+          "Flag any tire pressure reading below 40 PSI as not good."
+        ]
+      },
+      "successful_tasks": [
+        0,
+        1
+      ],
+      "offer_tasks": [
+        0,
+        1
+      ],
+      "offered": [
+        [
+          "check_tire_pressure",
+          "displayCarStatus"
+        ],
+        [
+          "check_tire_pressure",
+          "displayCarStatus"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.10618209838867188,
+          "input_tokens": 1701,
+          "output_tokens": 18
+        },
+        {
+          "seconds": 0.10191583633422852,
+          "input_tokens": 1798,
+          "output_tokens": 18
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Atomic"
+}

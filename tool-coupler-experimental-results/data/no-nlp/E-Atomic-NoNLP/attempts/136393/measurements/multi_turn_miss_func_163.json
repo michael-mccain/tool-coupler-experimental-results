@@ -1,0 +1,2334 @@
+{
+  "started_at": 1797354341.0292897,
+  "case_seconds": 10.307605784852058,
+  "execution_seconds": 0.0007802690379321575,
+  "case": "multi_turn_miss_func_163",
+  "category": "multi_turn_miss_func",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-e",
+  "attempt": "136393",
+  "turns": [
+    {
+      "turn": 0,
+      "extraction": null,
+      "input_filter": null,
+      "planner": {
+        "seconds": 1.0393362045288086,
+        "input_tokens": 386,
+        "output_tokens": 194,
+        "tasks": [
+          "Parse the travel date for a flight from San Francisco to Los Angeles as two days after the close of the 14th day in 2026.",
+          "Determine the exact departure date for the flight from San Francisco to Los Angeles based on the parsed date.",
+          "Check the availability of business class flights from San Francisco to Los Angeles on the determined departure date in 2026.",
+          "Calculate the total cost of the business class flight from San Francisco to Los Angeles.",
+          "Verify that the user has sufficient funds for the flight cost, given their available balance of $8,000.",
+          "Initiate a flight reservation from San Francisco to Los Angeles in business class for the determined date using access token 'abc123xyz'.",
+          "Settle the payment for the flight reservation using the American Express card with ID 'AMEX123456789'."
+        ]
+      },
+      "lookup": {
+        "seconds": 1.6072070840746164,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "7a9c143eac39eb5be5aaa8d43ddcbeaf0e315a4820afa0f9c489ec042711726e",
+        "names": [
+          "authenticate_travel",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.authenticate_travel.sha256%3A88c5ba225161442907a559c452aa12e6f34d4a4a9fb9a2edf317c73338af5cb6",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.cancel_booking.sha256%3Aa73a4dee4684d93de27f27bf9c155f8074356fc0301df5c407c16002b14b2941",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.compute_exchange_rate.sha256%3A207adb686acf91574948d845ebf7450038b3f8e9bd0c87a773077104649664de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.contact_customer_support.sha256%3A5fb24a764e9c48a219fcf67f339c8aa89e7d05878270e7644af7c83942c2fcf7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_all_credit_cards.sha256%3Afe417cf5f4b840c21a8e75dd9dfc0a46c27aea6905da0473eb075806b6e21aec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_booking_history.sha256%3A078d87dc5704cbab0b24db38e84c4065fc381d4525de3a9ee27aaaa9f0bb04c0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_budget_fiscal_year.sha256%3A4d86aab7a55eb193fc92e40aa9b9010d732bec5568fe48b0f21779113fae4ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_credit_card_balance.sha256%3Ac1a55c191800b37c4e19de83b62947eaaa298966a172027c381bc873034bec8f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_flight_cost.sha256%3Acfbac6086dcabf3f67c52f8ebd7143f045ebf3ad3fc10871b52d4116b7c8d70a",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_nearest_airport_by_city.sha256%3Aa096508e961e275e6f42e2c2f8b2f89d0b8bf4521157e5d019ff78a5036e24f0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.list_all_airports.sha256%3A7f7ab664c551db8563c0188a805215562399f9a0d642463eee6732ca0c8c77fa",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.purchase_insurance.sha256%3A6938429e8ced2399587d9321386e21b8b03cb3f904807f124c7fc36c8665bf81",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.register_credit_card.sha256%3Aeb6525050074675a7be3d724f2657d1df645ca3103523a6af38b653531388c29",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Addition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Addition",
+            "label": "Addition",
+            "definition": "Adding information to an existing artifact in the system."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.retrieve_invoice.sha256%3Af48f87277a8cf44a0d70941851260508f67fa260de571e98f3e4fa7c5cea6aca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.set_budget_limit.sha256%3A970614cc5cc0632eb1f417478a5b547d0acb0cd4e387af02b8dbc111d5728dae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.travel_get_login_status.sha256%3A9eb0b246d81da0c5d3a0d26341b92f51029539a13d5de48127cc521d1a25c050",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.verify_traveler_information.sha256%3A87196dd6b277772a1b96e0234fa5071e9bfaa78500bfb19dbfe8d23ee5fb972f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.27366722375154495,
+                "consumed_usd": "0.000182868",
+                "input_tokens": 2177,
+                "output_tokens": 249,
+                "request_key": "8b4125423a3515004f4cecddd4db932c3b44fa78e6d4b4475aa6ab2bad71e7c3",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007625059690326452,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 0,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.06,
+                  0.01,
+                  0.01,
+                  0.05,
+                  0.01,
+                  0.03,
+                  0.02,
+                  0.01,
+                  0.15,
+                  0.03,
+                  0.02,
+                  0.05,
+                  0.02,
+                  0.02,
+                  0.01,
+                  0.01,
+                  0.12
+                ],
+                "event": "b0b085b37c0844f992e7ba4b88c2862d",
+                "started_at": 1797354342.6617038
+              }
+            ],
+            "seconds": 0.015244649723172188,
+            "retained": 0
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.16727046808227897,
+                "consumed_usd": "0.000181944",
+                "input_tokens": 2166,
+                "output_tokens": 249,
+                "request_key": "36634e0e09fed9ccd68c2490cddd253184dd167363e61765a7b827dc26e50dab",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006266615819185972,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 0,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.16,
+                  0.01,
+                  0.01,
+                  0.26,
+                  0.01,
+                  0.7,
+                  0.01,
+                  0.01,
+                  0.18,
+                  0.12,
+                  0.1,
+                  0.02,
+                  0.01,
+                  0.46,
+                  0.01,
+                  0.03,
+                  0.16
+                ],
+                "event": "68f704c1fdf7439aabeba7f5371d763f",
+                "started_at": 1797354342.6755803
+              }
+            ],
+            "seconds": 0.010310720186680555,
+            "retained": 1
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 2169,
+                "output_tokens": 249,
+                "consumed_usd": "0.000182196",
+                "request_key": "519ac2566128e1ca177613319748a8259adcd2dafb48cb32aad888d80916b58e",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 2,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006636733654886484,
+                "throttle_seconds": 2.6901252567768097e-06,
+                "cache": "miss",
+                "event": "0512b4c95d694686ac127240c887bacb",
+                "started_at": 1797354342.6890278,
+                "seconds": 0.29526260821148753,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.46,
+                  0.01,
+                  0.01,
+                  0.25,
+                  0.02,
+                  0.04,
+                  0.01,
+                  0.01,
+                  1.11,
+                  0.49,
+                  0.22,
+                  0.03,
+                  0.04,
+                  0.03,
+                  0.03,
+                  0.11,
+                  0.11
+                ]
+              }
+            ],
+            "seconds": 0.3322297320701182,
+            "retained": 1
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 2160,
+                "output_tokens": 249,
+                "consumed_usd": "0.00018144",
+                "request_key": "0d7fcfb50b99e5d54bdec55a11740d4e78a156c6c4ce78b0e3f3b8f2670c0bfe",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 3,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007979368325322866,
+                "throttle_seconds": 1.1399388313293457e-06,
+                "cache": "miss",
+                "event": "12996a8e1c6047a980b664b54f168c81",
+                "started_at": 1797354343.0227375,
+                "seconds": 0.519891994073987,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.48,
+                  0.01,
+                  0.19,
+                  0.43,
+                  0.17,
+                  0.71,
+                  0.04,
+                  0.1,
+                  1.84,
+                  0.44,
+                  0.35,
+                  0.11,
+                  0.11,
+                  0.97,
+                  0.05,
+                  0.2,
+                  0.23
+                ]
+              }
+            ],
+            "seconds": 0.5603518337011337,
+            "retained": 3
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.12702849972993135,
+                "consumed_usd": "0.000182112",
+                "input_tokens": 2168,
+                "output_tokens": 249,
+                "request_key": "be5bc9b20a66694189f02c1d77f0becf927e8b153b27e19c9cd54b04ac613fa7",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 4,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.008003297727555037,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 0,
+                  "task": 4,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.51,
+                  0.03,
+                  0.27,
+                  0.16,
+                  0.56,
+                  0.46,
+                  0.22,
+                  1.17,
+                  1.27,
+                  0.02,
+                  0.02,
+                  0.18,
+                  0.23,
+                  0.65,
+                  0.34,
+                  0.21,
+                  1.01
+                ],
+                "event": "71f253e7ae5c4acb9117b7913568631f",
+                "started_at": 1797354343.5802243
+              }
+            ],
+            "seconds": 0.013537567108869553,
+            "retained": 4
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "input_tokens": 2172,
+                "output_tokens": 249,
+                "consumed_usd": "0.000182448",
+                "request_key": "d46ff0bc30b18fdb06e4e4487061d35578279e264b93a5195087c06c39b5b403",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 5,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.008686335757374763,
+                "throttle_seconds": 1.2600794434547424e-06,
+                "cache": "miss",
+                "event": "ede8436b748944b69f669d01fed9873a",
+                "started_at": 1797354343.5975094,
+                "seconds": 0.13106618402525783,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.94,
+                  0.02,
+                  0.01,
+                  0.18,
+                  0.25,
+                  0.05,
+                  0.01,
+                  0.04,
+                  0.84,
+                  0.47,
+                  0.25,
+                  0.06,
+                  0.19,
+                  0.04,
+                  0.06,
+                  0.52,
+                  0.53
+                ]
+              }
+            ],
+            "seconds": 0.17398509522899985,
+            "retained": 2
+          },
+          {
+            "visible": 17,
+            "pairs": 17,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 17,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.1147898999042809,
+                "consumed_usd": "0.000182448",
+                "input_tokens": 2172,
+                "output_tokens": 249,
+                "request_key": "4c9eb5cd6833a277cd91133c431462f4b4ed5e749240f64c28b2a18b3a7455ba",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 0,
+                  "task": 6,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007944459095597267,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 0,
+                  "task": 6,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.56,
+                  0.02,
+                  0.05,
+                  0.27,
+                  0.69,
+                  0.21,
+                  0.02,
+                  0.47,
+                  0.3,
+                  0.01,
+                  0.01,
+                  0.08,
+                  0.63,
+                  0.34,
+                  0.03,
+                  0.11,
+                  0.3
+                ],
+                "event": "af24beaf9de042578178d7da82c7324e",
+                "started_at": 1797354343.7676945
+              }
+            ],
+            "seconds": 0.013330497313290834,
+            "retained": 2
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.06,
+            0.01,
+            0.01,
+            0.05,
+            0.01,
+            0.03,
+            0.02,
+            0.01,
+            0.15,
+            0.03,
+            0.02,
+            0.05,
+            0.02,
+            0.02,
+            0.01,
+            0.01,
+            0.12
+          ],
+          [
+            0.16,
+            0.01,
+            0.01,
+            0.26,
+            0.01,
+            0.7,
+            0.01,
+            0.01,
+            0.18,
+            0.12,
+            0.1,
+            0.02,
+            0.01,
+            0.46,
+            0.01,
+            0.03,
+            0.16
+          ],
+          [
+            0.46,
+            0.01,
+            0.01,
+            0.25,
+            0.02,
+            0.04,
+            0.01,
+            0.01,
+            1.11,
+            0.49,
+            0.22,
+            0.03,
+            0.04,
+            0.03,
+            0.03,
+            0.11,
+            0.11
+          ],
+          [
+            0.48,
+            0.01,
+            0.19,
+            0.43,
+            0.17,
+            0.71,
+            0.04,
+            0.1,
+            1.84,
+            0.44,
+            0.35,
+            0.11,
+            0.11,
+            0.97,
+            0.05,
+            0.2,
+            0.23
+          ],
+          [
+            0.51,
+            0.03,
+            0.27,
+            0.16,
+            0.56,
+            0.46,
+            0.22,
+            1.17,
+            1.27,
+            0.02,
+            0.02,
+            0.18,
+            0.23,
+            0.65,
+            0.34,
+            0.21,
+            1.01
+          ],
+          [
+            0.94,
+            0.02,
+            0.01,
+            0.18,
+            0.25,
+            0.05,
+            0.01,
+            0.04,
+            0.84,
+            0.47,
+            0.25,
+            0.06,
+            0.19,
+            0.04,
+            0.06,
+            0.52,
+            0.53
+          ],
+          [
+            0.56,
+            0.02,
+            0.05,
+            0.27,
+            0.69,
+            0.21,
+            0.02,
+            0.47,
+            0.3,
+            0.01,
+            0.01,
+            0.08,
+            0.63,
+            0.34,
+            0.03,
+            0.11,
+            0.3
+          ]
+        ],
+        "scores": [
+          [
+            0.03,
+            0.005,
+            0.005,
+            0.025,
+            0.005,
+            0.015,
+            0.01,
+            0.005,
+            0.075,
+            0.015,
+            0.01,
+            0.025,
+            0.01,
+            0.01,
+            0.005,
+            0.005,
+            0.06
+          ],
+          [
+            0.08,
+            0.005,
+            0.005,
+            0.13,
+            0.005,
+            0.35,
+            0.005,
+            0.005,
+            0.09,
+            0.06,
+            0.05,
+            0.01,
+            0.005,
+            0.23,
+            0.005,
+            0.015,
+            0.08
+          ],
+          [
+            0.23,
+            0.005,
+            0.005,
+            0.125,
+            0.01,
+            0.02,
+            0.005,
+            0.005,
+            0.555,
+            0.245,
+            0.11,
+            0.015,
+            0.02,
+            0.015,
+            0.015,
+            0.055,
+            0.055
+          ],
+          [
+            0.24,
+            0.005,
+            0.095,
+            0.215,
+            0.085,
+            0.355,
+            0.02,
+            0.05,
+            0.92,
+            0.22,
+            0.175,
+            0.055,
+            0.055,
+            0.485,
+            0.025,
+            0.1,
+            0.115
+          ],
+          [
+            0.255,
+            0.015,
+            0.135,
+            0.08,
+            0.28,
+            0.23,
+            0.11,
+            0.585,
+            0.635,
+            0.01,
+            0.01,
+            0.09,
+            0.115,
+            0.325,
+            0.17,
+            0.105,
+            0.505
+          ],
+          [
+            0.47,
+            0.01,
+            0.005,
+            0.09,
+            0.125,
+            0.025,
+            0.005,
+            0.02,
+            0.42,
+            0.235,
+            0.125,
+            0.03,
+            0.095,
+            0.02,
+            0.03,
+            0.26,
+            0.265
+          ],
+          [
+            0.28,
+            0.01,
+            0.025,
+            0.135,
+            0.345,
+            0.105,
+            0.01,
+            0.235,
+            0.15,
+            0.005,
+            0.005,
+            0.04,
+            0.315,
+            0.17,
+            0.015,
+            0.055,
+            0.15
+          ]
+        ],
+        "task_indices": [
+          [],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            8,
+            13,
+            5
+          ],
+          [
+            8,
+            7,
+            16,
+            13
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "indices": [
+          5,
+          8,
+          13,
+          7,
+          16,
+          0,
+          4,
+          12
+        ],
+        "ranked_indices": [
+          [],
+          [
+            5
+          ],
+          [
+            8
+          ],
+          [
+            8,
+            13,
+            5
+          ],
+          [
+            8,
+            7,
+            16,
+            13
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "tasks": [
+          "Parse the travel date for a flight from San Francisco to Los Angeles as two days after the close of the 14th day in 2026.",
+          "Determine the exact departure date for the flight from San Francisco to Los Angeles based on the parsed date.",
+          "Check the availability of business class flights from San Francisco to Los Angeles on the determined departure date in 2026.",
+          "Calculate the total cost of the business class flight from San Francisco to Los Angeles.",
+          "Verify that the user has sufficient funds for the flight cost, given their available balance of $8,000.",
+          "Initiate a flight reservation from San Francisco to Los Angeles in business class for the determined date using access token 'abc123xyz'.",
+          "Settle the payment for the flight reservation using the American Express card with ID 'AMEX123456789'."
+        ]
+      },
+      "successful_tasks": [
+        1,
+        2,
+        4
+      ],
+      "offer_tasks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offered": [
+        [
+          "get_booking_history"
+        ],
+        [
+          "get_flight_cost"
+        ],
+        [
+          "get_flight_cost",
+          "retrieve_invoice",
+          "get_booking_history"
+        ],
+        [
+          "get_flight_cost",
+          "get_credit_card_balance",
+          "verify_traveler_information",
+          "retrieve_invoice"
+        ],
+        [
+          "authenticate_travel",
+          "get_flight_cost"
+        ],
+        [
+          "get_all_credit_cards",
+          "register_credit_card"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.13893556594848633,
+          "input_tokens": 536,
+          "output_tokens": 26
+        },
+        {
+          "seconds": 0.28402161598205566,
+          "input_tokens": 567,
+          "output_tokens": 54
+        },
+        {
+          "seconds": 0.36812567710876465,
+          "input_tokens": 1237,
+          "output_tokens": 69
+        },
+        {
+          "seconds": 0.2488696575164795,
+          "input_tokens": 1452,
+          "output_tokens": 44
+        },
+        {
+          "seconds": 0.4309384822845459,
+          "input_tokens": 1145,
+          "output_tokens": 81
+        },
+        {
+          "seconds": 0.3437941074371338,
+          "input_tokens": 1117,
+          "output_tokens": 64
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "extraction": null,
+      "input_filter": null,
+      "released": [
+        "book_flight"
+      ],
+      "lookup": {
+        "seconds": 1.5767409540712833,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "b224ee3cd2bcee7000d0aacb71868b6771ec97782b0cf45aaa9bae7e213c9638",
+        "names": [
+          "authenticate_travel",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information",
+          "book_flight"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.authenticate_travel.sha256%3A88c5ba225161442907a559c452aa12e6f34d4a4a9fb9a2edf317c73338af5cb6",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.cancel_booking.sha256%3Aa73a4dee4684d93de27f27bf9c155f8074356fc0301df5c407c16002b14b2941",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.compute_exchange_rate.sha256%3A207adb686acf91574948d845ebf7450038b3f8e9bd0c87a773077104649664de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.contact_customer_support.sha256%3A5fb24a764e9c48a219fcf67f339c8aa89e7d05878270e7644af7c83942c2fcf7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_all_credit_cards.sha256%3Afe417cf5f4b840c21a8e75dd9dfc0a46c27aea6905da0473eb075806b6e21aec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_booking_history.sha256%3A078d87dc5704cbab0b24db38e84c4065fc381d4525de3a9ee27aaaa9f0bb04c0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_budget_fiscal_year.sha256%3A4d86aab7a55eb193fc92e40aa9b9010d732bec5568fe48b0f21779113fae4ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_credit_card_balance.sha256%3Ac1a55c191800b37c4e19de83b62947eaaa298966a172027c381bc873034bec8f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_flight_cost.sha256%3Acfbac6086dcabf3f67c52f8ebd7143f045ebf3ad3fc10871b52d4116b7c8d70a",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_nearest_airport_by_city.sha256%3Aa096508e961e275e6f42e2c2f8b2f89d0b8bf4521157e5d019ff78a5036e24f0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.list_all_airports.sha256%3A7f7ab664c551db8563c0188a805215562399f9a0d642463eee6732ca0c8c77fa",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.purchase_insurance.sha256%3A6938429e8ced2399587d9321386e21b8b03cb3f904807f124c7fc36c8665bf81",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.register_credit_card.sha256%3Aeb6525050074675a7be3d724f2657d1df645ca3103523a6af38b653531388c29",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Addition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Addition",
+            "label": "Addition",
+            "definition": "Adding information to an existing artifact in the system."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.retrieve_invoice.sha256%3Af48f87277a8cf44a0d70941851260508f67fa260de571e98f3e4fa7c5cea6aca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.set_budget_limit.sha256%3A970614cc5cc0632eb1f417478a5b547d0acb0cd4e387af02b8dbc111d5728dae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.travel_get_login_status.sha256%3A9eb0b246d81da0c5d3a0d26341b92f51029539a13d5de48127cc521d1a25c050",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.verify_traveler_information.sha256%3A87196dd6b277772a1b96e0234fa5071e9bfaa78500bfb19dbfe8d23ee5fb972f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.book_flight.sha256%3A68d89fd9d355e3de7332d9adb1cac4c22b08d7e4901b6713f8d46158986d96cf",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.2607413036748767,
+                "consumed_usd": "0.00019236",
+                "input_tokens": 2290,
+                "output_tokens": 264,
+                "request_key": "b71db456498fc84177ff6ff0a50ad4a70354a803c8d68eae648652c739271a20",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.008346877060830593,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 1,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.07,
+                  0.01,
+                  0.01,
+                  0.05,
+                  0.01,
+                  0.03,
+                  0.03,
+                  0.01,
+                  0.16,
+                  0.04,
+                  0.02,
+                  0.04,
+                  0.02,
+                  0.02,
+                  0.01,
+                  0.01,
+                  0.12,
+                  0.56
+                ],
+                "event": "206b0a320d1c48e78708c1d20b4711bd",
+                "started_at": 1797354347.2052991
+              }
+            ],
+            "seconds": 0.016675835009664297,
+            "retained": 0
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.15568575682118535,
+                "consumed_usd": "0.000191436",
+                "input_tokens": 2279,
+                "output_tokens": 264,
+                "request_key": "58305fbf7f404b40cf611dd071c99672b8db4b60c9d9a5bd685f41d41ad4785b",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007503140717744827,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 1,
+                  "task": 1,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.14,
+                  0.01,
+                  0.01,
+                  0.21,
+                  0.01,
+                  0.73,
+                  0.01,
+                  0.01,
+                  0.18,
+                  0.1,
+                  0.09,
+                  0.02,
+                  0.01,
+                  0.45,
+                  0.01,
+                  0.02,
+                  0.15,
+                  0.43
+                ],
+                "event": "992028c2497c49f98699e811c63e44a3",
+                "started_at": 1797354347.2211208
+              }
+            ],
+            "seconds": 0.012548049911856651,
+            "retained": 1
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2282,
+                "output_tokens": 264,
+                "consumed_usd": "0.000191688",
+                "request_key": "40ed2d6bd3bfe031b44b1b0bdc295115c105c1152f6a93920f04995a13e60cdc",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 2,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.00786416931077838,
+                "throttle_seconds": 1.6097910702228546e-06,
+                "cache": "miss",
+                "event": "b99763fc908b41c0818b88f9b5a3a9d3",
+                "started_at": 1797354347.237043,
+                "seconds": 0.3061737040989101,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.42,
+                  0.01,
+                  0.01,
+                  0.24,
+                  0.01,
+                  0.03,
+                  0.01,
+                  0.01,
+                  1.11,
+                  0.45,
+                  0.22,
+                  0.02,
+                  0.03,
+                  0.03,
+                  0.03,
+                  0.12,
+                  0.11,
+                  0.81
+                ]
+              }
+            ],
+            "seconds": 0.34388502733781934,
+            "retained": 2
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2273,
+                "output_tokens": 264,
+                "consumed_usd": "0.000190932",
+                "request_key": "df1baca0bc321f319a869e60fd93e58deb878c05b34074f5e397811e8b52fc67",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 3,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.008232827764004469,
+                "throttle_seconds": 1.2703239917755127e-06,
+                "cache": "miss",
+                "event": "4bfb37aff2b14a1eb3fe5003c838ec7e",
+                "started_at": 1797354347.580954,
+                "seconds": 0.194286925252527,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.49,
+                  0.01,
+                  0.22,
+                  0.51,
+                  0.14,
+                  0.71,
+                  0.05,
+                  0.09,
+                  1.8,
+                  0.51,
+                  0.35,
+                  0.11,
+                  0.11,
+                  0.92,
+                  0.06,
+                  0.2,
+                  0.3,
+                  0.89
+                ]
+              }
+            ],
+            "seconds": 0.2321446556597948,
+            "retained": 4
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.1350286416709423,
+                "consumed_usd": "0.000191604",
+                "input_tokens": 2281,
+                "output_tokens": 264,
+                "request_key": "807cbbbcd6d2dfb10a7555dec6e0242063c816b9924eb4cbc4573ac178b5cd50",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 4,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.006895842961966991,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 1,
+                  "task": 4,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.54,
+                  0.03,
+                  0.28,
+                  0.15,
+                  0.62,
+                  0.42,
+                  0.25,
+                  1.11,
+                  1.28,
+                  0.02,
+                  0.02,
+                  0.17,
+                  0.2,
+                  0.63,
+                  0.31,
+                  0.23,
+                  0.95,
+                  0.51
+                ],
+                "event": "54c30a2aef2a4219a43a942cd15b168e",
+                "started_at": 1797354347.8091068
+              }
+            ],
+            "seconds": 0.012459850870072842,
+            "retained": 5
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2285,
+                "output_tokens": 264,
+                "consumed_usd": "0.00019194",
+                "request_key": "02fb837094c351f4af9a58d0dd924cc74ec2c3fc3626eb57ef5c44c079fa4f05",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 5,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007858588825911283,
+                "throttle_seconds": 1.2400560081005096e-06,
+                "cache": "miss",
+                "event": "16f7ed5d7a1a4d5d92a1da5d725bac87",
+                "started_at": 1797354347.8255055,
+                "seconds": 0.18812785996124148,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.92,
+                  0.02,
+                  0.01,
+                  0.2,
+                  0.23,
+                  0.05,
+                  0.01,
+                  0.04,
+                  0.85,
+                  0.5,
+                  0.3,
+                  0.05,
+                  0.19,
+                  0.04,
+                  0.07,
+                  0.53,
+                  0.55,
+                  1.75
+                ]
+              }
+            ],
+            "seconds": 0.22729246504604816,
+            "retained": 3
+          },
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "status": 200,
+                "provider": "TypeSafe",
+                "model": "typesafe/jev-1.14-20261014",
+                "seconds": 0.14426671620458364,
+                "consumed_usd": "0.00019194",
+                "input_tokens": 2285,
+                "output_tokens": 264,
+                "request_key": "1883aa6c7f2e98ccfbce24f76abdea2e0c88882fd1ba369b6b7fba75691d147d",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 1,
+                  "task": 6,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.007365270983427763,
+                "throttle_seconds": 0.0,
+                "cache": "hit",
+                "source": {
+                  "workflow": "E-Atomic",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136257",
+                  "turn": 1,
+                  "task": 6,
+                  "batch": "t0"
+                },
+                "raw_scores": [
+                  0.57,
+                  0.02,
+                  0.07,
+                  0.25,
+                  0.7,
+                  0.18,
+                  0.01,
+                  0.37,
+                  0.26,
+                  0.01,
+                  0.01,
+                  0.09,
+                  0.61,
+                  0.37,
+                  0.03,
+                  0.08,
+                  0.28,
+                  0.62
+                ],
+                "event": "1ce343f1f1f64e9d9ee8b9e9e883e944",
+                "started_at": 1797354348.0493355
+              }
+            ],
+            "seconds": 0.012163751758635044,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.07,
+            0.01,
+            0.01,
+            0.05,
+            0.01,
+            0.03,
+            0.03,
+            0.01,
+            0.16,
+            0.04,
+            0.02,
+            0.04,
+            0.02,
+            0.02,
+            0.01,
+            0.01,
+            0.12,
+            0.56
+          ],
+          [
+            0.14,
+            0.01,
+            0.01,
+            0.21,
+            0.01,
+            0.73,
+            0.01,
+            0.01,
+            0.18,
+            0.1,
+            0.09,
+            0.02,
+            0.01,
+            0.45,
+            0.01,
+            0.02,
+            0.15,
+            0.43
+          ],
+          [
+            0.42,
+            0.01,
+            0.01,
+            0.24,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            1.11,
+            0.45,
+            0.22,
+            0.02,
+            0.03,
+            0.03,
+            0.03,
+            0.12,
+            0.11,
+            0.81
+          ],
+          [
+            0.49,
+            0.01,
+            0.22,
+            0.51,
+            0.14,
+            0.71,
+            0.05,
+            0.09,
+            1.8,
+            0.51,
+            0.35,
+            0.11,
+            0.11,
+            0.92,
+            0.06,
+            0.2,
+            0.3,
+            0.89
+          ],
+          [
+            0.54,
+            0.03,
+            0.28,
+            0.15,
+            0.62,
+            0.42,
+            0.25,
+            1.11,
+            1.28,
+            0.02,
+            0.02,
+            0.17,
+            0.2,
+            0.63,
+            0.31,
+            0.23,
+            0.95,
+            0.51
+          ],
+          [
+            0.92,
+            0.02,
+            0.01,
+            0.2,
+            0.23,
+            0.05,
+            0.01,
+            0.04,
+            0.85,
+            0.5,
+            0.3,
+            0.05,
+            0.19,
+            0.04,
+            0.07,
+            0.53,
+            0.55,
+            1.75
+          ],
+          [
+            0.57,
+            0.02,
+            0.07,
+            0.25,
+            0.7,
+            0.18,
+            0.01,
+            0.37,
+            0.26,
+            0.01,
+            0.01,
+            0.09,
+            0.61,
+            0.37,
+            0.03,
+            0.08,
+            0.28,
+            0.62
+          ]
+        ],
+        "scores": [
+          [
+            0.035,
+            0.005,
+            0.005,
+            0.025,
+            0.005,
+            0.015,
+            0.015,
+            0.005,
+            0.08,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.005,
+            0.005,
+            0.06,
+            0.28
+          ],
+          [
+            0.07,
+            0.005,
+            0.005,
+            0.105,
+            0.005,
+            0.365,
+            0.005,
+            0.005,
+            0.09,
+            0.05,
+            0.045,
+            0.01,
+            0.005,
+            0.225,
+            0.005,
+            0.01,
+            0.075,
+            0.215
+          ],
+          [
+            0.21,
+            0.005,
+            0.005,
+            0.12,
+            0.005,
+            0.015,
+            0.005,
+            0.005,
+            0.555,
+            0.225,
+            0.11,
+            0.01,
+            0.015,
+            0.015,
+            0.015,
+            0.06,
+            0.055,
+            0.405
+          ],
+          [
+            0.245,
+            0.005,
+            0.11,
+            0.255,
+            0.07,
+            0.355,
+            0.025,
+            0.045,
+            0.9,
+            0.255,
+            0.175,
+            0.055,
+            0.055,
+            0.46,
+            0.03,
+            0.1,
+            0.15,
+            0.445
+          ],
+          [
+            0.27,
+            0.015,
+            0.14,
+            0.075,
+            0.31,
+            0.21,
+            0.125,
+            0.555,
+            0.64,
+            0.01,
+            0.01,
+            0.085,
+            0.1,
+            0.315,
+            0.155,
+            0.115,
+            0.475,
+            0.255
+          ],
+          [
+            0.46,
+            0.01,
+            0.005,
+            0.1,
+            0.115,
+            0.025,
+            0.005,
+            0.02,
+            0.425,
+            0.25,
+            0.15,
+            0.025,
+            0.095,
+            0.02,
+            0.035,
+            0.265,
+            0.275,
+            0.875
+          ],
+          [
+            0.285,
+            0.01,
+            0.035,
+            0.125,
+            0.35,
+            0.09,
+            0.005,
+            0.185,
+            0.13,
+            0.005,
+            0.005,
+            0.045,
+            0.305,
+            0.185,
+            0.015,
+            0.04,
+            0.14,
+            0.31
+          ]
+        ],
+        "task_indices": [
+          [],
+          [
+            5
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            13,
+            17,
+            5
+          ],
+          [
+            8,
+            7,
+            16,
+            13,
+            4
+          ],
+          [
+            17,
+            0,
+            8
+          ],
+          [
+            4,
+            17,
+            12
+          ]
+        ],
+        "indices": [
+          5,
+          8,
+          17,
+          13,
+          7,
+          16,
+          4,
+          0,
+          12
+        ],
+        "ranked_indices": [
+          [],
+          [
+            5
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            13,
+            17,
+            5
+          ],
+          [
+            8,
+            7,
+            16,
+            13,
+            4
+          ],
+          [
+            17,
+            0,
+            8
+          ],
+          [
+            4,
+            17,
+            12
+          ]
+        ],
+        "tasks": [
+          "Parse the travel date for a flight from San Francisco to Los Angeles as two days after the close of the 14th day in 2026.",
+          "Determine the exact departure date for the flight from San Francisco to Los Angeles based on the parsed date.",
+          "Check the availability of business class flights from San Francisco to Los Angeles on the determined departure date in 2026.",
+          "Calculate the total cost of the business class flight from San Francisco to Los Angeles.",
+          "Verify that the user has sufficient funds for the flight cost, given their available balance of $8,000.",
+          "Initiate a flight reservation from San Francisco to Los Angeles in business class for the determined date using access token 'abc123xyz'.",
+          "Settle the payment for the flight reservation using the American Express card with ID 'AMEX123456789'."
+        ]
+      },
+      "successful_tasks": [
+        3,
+        5,
+        6
+      ],
+      "offer_tasks": [
+        3,
+        5,
+        6
+      ],
+      "offered": [
+        [
+          "get_flight_cost",
+          "retrieve_invoice",
+          "book_flight",
+          "get_booking_history"
+        ],
+        [
+          "book_flight",
+          "authenticate_travel",
+          "get_flight_cost"
+        ],
+        [
+          "get_all_credit_cards",
+          "book_flight",
+          "register_credit_card"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.3063514232635498,
+          "input_tokens": 2101,
+          "output_tokens": 54
+        },
+        {
+          "seconds": 0.4410133361816406,
+          "input_tokens": 1945,
+          "output_tokens": 81
+        },
+        {
+          "seconds": 0.3025326728820801,
+          "input_tokens": 1938,
+          "output_tokens": 54
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "extraction": null,
+      "input_filter": null,
+      "planner": {
+        "seconds": 0.21059393882751465,
+        "input_tokens": 1293,
+        "output_tokens": 37,
+        "tasks": [
+          "Cancel the previously booked flight from San Francisco (SFO) to Los Angeles (LAX) on November 16, 2026, in business class."
+        ]
+      },
+      "lookup": {
+        "seconds": 1.6815709271468222,
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "hierarchy": null,
+        "goals_sha256": "b224ee3cd2bcee7000d0aacb71868b6771ec97782b0cf45aaa9bae7e213c9638",
+        "names": [
+          "authenticate_travel",
+          "cancel_booking",
+          "compute_exchange_rate",
+          "contact_customer_support",
+          "get_all_credit_cards",
+          "get_booking_history",
+          "get_budget_fiscal_year",
+          "get_credit_card_balance",
+          "get_flight_cost",
+          "get_nearest_airport_by_city",
+          "list_all_airports",
+          "purchase_insurance",
+          "register_credit_card",
+          "retrieve_invoice",
+          "set_budget_limit",
+          "travel_get_login_status",
+          "verify_traveler_information",
+          "book_flight"
+        ],
+        "goals": [
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.authenticate_travel.sha256%3A88c5ba225161442907a559c452aa12e6f34d4a4a9fb9a2edf317c73338af5cb6",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.cancel_booking.sha256%3Aa73a4dee4684d93de27f27bf9c155f8074356fc0301df5c407c16002b14b2941",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.compute_exchange_rate.sha256%3A207adb686acf91574948d845ebf7450038b3f8e9bd0c87a773077104649664de",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Calculation",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Calculation",
+            "label": "Calculation",
+            "definition": "Computing a numerical result."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.contact_customer_support.sha256%3A5fb24a764e9c48a219fcf67f339c8aa89e7d05878270e7644af7c83942c2fcf7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_all_credit_cards.sha256%3Afe417cf5f4b840c21a8e75dd9dfc0a46c27aea6905da0473eb075806b6e21aec",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_booking_history.sha256%3A078d87dc5704cbab0b24db38e84c4065fc381d4525de3a9ee27aaaa9f0bb04c0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_budget_fiscal_year.sha256%3A4d86aab7a55eb193fc92e40aa9b9010d732bec5568fe48b0f21779113fae4ad7",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_credit_card_balance.sha256%3Ac1a55c191800b37c4e19de83b62947eaaa298966a172027c381bc873034bec8f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_flight_cost.sha256%3Acfbac6086dcabf3f67c52f8ebd7143f045ebf3ad3fc10871b52d4116b7c8d70a",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.get_nearest_airport_by_city.sha256%3Aa096508e961e275e6f42e2c2f8b2f89d0b8bf4521157e5d019ff78a5036e24f0",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.list_all_airports.sha256%3A7f7ab664c551db8563c0188a805215562399f9a0d642463eee6732ca0c8c77fa",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.purchase_insurance.sha256%3A6938429e8ced2399587d9321386e21b8b03cb3f904807f124c7fc36c8665bf81",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.register_credit_card.sha256%3Aeb6525050074675a7be3d724f2657d1df645ca3103523a6af38b653531388c29",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Addition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Addition",
+            "label": "Addition",
+            "definition": "Adding information to an existing artifact in the system."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.retrieve_invoice.sha256%3Af48f87277a8cf44a0d70941851260508f67fa260de571e98f3e4fa7c5cea6aca",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.set_budget_limit.sha256%3A970614cc5cc0632eb1f417478a5b547d0acb0cd4e387af02b8dbc111d5728dae",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Modification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Modification",
+            "label": "Modification",
+            "definition": "Replacing existing attribute values in place."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.travel_get_login_status.sha256%3A9eb0b246d81da0c5d3a0d26341b92f51029539a13d5de48127cc521d1a25c050",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Acquisition",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Acquisition",
+            "label": "Acquisition",
+            "definition": "Fetching existing data by a known identifier."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.verify_traveler_information.sha256%3A87196dd6b277772a1b96e0234fa5071e9bfaa78500bfb19dbfe8d23ee5fb972f",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Verification",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Verification",
+            "label": "Verification",
+            "definition": "Checking whether defined criteria are met."
+          },
+          {
+            "tool": "https://kastle-lab.github.io/tool-coupler/lod/resource#tool.multi_turn_func_doc%2Ftravel_booking.book_flight.sha256%3A68d89fd9d355e3de7332d9adb1cac4c22b08d7e4901b6713f8d46158986d96cf",
+            "goal": "https://kastle-lab.github.io/tool-coupler/lod/resource#goal.Execution",
+            "class": "https://kastle-lab.github.io/tool-coupler/lod/ontology#Execution",
+            "label": "Execution",
+            "definition": "Carrying out a command or operation."
+          }
+        ]
+      },
+      "shortlist": {
+        "mode": "E",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 18,
+            "pairs": 18,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 18,
+                "retry": 0,
+                "input_tokens": 2292,
+                "output_tokens": 264,
+                "consumed_usd": "0.000192528",
+                "request_key": "dde7c5bd1a13d82fa579069af952076c03733c7f6e9fddef84972741f429ca48",
+                "cache_version": 1,
+                "current": {
+                  "workflow": "E-Atomic-NoNLP",
+                  "case": "multi_turn_miss_func_163",
+                  "attempt": "136393",
+                  "turn": 2,
+                  "task": 0,
+                  "batch": "t0"
+                },
+                "lookup_seconds": 0.008759965654462576,
+                "throttle_seconds": 1.730397343635559e-06,
+                "cache": "miss",
+                "event": "1ebf92558fb34de3a63f66b92facc6cd",
+                "started_at": 1797354350.8279269,
+                "seconds": 0.25320680998265743,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe",
+                "raw_scores": [
+                  0.57,
+                  1.93,
+                  0,
+                  1.01,
+                  0.02,
+                  0.91,
+                  0.01,
+                  0.01,
+                  0.08,
+                  0.05,
+                  0.04,
+                  0.02,
+                  0.01,
+                  0.36,
+                  0.01,
+                  0.21,
+                  0.34,
+                  0.31
+                ]
+              }
+            ],
+            "seconds": 0.29481520410627127,
+            "retained": 3
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.57,
+            1.93,
+            0,
+            1.01,
+            0.02,
+            0.91,
+            0.01,
+            0.01,
+            0.08,
+            0.05,
+            0.04,
+            0.02,
+            0.01,
+            0.36,
+            0.01,
+            0.21,
+            0.34,
+            0.31
+          ]
+        ],
+        "scores": [
+          [
+            0.285,
+            0.965,
+            0.0,
+            0.505,
+            0.01,
+            0.455,
+            0.005,
+            0.005,
+            0.04,
+            0.025,
+            0.02,
+            0.01,
+            0.005,
+            0.18,
+            0.005,
+            0.105,
+            0.17,
+            0.155
+          ]
+        ],
+        "task_indices": [
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "indices": [
+          1,
+          3,
+          5
+        ],
+        "ranked_indices": [
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "tasks": [
+          "Cancel the previously booked flight from San Francisco (SFO) to Los Angeles (LAX) on November 16, 2026, in business class."
+        ]
+      },
+      "successful_tasks": [
+        0
+      ],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "cancel_booking",
+          "contact_customer_support",
+          "get_booking_history"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.21714091300964355,
+          "input_tokens": 1694,
+          "output_tokens": 38
+        }
+      ]
+    }
+  ],
+  "workflow": "E-Atomic-NoNLP",
+  "filter_inputs": false,
+  "extract": false,
+  "jev_cache": true
+}

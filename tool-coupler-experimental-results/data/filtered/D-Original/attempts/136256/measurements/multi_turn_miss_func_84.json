@@ -1,0 +1,767 @@
+{
+  "started_at": 1797194025.5194373,
+  "case_seconds": 2.4426803910173476,
+  "execution_seconds": 0.00012703891843557358,
+  "case": "multi_turn_miss_func_84",
+  "category": "multi_turn_miss_func",
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FC",
+  "run": "pilot-d-original",
+  "attempt": "136256",
+  "turns": [
+    {
+      "turn": 0,
+      "extraction": {
+        "nouns": [
+          {
+            "text": "vehicle",
+            "type": "string"
+          },
+          {
+            "text": "fuel",
+            "type": "string"
+          },
+          {
+            "text": "tank",
+            "type": "string"
+          },
+          {
+            "text": "please",
+            "type": "string"
+          },
+          {
+            "text": "gallons",
+            "type": "string"
+          },
+          {
+            "text": "engine",
+            "type": "string"
+          },
+          {
+            "text": "ignition",
+            "type": "string"
+          },
+          {
+            "text": "mode",
+            "type": "string"
+          },
+          {
+            "text": "START",
+            "type": "string"
+          },
+          {
+            "text": "doors",
+            "type": "string"
+          },
+          {
+            "text": "parking",
+            "type": "string"
+          },
+          {
+            "text": "brake",
+            "type": "string"
+          },
+          {
+            "text": "errors",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "is",
+          "refuel",
+          "Following",
+          "initiate",
+          "using",
+          "ensuring",
+          "are",
+          "secured",
+          "is",
+          "set",
+          "avoid"
+        ],
+        "seconds": 0.0011315462179481983,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "20": {
+            "ignitionMode": "string"
+          },
+          "0": {
+            "mode": "string"
+          },
+          "14": {
+            "door": "array",
+            "unlock": "boolean"
+          },
+          "15": {
+            "pedalPosition": "float"
+          }
+        },
+        "rejected_types": {
+          "14": [
+            "array",
+            "boolean"
+          ],
+          "15": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "1f3b3028612f92b758a16b50bc9fece09981ebb25ba6042fa3b18a5a5b5af099",
+        "graph_error": null,
+        "lookup_seconds": 0.011756913736462593,
+        "filter_seconds": 1.2100208550691605e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 21,
+            "pairs": 21,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 21,
+                "retry": 0,
+                "input_tokens": 2639,
+                "output_tokens": 309,
+                "consumed_usd": "0.000221676",
+                "seconds": 0.252085424028337,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2521773437038064,
+            "retained": 4
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            1.57,
+            0.05,
+            0.02,
+            0.37,
+            0.16,
+            0.02,
+            0.18,
+            0.02,
+            0.51,
+            0.05,
+            0.04,
+            0.02,
+            0.01,
+            0.29,
+            1.41,
+            0.6,
+            0.18,
+            0.05,
+            0.03,
+            0.08,
+            1.61
+          ]
+        ],
+        "scores": [
+          [
+            0.785,
+            0.025,
+            0.01,
+            0.185,
+            0.08,
+            0.01,
+            0.09,
+            0.01,
+            0.255,
+            0.025,
+            0.02,
+            0.01,
+            0.005,
+            0.145,
+            0.705,
+            0.3,
+            0.09,
+            0.025,
+            0.015,
+            0.04,
+            0.805
+          ]
+        ],
+        "task_indices": [
+          [
+            20,
+            0
+          ]
+        ],
+        "indices": [
+          20,
+          0
+        ],
+        "ranked_indices": [
+          [
+            20,
+            0,
+            14,
+            15
+          ]
+        ],
+        "tasks": [
+          "My vehicle's fuel tank is low; please refuel it with 30 gallons. Following that, initiate the engine using ignition mode 'START', ensuring all doors are secured and the parking brake is set to avoid errors."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "startEngine",
+          "activateParkingBrake"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.3466837406158447,
+          "input_tokens": 564,
+          "output_tokens": 66
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "released": [
+        "fillFuelTank"
+      ],
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine",
+          "fillFuelTank"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "21": {
+            "fuelAmount": "float"
+          },
+          "20": {
+            "ignitionMode": "string"
+          },
+          "0": {
+            "mode": "string"
+          },
+          "14": {
+            "door": "array",
+            "unlock": "boolean"
+          },
+          "15": {
+            "pedalPosition": "float"
+          }
+        },
+        "rejected_types": {
+          "21": [
+            "float"
+          ],
+          "14": [
+            "array",
+            "boolean"
+          ],
+          "15": [
+            "float"
+          ]
+        },
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "00f52ca8c945225916a87b72a59e15b24da79903eb8da4b7f876d707217d8376",
+        "graph_error": null,
+        "lookup_seconds": 0.013025478925555944,
+        "filter_seconds": 1.234002411365509e-05,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2750,
+                "output_tokens": 324,
+                "consumed_usd": "0.000231",
+                "seconds": 0.24395530624315143,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.24405420618131757,
+            "retained": 5
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            1.57,
+            0.06,
+            0.02,
+            0.35,
+            0.16,
+            0.02,
+            0.16,
+            0.04,
+            0.51,
+            0.06,
+            0.02,
+            0.03,
+            0.01,
+            0.27,
+            1.44,
+            0.64,
+            0.17,
+            0.04,
+            0.03,
+            0.08,
+            1.62,
+            1.93
+          ]
+        ],
+        "scores": [
+          [
+            0.785,
+            0.03,
+            0.01,
+            0.175,
+            0.08,
+            0.01,
+            0.08,
+            0.02,
+            0.255,
+            0.03,
+            0.01,
+            0.015,
+            0.005,
+            0.135,
+            0.72,
+            0.32,
+            0.085,
+            0.02,
+            0.015,
+            0.04,
+            0.81,
+            0.965
+          ]
+        ],
+        "task_indices": [
+          [
+            20,
+            0
+          ]
+        ],
+        "indices": [
+          20,
+          0
+        ],
+        "ranked_indices": [
+          [
+            21,
+            20,
+            0,
+            14,
+            15
+          ]
+        ],
+        "tasks": [
+          "My vehicle's fuel tank is low; please refuel it with 30 gallons. Following that, initiate the engine using ignition mode 'START', ensuring all doors are secured and the parking brake is set to avoid errors."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0
+      ],
+      "offered": [
+        [
+          "startEngine",
+          "activateParkingBrake"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.48447537422180176,
+          "input_tokens": 654,
+          "output_tokens": 93
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "extraction": {
+        "nouns": [
+          {
+            "text": "start",
+            "type": "string"
+          },
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "pressure",
+            "type": "string"
+          },
+          {
+            "text": "psi",
+            "type": "string"
+          },
+          {
+            "text": "tire",
+            "type": "string"
+          },
+          {
+            "text": "shop",
+            "type": "string"
+          },
+          {
+            "text": "Oakwood",
+            "type": "string"
+          },
+          {
+            "text": "Avenue",
+            "type": "string"
+          },
+          {
+            "text": "Rivermist",
+            "type": "string"
+          }
+        ],
+        "verbs": [
+          "verify",
+          "'s",
+          "proceed"
+        ],
+        "seconds": 0.0009462470188736916,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "lookup": {
+        "names": [
+          "activateParkingBrake",
+          "adjustClimateControl",
+          "check_tire_pressure",
+          "displayCarStatus",
+          "display_log",
+          "estimate_distance",
+          "estimate_drive_feasibility_by_mileage",
+          "find_nearest_tire_shop",
+          "gallon_to_liter",
+          "get_current_speed",
+          "get_outside_temperature_from_google",
+          "get_outside_temperature_from_weather_com",
+          "get_zipcode_based_on_city",
+          "liter_to_gallon",
+          "lockDoors",
+          "pressBrakePedal",
+          "releaseBrakePedal",
+          "setCruiseControl",
+          "setHeadlights",
+          "set_navigation",
+          "startEngine",
+          "fillFuelTank"
+        ],
+        "goals": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input_filter": {
+        "fallback_indices": [],
+        "required_types": {
+          "2": {},
+          "19": {
+            "destination": "string"
+          },
+          "7": {},
+          "3": {
+            "option": "string"
+          },
+          "20": {
+            "ignitionMode": "string"
+          }
+        },
+        "rejected_types": {},
+        "endpoint": "http://arsenal.cs.wright.edu:3030/tool-coupler/query",
+        "graph_sha256": "1fa495498037d9b5db57238dc4ae18a6859f7f8a229afd33ff0e45d6793de667",
+        "graph_error": null,
+        "lookup_seconds": 0.008531757164746523,
+        "filter_seconds": 8.100178092718124e-06,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "shortlist": {
+        "mode": "D",
+        "requested": "typesafe/jev-1.14.0",
+        "fee_source": "Defapi Decisions API top-level consumed (USD)",
+        "measurements": [
+          {
+            "visible": 22,
+            "pairs": 22,
+            "attempts": [
+              {
+                "first": "t0",
+                "count": 22,
+                "retry": 0,
+                "input_tokens": 2755,
+                "output_tokens": 324,
+                "consumed_usd": "0.00023142",
+                "seconds": 0.26733805565163493,
+                "status": 200,
+                "model": "typesafe/jev-1.14-20261014",
+                "provider": "TypeSafe"
+              }
+            ],
+            "seconds": 0.2674373257905245,
+            "retained": 5
+          }
+        ],
+        "threshold": 0.3,
+        "raw_scores": [
+          [
+            0.04,
+            0.02,
+            1.7,
+            0.89,
+            0.54,
+            0.26,
+            0.25,
+            1.47,
+            0.01,
+            0.04,
+            0.07,
+            0.06,
+            0.52,
+            0.03,
+            0.03,
+            0.03,
+            0.08,
+            0.02,
+            0.01,
+            1.55,
+            0.63,
+            0.02
+          ]
+        ],
+        "scores": [
+          [
+            0.02,
+            0.01,
+            0.85,
+            0.445,
+            0.27,
+            0.13,
+            0.125,
+            0.735,
+            0.005,
+            0.02,
+            0.035,
+            0.03,
+            0.26,
+            0.015,
+            0.015,
+            0.015,
+            0.04,
+            0.01,
+            0.005,
+            0.775,
+            0.315,
+            0.01
+          ]
+        ],
+        "task_indices": [
+          [
+            2,
+            19,
+            7,
+            3,
+            20
+          ]
+        ],
+        "indices": [
+          2,
+          19,
+          7,
+          3,
+          20
+        ],
+        "ranked_indices": [
+          [
+            2,
+            19,
+            7,
+            3,
+            20
+          ]
+        ],
+        "tasks": [
+          "Post-engine start, verify tire pressure. If it's insufficient (less than 30.0 psi), proceed to the nearest tire shop at 456 Oakwood Avenue, Rivermist, 83214."
+        ]
+      },
+      "successful_tasks": [],
+      "offer_tasks": [
+        0,
+        0
+      ],
+      "offered": [
+        [
+          "check_tire_pressure",
+          "set_navigation",
+          "find_nearest_tire_shop",
+          "displayCarStatus",
+          "startEngine"
+        ],
+        [
+          "check_tire_pressure",
+          "set_navigation",
+          "find_nearest_tire_shop",
+          "displayCarStatus",
+          "startEngine"
+        ]
+      ],
+      "evaluated": [
+        {
+          "seconds": 0.1473698616027832,
+          "input_tokens": 1906,
+          "output_tokens": 23
+        },
+        {
+          "seconds": 0.5868847370147705,
+          "input_tokens": 1948,
+          "output_tokens": 111
+        }
+      ]
+    }
+  ],
+  "workflow": "D-Original"
+}
